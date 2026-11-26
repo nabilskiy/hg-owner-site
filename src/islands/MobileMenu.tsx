@@ -15,7 +15,7 @@ interface Props {
   forTravelersLabel: string;
   forTravelersHref: string;
   languageLabel: string;
-  languages: { href: string; label: string; current: boolean; hreflang: string }[];
+  languages: { code: string; label: string; current: boolean }[];
 }
 
 function externalProps(external: boolean | undefined) {
@@ -151,15 +151,15 @@ export default function MobileMenu({
             </summary>
             <ul className="mt-1">
               {languages.map((language) => (
-                <li key={language.hreflang}>
-                  <a
-                    href={language.href}
-                    hrefLang={language.hreflang}
+                <li key={language.code}>
+                  <button
+                    type="button"
+                    data-set-lang={language.code}
                     aria-current={language.current ? 'true' : undefined}
-                    className="text-ink inline-flex min-h-11 items-center text-[15px] font-medium"
+                    className="text-ink inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-left text-[15px] font-medium"
                   >
                     {language.label}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>

@@ -5,9 +5,8 @@ export interface EcosystemTab {
   label: string;
   title: string;
   body: string;
+  highlight: string;
   points: readonly string[];
-  cta: string;
-  ctaHref: string;
 }
 
 export default function EcosystemTabs({
@@ -21,38 +20,66 @@ export default function EcosystemTabs({
 
   return (
     <Tabs.Root defaultValue={first}>
-      <Tabs.List aria-label={label} className="flex gap-2 overflow-x-auto">
+      <Tabs.List aria-label={label} className="flex gap-x-8 gap-y-2 overflow-x-auto">
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab.id}
             value={tab.id}
-            className="rounded-pill ring-line data-[state=active]:bg-navy inline-flex min-h-11 shrink-0 items-center px-4 text-sm font-semibold ring-1 data-[state=active]:text-white"
+            className="text-ink inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium data-[state=active]:border-[#dc5034]"
           >
             {tab.label}
           </Tabs.Trigger>
         ))}
       </Tabs.List>
-      {tabs.map((tab) => (
-        <Tabs.Content key={tab.id} value={tab.id} className="mt-6">
-          <h3 className="text-2xl font-semibold">{tab.title || tab.label}</h3>
-          {tab.body ? <p className="text-muted mt-3 max-w-3xl">{tab.body}</p> : null}
-          {tab.points.length > 0 ? (
-            <ul className="mt-4 flex flex-col gap-2">
-              {tab.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          ) : null}
-          {tab.cta ? (
-            <a
-              className="rounded-pill bg-primary mt-6 inline-flex min-h-11 items-center px-5 text-lg font-semibold text-white"
-              href={tab.ctaHref}
-            >
-              {tab.cta}
-            </a>
-          ) : null}
-        </Tabs.Content>
-      ))}
+      <div className="mt-12 grid items-start gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-16">
+        <div>
+          {tabs.map((tab) => (
+            <Tabs.Content key={tab.id} value={tab.id}>
+              {tab.title ? (
+                <h3 className="text-ink max-w-[16ch] text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[40px]">
+                  {tab.title}
+                </h3>
+              ) : null}
+              {tab.body ? (
+                <p className="text-ink mt-6 max-w-[36ch] text-[15px] leading-relaxed">{tab.body}</p>
+              ) : null}
+              {tab.highlight ? (
+                <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-[#dc5034]">
+                  {tab.highlight}
+                </p>
+              ) : null}
+              {tab.points.length > 0 ? (
+                <ul className="mt-8 border-t border-[#e4e8e6]">
+                  {tab.points.map((point) => (
+                    <li
+                      key={point}
+                      className="text-ink flex items-center gap-3 border-b border-[#e4e8e6] py-4 text-[15px]"
+                    >
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#1fa39a] text-white">
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path
+                            d="M2.2 6.1 4.7 8.6 9.8 3.4"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Tabs.Content>
+          ))}
+        </div>
+        <div
+          className="min-h-[420px] rounded-[28px] bg-[#d5dedb] lg:min-h-[520px]"
+          aria-hidden="true"
+        />
+      </div>
     </Tabs.Root>
   );
 }

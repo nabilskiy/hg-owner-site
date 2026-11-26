@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const section = useTranslations(lang)('ownerApp');
 
 const ease =
-  'motion-safe:transition-[scale,translate,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)]';
+  'motion-safe:transition-[scale,translate,filter,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.4,0,0.2,1)]';
 
 const tiles = [
   {
@@ -67,22 +67,30 @@ const tiles = [
           width="375"
           height="833"
           class:list={[
-            'relative z-10 mx-auto w-[52%] origin-center will-change-[filter,scale]',
+            'relative z-10 mx-auto w-[52%] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
             ease,
-            'motion-safe:group-hover:scale-[0.92] motion-safe:group-hover:blur-[2px]',
+            'group-hover:z-20 group-hover:scale-[1.1] group-hover:blur-[0px]',
           ]}
         />
         <div
           class:list={[
-            'relative z-20 px-6 pt-6 pb-8 text-center origin-bottom',
+            'relative z-20 px-6 pt-6 pb-8 text-center',
             ease,
-            'motion-safe:group-hover:-translate-y-3 motion-safe:group-hover:scale-[1.14]',
+            'group-hover:translate-y-4',
           ]}
         >
-          <h3 class="text-xl leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
+          <h3 class="text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
             {tile.title}
           </h3>
-          <p class="mt-2 text-sm leading-snug text-ink/70">{tile.body}</p>
+          <p
+            class:list={[
+              'mt-2 text-[1.05rem] leading-snug text-ink/70',
+              ease,
+              'group-hover:opacity-0',
+            ]}
+          >
+            {tile.body}
+          </p>
         </div>
       </li>
     ))}
@@ -90,7 +98,7 @@ const tiles = [
 
   <div class="@container relative mx-auto hidden aspect-[1280/661] w-full max-w-[1280px] lg:block">
     {tiles.map((tile) => (
-      <article class:list={['group absolute', tile.card]}>
+      <article class:list={['group absolute hover:z-30', tile.card]}>
         <div class:list={['absolute inset-x-0 rounded-3xl', tile.panel, tile.panelClass]} />
         <img
           src={tile.src}
@@ -98,23 +106,37 @@ const tiles = [
           width="375"
           height="833"
           class:list={[
-            'absolute top-0 z-10 aspect-[164/364] origin-center will-change-[filter,scale]',
+            'absolute top-0 z-10 aspect-[164/364] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
             tile.phone,
             ease,
-            'motion-safe:group-hover:scale-[0.92] motion-safe:group-hover:blur-[2px]',
+            'group-hover:scale-[1.1] group-hover:blur-[0px]',
           ]}
         />
         <div
           class:list={[
-            'absolute inset-x-[8%] bottom-[8%] z-20 origin-bottom text-center',
+            'absolute inset-x-[8%] bottom-[8%] z-20 text-center',
             ease,
-            'motion-safe:group-hover:-translate-y-3 motion-safe:group-hover:scale-[1.14]',
+            'group-hover:translate-y-3',
           ]}
         >
-          <h3 class="text-[2.05cqw] leading-[1.08] font-semibold tracking-[-0.02em] text-ink">
+          <h3
+            class:list={[
+              'text-[2.46cqw] leading-[1.08] font-semibold tracking-[-0.02em] text-ink',
+              ease,
+              'group-hover:translate-y-10',
+            ]}
+          >
             {tile.title}
           </h3>
-          <p class="mt-[0.55cqw] text-[1.15cqw] leading-[1.35] text-ink/70">{tile.body}</p>
+          <p
+            class:list={[
+              'mt-[0.55cqw] text-[1.38cqw] leading-[1.35] text-ink/70',
+              ease,
+              'group-hover:opacity-0',
+            ]}
+          >
+            {tile.body}
+          </p>
         </div>
       </article>
     ))}

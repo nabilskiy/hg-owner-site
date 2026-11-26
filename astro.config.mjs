@@ -32,7 +32,10 @@ export default defineConfig({
           hr: 'hr',
         },
       },
-      filter: (page) => new URL(page).pathname !== '/',
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/$/, '') || '/';
+        return path !== '/en' && path !== '/hr';
+      },
     }),
   ],
   vite: {

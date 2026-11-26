@@ -1,6 +1,6 @@
 ---
 import { locales, type Locale } from '@/i18n/config';
-import { localizedPath, useTranslations } from '@/i18n/utils';
+import { useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Locale;
@@ -23,17 +23,17 @@ const labels: Record<Locale, string> = {
       <ul class="flex items-center gap-2">
         {locales.map((locale) => (
           <li>
-            <a
-              href={localizedPath(locale, '/')}
-              hreflang={locale}
+            <button
+              type="button"
+              data-set-lang={locale}
               aria-current={locale === lang ? 'true' : undefined}
               class:list={[
                 locale === lang ? 'text-navy' : 'text-muted',
-                'inline-flex min-h-11 items-center',
+                'inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-semibold',
               ]}
             >
               {labels[locale]}
-            </a>
+            </button>
           </li>
         ))}
       </ul>
@@ -42,17 +42,17 @@ const labels: Record<Locale, string> = {
     <ul class="flex items-center gap-2">
       {locales.map((locale) => (
         <li>
-          <a
-            href={localizedPath(locale, '/')}
-            hreflang={locale}
+          <button
+            type="button"
+            data-set-lang={locale}
             aria-current={locale === lang ? 'true' : undefined}
             class:list={[
               locale === lang ? 'text-navy' : 'text-muted',
-              'inline-flex min-h-11 items-center',
+              'inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-sm font-semibold',
             ]}
           >
             {labels[locale]}
-          </a>
+          </button>
         </li>
       ))}
     </ul>

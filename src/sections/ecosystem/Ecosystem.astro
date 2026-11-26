@@ -1,7 +1,4 @@
 ---
-import Container from '@/components/ui/Container.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
-import { appUrl } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import EcosystemTabs from '@/sections/ecosystem/islands/EcosystemTabs';
@@ -15,20 +12,20 @@ const section = useTranslations(lang)('ecosystem');
 const tabs = section.tabs.map((tab) => ({
   id: tab.id,
   label: tab.label,
-  title: tab.title ?? '',
-  body: tab.body ?? '',
-  points: tab.points ?? [],
-  cta: tab.body ? section.cta : '',
-  ctaHref: appUrl(),
+  title: 'title' in tab ? tab.title : '',
+  body: 'body' in tab ? tab.body : '',
+  highlight: 'highlight' in tab ? tab.highlight : '',
+  points: 'points' in tab ? tab.points : [],
 }));
 ---
 
-<section id="ecosystem" class="py-12 md:py-20">
-  <Container>
-    <SectionHeading eyebrow={section.eyebrow} title={section.title} />
-    {/* TODO: implement visual */}
-    <div class="mt-8">
+<section id="ecosystem" class="bg-canvas py-16 lg:py-24">
+  <div class="mx-auto max-w-[1440px] px-8 lg:px-[84px]">
+    <h2 class="max-w-[16ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]">
+      {section.title}
+    </h2>
+    <div class="mt-8 lg:mt-10">
       <EcosystemTabs client:visible label={section.tabsLabel} tabs={tabs} />
     </div>
-  </Container>
+  </div>
 </section>

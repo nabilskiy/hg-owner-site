@@ -1,10 +1,10 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import registrationUrl from '@/assets/getting-started/registration.svg?url';
-import createUrl from '@/assets/getting-started/create.svg?url';
-import publishUrl from '@/assets/getting-started/publish.svg?url';
-import bookingsUrl from '@/assets/getting-started/bookings.svg?url';
+import registration from '@/assets/getting-started/registration.svg?raw';
+import create from '@/assets/getting-started/create.svg?raw';
+import publish from '@/assets/getting-started/publish.svg?raw';
+import bookings from '@/assets/getting-started/bookings.svg?raw';
 
 interface Props {
   lang: Locale;
@@ -13,32 +13,439 @@ interface Props {
 const { lang } = Astro.props;
 const section = useTranslations(lang)('gettingStarted');
 
-const visuals = [registrationUrl, createUrl, publishUrl, bookingsUrl];
+const sources = [registration, create, publish, bookings];
+
+function scopeSvg(svg: string, suffix: string) {
+  return svg
+    .replaceAll(/id="([^"]+)"/g, (_match, id: string) => `id="${id}-${suffix}"`)
+    .replaceAll(/url\(#([^)]+)\)/g, (_match, id: string) => `url(#${id}-${suffix})`)
+    .replace('<svg ', '<svg class="gs-visual" aria-hidden="true" focusable="false" ');
+}
+
+const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
 ---
 
-<section id="getting-started" class="bg-canvas py-16 lg:py-24">
+<section id="getting-started" class="bg-canvas py-16 lg:py-24" data-steps>
   <div class="mx-auto max-w-[1440px] px-8 lg:px-[84px]">
-    <h2 class="max-w-[16ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]">
+    <h2
+      class="max-w-[16ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]"
+      data-reveal
+    >
       {section.title}
     </h2>
     <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
       {section.steps.map((step, index) => (
-        <li>
-          <p class="text-center text-[56px] leading-none font-medium text-[#e4e8e8] lg:text-[72px]">
+        <li data-step style={`--i:${index}`}>
+          <p
+            class="text-center text-[56px] leading-none font-medium lg:text-[72px]"
+            data-piece
+            data-num
+          >
             {index + 1}
           </p>
-          <h3 class="mt-2 text-center text-lg font-semibold tracking-[-0.02em] text-ink lg:text-xl">
+          <h3
+            class="mt-2 text-center text-lg font-semibold tracking-[-0.02em] text-ink lg:text-xl"
+            data-piece
+            data-label
+          >
             {step.title}
           </h3>
-          <img
-            src={visuals[index]}
-            alt={step.title}
-            width="294"
-            height="220"
-            class="mt-5 h-auto w-full"
-          />
+          <div class="mt-5" data-piece data-card set:html={visuals[index]} />
         </li>
       ))}
     </ol>
   </div>
 </section>
+
+<style is:inline>
+  [data-steps] [data-num] {
+    color: #e4e8e8;
+  }
+
+  .gs-visual {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-steps] [data-reveal],
+    [data-steps] [data-piece] {
+      opacity: 0;
+      translate: 0 18px;
+    }
+
+    [data-step].is-on [data-num] {
+      color: #3b342e;
+    }
+
+    .gs-bar,
+    .gs-icon,
+    .gs-ai,
+    .gs-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .gs-bar {
+      transform-origin: left center;
+      scale: 0 1;
+    }
+
+    .gs-cursor,
+    .gs-photo,
+    .gs-shimmer {
+      opacity: 0;
+    }
+
+    .gs-icon {
+      scale: 0.6;
+      opacity: 0;
+    }
+
+    .gs-check {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .gs-booking {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+
+    @media (min-width: 1024px) {
+      [data-steps].is-in [data-reveal],
+      [data-steps].is-in [data-piece] {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      [data-steps].is-in [data-reveal] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-steps].is-in [data-num] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(500ms + var(--i) * 420ms), calc(500ms + var(--i) * 420ms), 0ms;
+      }
+
+      [data-steps].is-in [data-label] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(640ms + var(--i) * 420ms);
+      }
+
+      [data-steps].is-in [data-card] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(780ms + var(--i) * 420ms);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      [data-steps].is-in [data-reveal],
+      [data-step].is-in [data-piece] {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      [data-steps].is-in [data-reveal],
+      [data-step].is-in [data-label],
+      [data-step].is-in [data-card] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-step].is-in [data-num] {
+        transition:
+          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
+          color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      [data-step].is-in [data-label] {
+        transition-delay: 140ms;
+      }
+
+      [data-step].is-in [data-card] {
+        transition-delay: 280ms;
+      }
+    }
+
+    [data-step].is-on .gs-bar {
+      animation: gs-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+    }
+
+    [data-step].is-on .gs-cursor {
+      animation: gs-blink 520ms linear 1040ms forwards;
+    }
+
+    [data-step].is-on .gs-ai {
+      animation: gs-press 400ms cubic-bezier(0.22, 1, 0.36, 1) 1600ms forwards;
+    }
+
+    [data-step].is-on .gs-shimmer {
+      animation: gs-shimmer 600ms linear var(--d, 0ms) forwards;
+    }
+
+    [data-step].is-on .gs-photo {
+      animation: gs-fade 500ms cubic-bezier(0.22, 1, 0.36, 1) 2000ms forwards;
+    }
+
+    [data-step].is-on .gs-icon {
+      animation: gs-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
+    }
+
+    [data-step].is-on .gs-dot {
+      animation: gs-dot 600ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms forwards;
+    }
+
+    [data-step].is-on .gs-check {
+      animation: gs-draw 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    [data-step].is-on .gs-booking {
+      animation: gs-slide 600ms cubic-bezier(0.22, 1.35, 0.36, 1) 500ms forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-steps] [data-num] {
+      color: #3b342e;
+    }
+
+    .gs-bar,
+    .gs-icon,
+    .gs-ai {
+      scale: 1 1;
+      opacity: 1;
+    }
+
+    .gs-photo,
+    .gs-booking {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .gs-check {
+      stroke-dashoffset: 0;
+    }
+
+    .gs-dot {
+      fill: #2f9e5b;
+    }
+
+    .gs-cursor,
+    .gs-shimmer {
+      opacity: 0;
+    }
+  }
+
+  @keyframes gs-grow {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+
+  @keyframes gs-blink {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    15%,
+    45%,
+    75% {
+      opacity: 1;
+    }
+    30%,
+    60% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes gs-press {
+    0%,
+    100% {
+      scale: 1;
+    }
+    40% {
+      scale: 0.96;
+    }
+  }
+
+  @keyframes gs-shimmer {
+    0% {
+      opacity: 0;
+      translate: -40% 0;
+    }
+    20% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      translate: 420% 0;
+    }
+  }
+
+  @keyframes gs-fade {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes gs-pop {
+    0% {
+      scale: 0.6;
+      opacity: 0;
+    }
+    70% {
+      scale: 1.08;
+      opacity: 1;
+    }
+    100% {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+
+  @keyframes gs-dot {
+    0% {
+      scale: 1;
+      fill: #e2e8e9;
+    }
+    45% {
+      scale: 1.6;
+      fill: #2f9e5b;
+    }
+    100% {
+      scale: 1;
+      fill: #2f9e5b;
+    }
+  }
+
+  @keyframes gs-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes gs-slide {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const mockupLengths = [1700, 2700, 1800, 1200];
+
+  function shown(element: HTMLElement) {
+    return element.offsetHeight > 0;
+  }
+
+  function inView(element: HTMLElement, ratio: number) {
+    if (!shown(element)) return false;
+    const box = element.getBoundingClientRect();
+    const visible = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+    return visible / box.height >= ratio;
+  }
+
+  function watch(target: HTMLElement, play: () => void, ratio: number) {
+    if (shown(target) && inView(target, ratio)) {
+      play();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!shown(target) || !entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        play();
+      },
+      { threshold: ratio },
+    );
+    observer.observe(target);
+  }
+
+  function playDesktop(root: HTMLElement) {
+    if (root.dataset.played === '1' || !shown(root)) return;
+    root.dataset.played = '1';
+    root.classList.add('is-in');
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    let cursor = 0;
+    steps.forEach((step, index) => {
+      const visibleAt = 1280 + index * 420;
+      const start = Math.max(cursor, visibleAt);
+      window.setTimeout(() => step.classList.add('is-on'), start);
+      cursor = start + (mockupLengths[index] ?? 1200);
+    });
+  }
+
+  function playHeading(root: HTMLElement) {
+    if (root.dataset.played === '1' || !shown(root)) return;
+    root.dataset.played = '1';
+    root.classList.add('is-in');
+  }
+
+  function playStep(step: HTMLElement) {
+    if (step.dataset.played === '1' || !shown(step)) return;
+    step.dataset.played = '1';
+    step.classList.add('is-in');
+    window.setTimeout(() => step.classList.add('is-on'), 780);
+  }
+
+  function arm(root: HTMLElement) {
+    if (reduce.matches) {
+      root.classList.add('is-in');
+      root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-in', 'is-on'));
+      return;
+    }
+
+    if (desktop.matches) {
+      watch(root, () => playDesktop(root), 0.2);
+      return;
+    }
+
+    const heading = root.querySelector<HTMLElement>('[data-reveal]');
+    if (heading) watch(heading, () => playHeading(root), 0.6);
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
+      watch(step, () => playStep(step), 0.4);
+    });
+  }
+
+  const roots = [...document.querySelectorAll<HTMLElement>('[data-steps]')];
+  roots.forEach(arm);
+
+  window.addEventListener('hg:lang', () => {
+    roots.forEach((root) => {
+      if (!shown(root) || reduce.matches) return;
+      if (desktop.matches) {
+        if (inView(root, 0.2)) playDesktop(root);
+        return;
+      }
+      const heading = root.querySelector<HTMLElement>('[data-reveal]');
+      if (heading && inView(heading, 0.6)) playHeading(root);
+      root.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
+        if (inView(step, 0.4)) playStep(step);
+      });
+    });
+  });
+</script>

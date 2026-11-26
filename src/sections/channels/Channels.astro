@@ -17,13 +17,15 @@ const section = useTranslations(lang)('channels');
 
 const pieces = [
   {
+    id: 'booking',
     src: bookingUrl,
-    alt: 'Booking',
+    alt: 'Booking widget',
     width: 269,
     height: 578,
     class: 'top-[40.7%] left-0 z-10 w-[14.2%]',
   },
   {
+    id: 'social',
     src: socialUrl,
     alt: 'Social links',
     width: 325,
@@ -31,6 +33,7 @@ const pieces = [
     class: 'top-[11.9%] left-[16.7%] z-20 w-[20.8%]',
   },
   {
+    id: 'qr',
     src: qrCardUrl,
     alt: 'QR codes',
     width: 440,
@@ -38,6 +41,7 @@ const pieces = [
     class: 'top-[4.7%] left-[33.3%] z-30 w-[22.7%]',
   },
   {
+    id: 'social',
     src: instagramUrl,
     alt: 'Social links',
     width: 325,
@@ -45,6 +49,7 @@ const pieces = [
     class: 'top-[41.8%] left-[37.3%] z-[15] w-[19.2%]',
   },
   {
+    id: 'storefront',
     src: posterUrl,
     alt: 'Owner storefront',
     width: 437,
@@ -52,6 +57,7 @@ const pieces = [
     class: 'top-[33.6%] left-[54.2%] z-10 w-[29.1%]',
   },
   {
+    id: 'marketplace',
     src: marketplaceUrl,
     alt: 'HolidayGet Marketplace',
     width: 373,
@@ -59,6 +65,15 @@ const pieces = [
     class: 'top-0 left-[75.8%] z-[25] w-[23.4%]',
   },
 ];
+
+const labelIds = [
+  ['storefront', 'booking'],
+  ['booking', 'social', 'qr'],
+  ['agents', 'marketplace'],
+  ['marketplace'],
+];
+
+const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
 
 const tones: Record<string, string> = {
   ink: 'text-ink',
@@ -70,25 +85,59 @@ const tones: Record<string, string> = {
 <section id="channels" class="bg-canvas overflow-hidden">
   <div class="mx-auto max-w-[1440px] px-8 pt-16 lg:px-[84px] lg:pt-24">
     <h2 class="text-[34px] leading-[1.15] font-medium tracking-[-0.03em] lg:text-[64px] lg:leading-[1.22]">
-      {section.lines.map((line, lineIndex) => (
-        <>
-          {lineIndex > 0 && <br />}
-          {line.split(/(\s*\/\s*)/).map((part, partIndex) => {
-            const tone = part.includes('/')
-              ? 'slash'
-              : lineIndex === 0 && partIndex === 0
-                ? 'ink'
-                : 'muted';
-            return <span class={tones[tone]}>{part}</span>;
-          })}
-        </>
-      ))}
+      {section.lines.map((line, lineIndex) => {
+        let labelIndex = 0;
+        return (
+          <>
+            {lineIndex > 0 && <br />}
+            {line
+              .split(/(\s*\/\s*)/)
+              .filter((part) => part !== '')
+              .map((part) => {
+                if (part.includes('/')) {
+                  return <span class={tones.slash}>{part}</span>;
+                }
+                const id = labelIds[lineIndex][labelIndex];
+                labelIndex += 1;
+                return (
+                  <button
+                    type="button"
+                    data-label={id}
+                    class={id === 'storefront' ? tones.ink : tones.muted}
+                  >
+                    {part}
+                  </button>
+                );
+              })}
+          </>
+        );
+      })}
     </h2>
   </div>
 
   <ul class="mt-8 flex snap-x gap-4 overflow-x-auto px-8 pb-12 lg:hidden">
     {pieces.map((piece) => (
       <li class="w-[68%] shrink-0 snap-center">
+        <button type="button" data-piece={piece.id} class:list={['block w-full', pieceMotion]}>
+          <img
+            src={piece.src}
+            alt={piece.alt}
+            width={piece.width}
+            height={piece.height}
+            class="h-auto w-full"
+          />
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[1440px] lg:block">
+    {pieces.map((piece) => (
+      <button
+        type="button"
+        data-piece={piece.id}
+        class:list={['absolute block h-auto', pieceMotion, piece.class]}
+      >
         <img
           src={piece.src}
           alt={piece.alt}
@@ -96,19 +145,59 @@ const tones: Record<string, string> = {
           height={piece.height}
           class="h-auto w-full"
         />
-      </li>
-    ))}
-  </ul>
-
-  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[1440px] lg:block">
-    {pieces.map((piece) => (
-      <img
-        src={piece.src}
-        alt={piece.alt}
-        width={piece.width}
-        height={piece.height}
-        class:list={['absolute h-auto', piece.class]}
-      />
+      </button>
     ))}
   </div>
 </section>
+
+<style>
+  #channels [data-label] {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #channels [data-piece] {
+      transition:
+        scale 500ms cubic-bezier(0.4, 0, 0.2, 1),
+        filter 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  #channels:has([data-piece]:is(:hover, :focus-visible)) [data-label],
+  #channels:has([data-label]:is(:hover, :focus-visible)) [data-label] {
+    color: #b9c9cb;
+  }
+
+  #channels:has([data-piece='storefront']:is(:hover, :focus-visible)) [data-label='storefront'],
+  #channels:has([data-label='storefront']:is(:hover, :focus-visible)) [data-label='storefront'],
+  #channels:has([data-piece='booking']:is(:hover, :focus-visible)) [data-label='booking'],
+  #channels:has([data-label='booking']:is(:hover, :focus-visible)) [data-label='booking'],
+  #channels:has([data-piece='social']:is(:hover, :focus-visible)) [data-label='social'],
+  #channels:has([data-label='social']:is(:hover, :focus-visible)) [data-label='social'],
+  #channels:has([data-piece='qr']:is(:hover, :focus-visible)) [data-label='qr'],
+  #channels:has([data-label='qr']:is(:hover, :focus-visible)) [data-label='qr'],
+  #channels:has([data-piece='agents']:is(:hover, :focus-visible)) [data-label='agents'],
+  #channels:has([data-label='agents']:is(:hover, :focus-visible)) [data-label='agents'],
+  #channels:has([data-piece='marketplace']:is(:hover, :focus-visible)) [data-label='marketplace'],
+  #channels:has([data-label='marketplace']:is(:hover, :focus-visible)) [data-label='marketplace'] {
+    color: #3b342e;
+  }
+
+  #channels [data-piece]:is(:hover, :focus-visible),
+  #channels:has([data-label='storefront']:is(:hover, :focus-visible)) [data-piece='storefront'],
+  #channels:has([data-label='booking']:is(:hover, :focus-visible)) [data-piece='booking'],
+  #channels:has([data-label='social']:is(:hover, :focus-visible)) [data-piece='social'],
+  #channels:has([data-label='qr']:is(:hover, :focus-visible)) [data-piece='qr'],
+  #channels:has([data-label='marketplace']:is(:hover, :focus-visible)) [data-piece='marketplace'] {
+    z-index: 40;
+    scale: 1.06;
+    filter: drop-shadow(0 18px 28px rgb(59 52 46 / 0.22));
+  }
+</style>

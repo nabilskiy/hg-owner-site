@@ -1,8 +1,14 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import boatUrl from '@/assets/solutions/boat.png?url';
 import fiveHundredUrl from '@/assets/solutions/five-hundred.png?url';
+import sunriseUrl from '@/assets/solutions/sunrise.mp4?url';
+import toursUrl from '@/assets/solutions/tours.png?url';
+import eventsUrl from '@/assets/solutions/events.png?url';
+import boatRentalUrl from '@/assets/solutions/boat-rental.png?url';
+import equipmentUrl from '@/assets/solutions/equipment.png?url';
+import transfersUrl from '@/assets/solutions/transfers.png?url';
+import restaurantsUrl from '@/assets/solutions/restaurants.png?url';
 
 interface Props {
   lang: Locale;
@@ -10,6 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const section = useTranslations(lang)('solutions');
+const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, restaurantsUrl];
 ---
 
 <section id="solutions" class="bg-canvas py-16 lg:py-24">
@@ -18,23 +25,53 @@ const section = useTranslations(lang)('solutions');
       <h2 class="max-w-[12ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]">
         {section.title}
       </h2>
-      <p class="mt-4 text-sm text-ink/70">{section.coverage}</p>
-      <img
-        src={fiveHundredUrl}
-        alt="500"
-        width="334"
-        height="174"
-        class="mt-6 w-[min(100%,320px)]"
-      />
+      <p class="mt-5 text-sm text-ink">{section.coverage}</p>
+      <svg class="five-hundred mt-6" viewBox="0 0 430 172" aria-hidden="true">
+        <defs>
+          <mask
+            id={`five-mask-${lang}`}
+            maskUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="430"
+            height="172"
+          >
+            <rect width="430" height="172" fill="black"></rect>
+            <text
+              x="0"
+              y="169"
+              fill="white"
+              font-family="Impact, Haettenschweiler, sans-serif"
+              font-weight="400"
+              font-style="normal"
+              font-size="210.15"
+              letter-spacing="0"
+            >
+              150+
+            </text>
+          </mask>
+        </defs>
+        <foreignObject x="0" y="0" width="430" height="172" mask={`url(#five-mask-${lang})`}>
+          <video
+            xmlns="http://www.w3.org/1999/xhtml"
+            data-five-hundred
+            src={sunriseUrl}
+            poster={fiveHundredUrl}
+            width="430"
+            height="172"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </foreignObject>
+      </svg>
     </div>
     <ul class="solutions-list">
-      {section.items.map((item) => (
+      {section.items.map((item, index) => (
         <li>
           <button type="button" class:list={['solutions-row', { 'is-default': item.featured }]}>
-            <span class="mark">
-              <img src={boatUrl} alt="" width="208" height="100" class="photo" />
-              <span class="ring" aria-hidden="true"></span>
-            </span>
+            <img src={icons[index]} alt="" width="90" height="90" class="icon" />
             <span class="min-w-0 flex-1 text-left">
               <span class="block text-xl font-semibold tracking-[-0.02em] text-ink">
                 {item.title}
@@ -60,8 +97,19 @@ const section = useTranslations(lang)('solutions');
 </section>
 
 <style>
-  .solutions-list {
-    border-top: 1px solid rgb(59 52 46 / 0.12);
+  .five-hundred {
+    display: block;
+    width: 430px;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .five-hundred video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .solutions-row {
@@ -71,7 +119,7 @@ const section = useTranslations(lang)('solutions');
     gap: 1.25rem;
     border: 0;
     border-bottom: 1px solid rgb(59 52 46 / 0.12);
-    padding: 1.1rem 0;
+    padding: 0.85rem 0.25rem;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -83,85 +131,22 @@ const section = useTranslations(lang)('solutions');
     border-radius: 12px;
   }
 
-  .mark {
-    position: relative;
-    display: grid;
-    width: 7.5rem;
-    min-width: 0;
+  .icon {
+    width: 4rem;
+    height: 4rem;
     flex: none;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  @media (min-width: 1024px) {
-    .mark {
-      width: 11rem;
-      place-items: start center;
-    }
-  }
-
-  .ring,
-  .photo {
-    grid-area: 1 / 1;
-  }
-
-  .ring {
-    width: 64px;
-    height: 64px;
-    border-radius: 999px;
-    background: conic-gradient(from 140deg, #e7d3c4, #d5e0df, #ecd9cf, #d9c8b8, #e7d3c4);
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 1.5px),
-      #000 calc(100% - 1px)
-    );
-    mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  }
-
-  .photo {
-    height: 64px;
-    width: 7.5rem;
     object-fit: contain;
-    opacity: 0;
+    transform-origin: center;
   }
 
-  @media (min-width: 1024px) {
-    .photo {
-      height: 72px;
-      width: 9.5rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .icon {
+      transition: scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
-  .solutions-row.is-default .photo,
-  .solutions-list:hover .solutions-row:hover .photo,
-  .solutions-list:focus-within .solutions-row:focus .photo {
-    opacity: 1;
-  }
-
-  .solutions-list:hover .solutions-row .photo,
-  .solutions-list:focus-within .solutions-row .photo {
-    opacity: 0;
-  }
-
-  .solutions-list:hover .solutions-row:hover .photo,
-  .solutions-list:focus-within .solutions-row:focus .photo {
-    opacity: 1;
-  }
-
-  .solutions-row.is-default .ring,
-  .solutions-list:hover .solutions-row:hover .ring,
-  .solutions-list:focus-within .solutions-row:focus .ring {
-    opacity: 0;
-  }
-
-  .solutions-list:hover .ring,
-  .solutions-list:focus-within .ring {
-    opacity: 1;
-  }
-
-  .solutions-list:hover .solutions-row:hover .ring,
-  .solutions-list:focus-within .solutions-row:focus .ring {
-    opacity: 0;
+  .solutions-row:is(:hover, :focus-visible) .icon {
+    scale: 1.08;
   }
 
   .arrow {
@@ -197,3 +182,22 @@ const section = useTranslations(lang)('solutions');
     color: white;
   }
 </style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function syncVideos() {
+    document.querySelectorAll<HTMLVideoElement>('[data-five-hundred]').forEach((video) => {
+      if (reduceMotion.matches) {
+        video.pause();
+        return;
+      }
+      video.play().catch(() => {
+        /* autoplay can be blocked until the tab is visible */
+      });
+    });
+  }
+
+  syncVideos();
+  reduceMotion.addEventListener('change', syncVideos);
+</script>

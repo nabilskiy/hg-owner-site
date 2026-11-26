@@ -22,21 +22,36 @@ const markColors = [
   '#f36434',
 ];
 
-const cardTones: Record<string, string> = {
-  blue: 'bg-[#e6f4f5] justify-center',
-  pink: 'bg-[#f7d8d2] justify-center',
-  cream: 'bg-[#efefda] justify-start pt-6',
+const cardFills: Record<string, string> = {
+  blue: 'bg-[#e6f4f5]',
+  pink: 'bg-[#f7d8d2]',
+  cream: 'bg-[#efefda]',
 };
+
+const cardHeights: Record<string, string> = {
+  blue: 'h-[94px] lg:h-[111px]',
+  pink: 'h-[121px] lg:h-[142px]',
+  cream: 'h-[148px] lg:h-[174px]',
+};
+
+function statParts(value: string) {
+  const match = /^(\D*?)(\d+)(.*)$/.exec(value);
+  return {
+    prefix: match?.[1] ?? '',
+    number: match?.[2] ?? '0',
+    suffix: match?.[3] ?? '',
+  };
+}
 ---
 
 <section id="effect" class="bg-canvas" data-effect>
-  <div data-track class="relative h-[170vh]">
+  <div data-track class="relative h-[220vh]">
     <div class="sticky top-0 h-svh">
       <div class="relative mx-auto h-full max-w-[1440px]">
         <div class="px-8 pt-[10vh] lg:px-[84px] lg:pt-[12vh]">
           <p
             data-ghost
-            class="text-[40px] leading-none font-medium tracking-[-0.04em] text-[#e4e8e8] lg:text-[150px]"
+            class="text-[40px] leading-none font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px]"
           >
             {copy.ghostLines.map((line, index) => (
               <>
@@ -56,20 +71,38 @@ const cardTones: Record<string, string> = {
             {copy.tail}
           </h2>
         </div>
-        <ul class="absolute right-8 bottom-8 left-8 grid gap-4 sm:grid-cols-3 lg:right-auto lg:bottom-12 lg:left-1/2 lg:w-[947px] lg:-translate-x-1/2 lg:grid-cols-3 lg:gap-[25px]">
-          {copy.stats.map((stat) => (
-            <li
-              class:list={[
-                'flex h-[148px] flex-col items-end rounded-3xl px-6 pb-6 text-right lg:h-[174px]',
-                cardTones[stat.tone],
-              ]}
-            >
-              <p class="text-[28px] leading-none font-semibold tracking-[-0.03em] text-ink">
-                {stat.value}
-              </p>
-              <p class="mt-2 max-w-[16rem] text-sm leading-snug text-ink">{stat.label}</p>
-            </li>
-          ))}
+        <ul
+          data-stats
+          class="absolute right-8 bottom-8 left-8 grid items-end gap-4 sm:grid-cols-3 lg:right-auto lg:bottom-12 lg:left-1/2 lg:w-[947px] lg:-translate-x-1/2 lg:grid-cols-3 lg:gap-[25px]"
+        >
+          {copy.stats.map((stat) => {
+            const parts = statParts(stat.value);
+            return (
+              <li data-stat={stat.tone} class:list={['relative w-full', cardHeights[stat.tone]]}>
+                <div
+                  data-stat-fill
+                  class:list={[
+                    'absolute inset-0 origin-bottom rounded-t-3xl',
+                    cardFills[stat.tone],
+                  ]}
+                ></div>
+                <div
+                  data-stat-copy
+                  class="relative flex h-full flex-col items-end px-6 pt-6 text-right lg:pt-7"
+                >
+                  <p
+                    data-count={parts.number}
+                    data-prefix={parts.prefix}
+                    data-suffix={parts.suffix}
+                    class="text-[28px] leading-none font-semibold tracking-[-0.03em] text-ink"
+                  >
+                    {parts.prefix}0{parts.suffix}
+                  </p>
+                  <p class="mt-2 max-w-[16rem] text-sm leading-snug text-ink">{stat.label}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>
@@ -91,19 +124,65 @@ const cardTones: Record<string, string> = {
       rise = Math.max(ink.offsetTop - ghost.offsetTop - 12, 0);
     };
 
+    let grown = false;
+
+    const writeCount = (el: HTMLElement, value: number) => {
+      el.textContent = `${el.dataset.prefix ?? ''}${value}${el.dataset.suffix ?? ''}`;
+    };
+
+    const playCounts = () => {
+      root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+        const tone = el.closest<HTMLElement>('[data-stat]')?.dataset.stat ?? 'blue';
+        const delay = tone === 'pink' ? 700 : tone === 'cream' ? 1400 : 0;
+        const target = Number(el.dataset.count);
+        if (!Number.isFinite(target) || target <= 0) {
+          writeCount(el, Number(el.dataset.count) || 0);
+          return;
+        }
+        const stepMs = 700 / target;
+        window.setTimeout(() => {
+          let current = 0;
+          const tick = () => {
+            current += 1;
+            writeCount(el, current);
+            if (current < target) window.setTimeout(tick, stepMs);
+          };
+          window.setTimeout(tick, stepMs);
+        }, delay);
+      });
+    };
+
+    const reveal = () => {
+      if (grown) return;
+      grown = true;
+      root.classList.add('is-grown');
+      if (reduceMotion.matches) {
+        root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+          writeCount(el, Number(el.dataset.count) || 0);
+        });
+        return;
+      }
+      playCounts();
+    };
+
     const update = () => {
+      if (track.offsetHeight === 0) return;
+
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';
+        reveal();
         return;
       }
 
       const rect = track.getBoundingClientRect();
       const travel = Math.max(track.offsetHeight - window.innerHeight, 0);
       const passed = Math.min(Math.max(-rect.top, 0), travel);
-      const progress = travel === 0 ? 0 : passed / travel;
-      ink.style.transform = `translate3d(0, ${(-rise * progress).toFixed(2)}px, 0)`;
-      ghost.style.filter = progress > 0.01 ? `blur(${(progress * 6).toFixed(2)}px)` : '';
+      const riseDistance = Math.min(travel, window.innerHeight * 0.7);
+      const textProgress = riseDistance === 0 ? 1 : Math.min(passed / riseDistance, 1);
+      ink.style.transform = `translate3d(0, ${(-rise * textProgress).toFixed(2)}px, 0)`;
+      ghost.style.filter = textProgress > 0.01 ? `blur(${(textProgress * 6).toFixed(2)}px)` : '';
+      if (textProgress >= 1) reveal();
     };
 
     measure();
@@ -122,3 +201,41 @@ const cardTones: Record<string, string> = {
 
   document.querySelectorAll<HTMLElement>('[data-effect]').forEach(setup);
 </script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    #effect [data-stat-fill] {
+      scale: 1 0;
+      transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #effect [data-stat-copy] {
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    #effect.is-grown [data-stat-fill] {
+      scale: 1 1;
+    }
+
+    #effect.is-grown [data-stat-copy] {
+      opacity: 1;
+    }
+
+    #effect.is-grown [data-stat='pink'] [data-stat-fill] {
+      transition-delay: 700ms;
+    }
+
+    #effect.is-grown [data-stat='cream'] [data-stat-fill] {
+      transition-delay: 1400ms;
+    }
+
+    #effect.is-grown [data-stat='pink'] [data-stat-copy] {
+      transition-delay: 700ms;
+    }
+
+    #effect.is-grown [data-stat='cream'] [data-stat-copy] {
+      transition-delay: 1400ms;
+    }
+  }
+</style>

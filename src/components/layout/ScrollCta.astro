@@ -1,0 +1,53 @@
+---
+import { appUrl } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const hero = useTranslations(lang)('hero');
+---
+
+<div
+  data-scroll-cta
+  class="pointer-events-none fixed right-4 bottom-5 z-40 flex translate-y-3 items-center gap-2 opacity-0 motion-safe:transition-[opacity,translate] motion-safe:duration-300 lg:right-8 lg:bottom-8 lg:gap-3"
+>
+  <a
+    href={appUrl()}
+    class="inline-flex h-12 items-center rounded-full bg-primary px-5 text-[15px] font-medium whitespace-nowrap text-white shadow-[0_8px_20px_rgb(199_66_49/0.28)]"
+  >
+    {hero.startFree}
+  </a>
+  <a
+    href="#hero"
+    class="inline-flex h-12 items-center rounded-full bg-white px-5 text-[15px] font-medium whitespace-nowrap text-ink shadow-[0_8px_24px_rgb(59_52_46/0.16)]"
+  >
+    {hero.seeHow}
+  </a>
+</div>
+
+<script>
+  const bars = document.querySelectorAll<HTMLElement>('[data-scroll-cta]');
+  const revealAfter = 160;
+
+  const update = () => {
+    const shown = window.scrollY > revealAfter;
+    bars.forEach((bar) => {
+      bar.classList.toggle('is-in', shown);
+    });
+  };
+
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+</script>
+
+<style>
+  [data-scroll-cta].is-in {
+    pointer-events: auto;
+    translate: 0;
+    opacity: 1;
+  }
+</style>

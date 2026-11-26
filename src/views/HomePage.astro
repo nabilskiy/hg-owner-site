@@ -1,0 +1,84 @@
+---
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import ScrollCta from '@/components/layout/ScrollCta.astro';
+import { siteName } from '@/config/site';
+import { locales } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Channels from '@/sections/channels/Channels.astro';
+import CreateOnce from '@/sections/create-once/CreateOnce.astro';
+import Ecosystem from '@/sections/ecosystem/Ecosystem.astro';
+import Effect from '@/sections/effect/Effect.astro';
+import Faq from '@/sections/faq/Faq.astro';
+import GettingStarted from '@/sections/getting-started/GettingStarted.astro';
+import Hero from '@/sections/hero/Hero.astro';
+import OwnerApp from '@/sections/owner-app/OwnerApp.astro';
+import OwnerIntro from '@/sections/owner-intro/OwnerIntro.astro';
+import Pricing from '@/sections/pricing/Pricing.astro';
+import Solutions from '@/sections/solutions/Solutions.astro';
+import SoundFamiliar from '@/sections/sound-familiar/SoundFamiliar.astro';
+
+const pages = locales.map((lang) => {
+  const t = useTranslations(lang);
+  return {
+    lang,
+    title: t('hero').title,
+    description: t('common').metaDescription,
+    faqItems: t('faq').items.map((item) => ({
+      q: item.q,
+      a: 'a' in item ? item.a : undefined,
+    })),
+  };
+});
+
+const english = pages.find((page) => page.lang === 'en');
+if (!english) {
+  throw new Error('Missing English homepage copy');
+}
+const localeTitles = Object.fromEntries(
+  pages.map((page) => [page.lang, `${page.title} · ${siteName}`]),
+);
+---
+
+<BaseLayout
+  lang="en"
+  title={english.title}
+  description={english.description}
+  faqItems={english.faqItems}
+  canonicalPath="/"
+  localeTitles={localeTitles}
+>
+  <Fragment slot="header">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Header lang={page.lang} />
+        <div class="h-20" aria-hidden="true"></div>
+      </div>
+    ))}
+  </Fragment>
+  {pages.map((page) => (
+    <div data-locale={page.lang}>
+      <Hero lang={page.lang} />
+      <SoundFamiliar lang={page.lang} />
+      <OwnerIntro lang={page.lang} />
+      <OwnerApp lang={page.lang} />
+      <CreateOnce lang={page.lang} />
+      <Channels lang={page.lang} />
+      <Effect lang={page.lang} />
+      <Solutions lang={page.lang} />
+      <GettingStarted lang={page.lang} />
+      <Ecosystem lang={page.lang} />
+      <Pricing lang={page.lang} />
+      <Faq lang={page.lang} />
+      <ScrollCta lang={page.lang} />
+    </div>
+  ))}
+  <Fragment slot="footer">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Footer lang={page.lang} />
+      </div>
+    ))}
+  </Fragment>
+</BaseLayout>

@@ -19,7 +19,7 @@ export function useTranslations(lang: Locale) {
   };
 }
 
-export function localizedPath(lang: Locale, path: string): string {
+export function localizedPath(_lang: Locale, path: string): string {
   if (/^https?:\/\//.test(path)) {
     return path;
   }
@@ -35,8 +35,8 @@ export function localizedPath(lang: Locale, path: string): string {
         : `/${pathname}`;
 
   if (normalized === '/') {
-    return `/${lang}/${hash}`;
+    return hash ? `/${hash}` : '/';
   }
 
-  return `/${lang}${normalized}${hash}`;
+  return `${normalized}${hash}`;
 }

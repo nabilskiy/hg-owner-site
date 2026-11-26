@@ -31,7 +31,7 @@ function hrefFor(path: string): string {
 }
 ---
 
-<header class="sticky top-0 z-40 bg-white">
+<header class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgb(59_52_46/0.08)]">
   <div class="relative mx-auto flex h-20 w-full max-w-[1440px] items-center px-[18px] lg:px-[60px]">
     <a href={localizedPath(lang, '/')} class="relative z-10 shrink-0">
       <img src={logoUrl} width="176" height="35" alt={siteName} class="h-[35px] w-auto" />
@@ -87,10 +87,9 @@ function hrefFor(path: string): string {
         forTravelersHref={appUrl()}
         languageLabel={nav.language}
         languages={locales.map((locale) => ({
-          href: localizedPath(locale, '/'),
+          code: locale,
           label: languageLabels[locale],
           current: locale === lang,
-          hreflang: locale,
         }))}
       />
     </div>

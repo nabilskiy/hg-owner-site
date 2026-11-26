@@ -39,6 +39,7 @@
     "appStore": "Download on the App Store",
     "stageAlt": "Planner and marketplace on a sunset beach",
     "startSelling": "Start selling",
+    "startFree": "Start free",
     "seeHow": "See how it works",
     "planner": {
       "label": "Planner",
@@ -189,11 +190,12 @@
       {
         "id": "sell",
         "label": "Sell",
-        "title": "Sell everywhere your guests already are",
-        "body": "Create an Experience once and offer it through every channel. The source of each booking is saved automatically.",
+        "title": "Your customers. Your money.\nWho invited the middleman?",
+        "body": "Take direct bookings through your website, booking widget, links and QR codes.",
+        "highlight": "Pay 0% HolidayGet commission on direct bookings.",
         "points": [
-          "Owner Storefront",
-          "Booking Widget",
+          "Owner storefront",
+          "Booking widget for your own website",
           "Agents and partners, each with their own booking source",
           "Publishing to the HolidayGet Marketplace as an extra channel"
         ]
@@ -205,10 +207,31 @@
       { "id": "marketplace", "label": "Marketplace" }
     ]
   },
+  "pricing": {
+    "title": "We're in your business. Not in your pocket.",
+    "question": "How much of my revenue will this cost me?",
+    "stats": [
+      {
+        "value": "Fixed",
+        "label": "SaaS subscription",
+        "body": "One fixed plan for your business."
+      },
+      {
+        "value": "0%",
+        "label": "HolidayGet commission on direct bookings",
+        "body": "Bookings from your website, widget, links and QR codes."
+      },
+      {
+        "value": "15 days",
+        "label": "Free trial",
+        "body": "The trial starts after your first booking."
+      }
+    ]
+  },
   "solutions": {
     "eyebrow": "Solutions",
     "title": "Built for every kind of experience",
-    "coverage": "Coverage of over 500 types of businesses",
+    "coverage": "Coverage of over more than 150 types of businesses",
     "items": [
       {
         "title": "Tours & Activities",
@@ -388,18 +411,19 @@
           { "id": "customers", "label": "Customers" },
           { "id": "payments", "label": "Payments" },
           { "id": "insights", "label": "Insights" },
-          { "id": "marketplace", "label": "Marketplace" }
+          { "id": "marketplace", "label": "Marketplace" },
+          { "id": "aiAssistant", "label": "AI assistant" }
         ]
       },
       {
         "title": "Solutions",
         "links": [
-          { "id": "tours", "label": "Tours" },
-          { "id": "events", "label": "Events" },
-          { "id": "transport", "label": "Transport" },
-          { "id": "rentGear", "label": "Rent gear" },
+          { "id": "tours", "label": "Tours & Activities" },
+          { "id": "events", "label": "Events & Tickets" },
           { "id": "boatRental", "label": "Boat rental" },
-          { "id": "restaurant", "label": "Restaurant" }
+          { "id": "rentGear", "label": "Equipment Rental" },
+          { "id": "transport", "label": "Transfers & Transport" },
+          { "id": "restaurant", "label": "Restaurants" }
         ]
       },
       {
@@ -407,20 +431,22 @@
         "links": [
           { "id": "helpCenter", "label": "Help center" },
           { "id": "guides", "label": "Guides" },
-          { "id": "faq", "label": "FAQ" },
           { "id": "blog", "label": "Blog" },
-          { "id": "pricing", "label": "Pricing" }
+          { "id": "pricing", "label": "Pricing" },
+          { "id": "support", "label": "Support" }
         ]
       },
       {
         "title": "Company and legal",
         "links": [
+          { "id": "about", "label": "About" },
           { "id": "contact", "label": "Contact" },
           { "id": "terms", "label": "Terms and Conditions" },
           { "id": "privacy", "label": "Privacy Policy" },
           { "id": "cookies", "label": "Cookies Policy" },
           { "id": "accessibility", "label": "Accessibility" },
-          { "id": "legalNotice", "label": "Legal notice" }
+          { "id": "legalNotice", "label": "Legal notice" },
+          { "id": "accountDeletion", "label": "Account deletion" }
         ]
       }
     ]

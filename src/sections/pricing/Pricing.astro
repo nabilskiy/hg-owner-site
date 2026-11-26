@@ -1,0 +1,49 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const section = useTranslations(lang)('pricing');
+---
+
+<section id="pricing" class="overflow-hidden bg-[#e8eeeb] py-16 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-8 lg:px-[84px]">
+    <h2 class="max-w-[14ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]">
+      {section.title}
+    </h2>
+    <div class="relative mt-10 lg:mt-16">
+      <p
+        class="pointer-events-none max-w-[14ch] text-[clamp(2.75rem,7vw,6.25rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-[#d5ded9] select-none"
+        aria-hidden="true"
+      >
+        {section.question}
+      </p>
+      <ul class="relative z-10 -mt-10 grid gap-10 sm:grid-cols-3 lg:-mt-24 lg:gap-0">
+        {section.stats.map((stat, index) => (
+          <li
+            class:list={[
+              index > 0 &&
+                'border-t border-[#d5ddd8] pt-8 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8 lg:pl-12',
+              index < section.stats.length - 1 && 'sm:pr-8 lg:pr-12',
+            ]}
+          >
+            <p
+              class:list={[
+                'text-[52px] leading-none font-semibold tracking-[-0.04em] lg:text-[72px]',
+                index === 1 ? 'text-[#dc5034]' : 'text-ink',
+              ]}
+            >
+              {stat.value}
+            </p>
+            <p class="mt-4 max-w-[18ch] text-base font-semibold text-ink">{stat.label}</p>
+            <p class="mt-2 max-w-[26ch] text-sm leading-relaxed text-ink">{stat.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
