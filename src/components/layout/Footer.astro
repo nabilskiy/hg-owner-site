@@ -39,7 +39,8 @@ function hrefFor(id: string): string {
           <li>
             <a
               href={link.href}
-              class="inline-flex h-11 items-center gap-2 rounded-full border border-[#ddd8d3] px-5 text-[15px] font-medium text-ink"
+              data-social
+              class="inline-flex h-11 items-center gap-2 rounded-full border border-[#ddd8d3] px-5 text-[15px] font-medium text-ink motion-safe:transition-[translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-[3px]"
               target="_blank"
               rel="noreferrer"
             >
@@ -98,7 +99,7 @@ function hrefFor(id: string): string {
                 <li>
                   <a
                     href={href}
-                    class="text-[15px] text-ink"
+                    class="link-draw text-[15px] text-ink"
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {link.label}

@@ -10,20 +10,20 @@ const { lang } = Astro.props;
 const section = useTranslations(lang)('pricing');
 ---
 
-<section id="pricing" class="bg-[#e8eeeb] [--cols-gap:2.5rem] lg:[--cols-gap:3.5rem]" data-pricing>
+<section id="pricing" class="bg-[#e8eeeb] [--cols-gap:1.25rem] lg:[--cols-gap:3.5rem]" data-pricing>
   <div data-track class="relative h-[200vh]">
     <div class="sticky top-0 h-svh">
-      <div class="mx-auto w-full max-w-[1440px] px-8 pt-[12vh] pb-10 lg:px-[84px] lg:pt-[10vh] lg:pb-16">
+      <div class="mx-auto w-full max-w-[1440px] px-5 pt-24 pb-6 lg:px-[84px] lg:pt-[10vh] lg:pb-16">
         <div class="relative">
           <p
             data-ghost
-            class="text-[40px] leading-[0.9] font-medium tracking-[-0.045em] text-[#c5d0cc] lg:text-[128px] lg:leading-[0.86]"
+            class="text-[40px] leading-[0.95] font-medium tracking-[-0.045em] text-[#c5d0cc] lg:text-[128px] lg:leading-[0.86]"
           >
             {section.question}
           </p>
           <h2
             data-ink
-            class="absolute inset-x-0 bottom-0 z-10 text-[32px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]"
+            class="absolute inset-x-0 bottom-0 z-10 text-[24px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]"
           >
             {section.title.includes('. ')
               ? section.title.split('. ').map((part, index, parts) => (
@@ -36,26 +36,27 @@ const section = useTranslations(lang)('pricing');
               : section.title}
           </h2>
         </div>
-        <ul class="mt-[var(--cols-gap)] grid grid-cols-3 gap-0">
+        <ul class="mt-[var(--cols-gap)] grid grid-cols-1 gap-0 lg:grid-cols-3">
           {section.stats.map((stat, index) => (
             <li
               class:list={[
-                index > 0 && 'border-l border-[#d5ddd8] pl-4 sm:pl-8 lg:pl-12',
-                index < section.stats.length - 1 && 'pr-4 sm:pr-8 lg:pr-12',
+                index > 0 &&
+                  'border-t border-[#d5ddd8] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12',
+                index < section.stats.length - 1 && 'pb-4 lg:pb-0 lg:pr-12',
               ]}
             >
               <p
                 class:list={[
-                  'text-[32px] leading-none font-semibold tracking-[-0.04em] sm:text-[52px] lg:text-[72px]',
+                  'text-[40px] leading-none font-semibold tracking-[-0.04em] lg:text-[72px]',
                   index === 1 ? 'text-[#dc5034]' : 'text-ink',
                 ]}
               >
                 {stat.value}
               </p>
-              <p class="mt-3 max-w-[18ch] text-sm font-semibold text-ink lg:mt-4 lg:text-base">
+              <p class="mt-2 max-w-[28ch] text-sm font-semibold text-ink lg:mt-4 lg:max-w-[18ch] lg:text-base">
                 {stat.label}
               </p>
-              <p class="mt-2 max-w-[26ch] text-xs leading-relaxed text-ink sm:text-sm">
+              <p class="mt-1 max-w-[36ch] text-xs leading-relaxed text-ink lg:mt-2 lg:max-w-[26ch] lg:text-sm">
                 {stat.body}
               </p>
             </li>
@@ -82,6 +83,7 @@ const section = useTranslations(lang)('pricing');
     };
 
     const update = () => {
+      measure();
       if (track.offsetHeight === 0) return;
 
       if (reduceMotion.matches) {

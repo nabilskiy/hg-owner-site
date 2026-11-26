@@ -58,7 +58,7 @@ export default function MobileMenu({
 
   return (
     <details className="group lg:hidden">
-      <summary className="text-ink inline-flex size-11 cursor-pointer list-none items-center justify-center group-open:fixed group-open:top-0 group-open:right-[18px] group-open:z-[60] group-open:h-20 group-open:w-11 marker:content-none [&::-webkit-details-marker]:hidden">
+      <summary className="text-ink inline-flex size-11 shrink-0 cursor-pointer list-none items-center justify-center group-open:fixed group-open:top-0 group-open:right-3 group-open:z-[60] group-open:h-20 group-open:w-11 marker:content-none [&::-webkit-details-marker]:hidden">
         <svg
           width="18"
           height="14"

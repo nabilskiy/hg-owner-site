@@ -49,7 +49,7 @@ const hero = useTranslations(lang)('hero');
     Positions are measured on the 1440 export: stage is image 71 (1440×810).
   */}
   <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[1440px] lg:mt-[87px]">
-    <div class="relative aspect-[1440/810] w-full">
+    <div class="relative aspect-[1440/810] w-full" data-hero-stage>
       <Image
         src={background}
         alt={hero.stageAlt}
@@ -67,6 +67,8 @@ const hero = useTranslations(lang)('hero');
         alt=""
         width="713"
         height="393"
+        data-hero-piece
+        style="--i:0"
         class="pointer-events-none absolute top-[13.704%] left-[18.889%] h-[48.519%] w-[49.514%]"
       />
       <img
@@ -74,6 +76,8 @@ const hero = useTranslations(lang)('hero');
         alt=""
         width="395"
         height="721"
+        data-hero-piece
+        style="--i:1"
         class="pointer-events-none absolute top-[6.173%] left-[55.625%] h-[89.012%] w-[27.431%]"
       />
       <PlayButton
@@ -86,3 +90,71 @@ const hero = useTranslations(lang)('hero');
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    [data-hero-stage].will-rise [data-hero-piece]:not(.is-settled) {
+      opacity: 0;
+      translate: 0 28px;
+    }
+
+    [data-hero-stage].is-in [data-hero-piece] {
+      animation: hero-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    [data-hero-piece].is-settled {
+      animation: none;
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  function arm(root: HTMLElement) {
+    if (root.dataset.armed || root.offsetHeight === 0 || !desktop.matches) return;
+    root.dataset.armed = '1';
+    if (reduceMotion.matches) return;
+
+    root.classList.add('will-rise');
+    root.addEventListener('animationend', (event) => {
+      const piece = event.target;
+      if (piece instanceof HTMLElement && piece.hasAttribute('data-hero-piece')) {
+        piece.classList.add('is-settled');
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        root.classList.add('is-in');
+        observer.disconnect();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(root);
+  }
+
+  function armVisible() {
+    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(arm);
+  }
+
+  armVisible();
+  desktop.addEventListener('change', armVisible);
+  window.addEventListener('hg:lang', armVisible);
+</script>

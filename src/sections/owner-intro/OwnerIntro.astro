@@ -13,10 +13,10 @@ const copy = useTranslations(lang)('ownerIntro');
 <section id="owner-intro" class="bg-canvas" data-owner-intro>
   <div data-track class="relative h-[170vh]">
     <div class="sticky top-0 flex h-svh items-start">
-      <div class="relative z-30 mx-auto w-full max-w-[1440px] px-8 pt-[18vh] lg:px-[84px] lg:pt-[14vh]">
+      <div class="relative z-30 mx-auto w-full max-w-[1440px] px-5 pt-[16vh] lg:px-[84px] lg:pt-[14vh]">
         <p
           data-ghost
-          class="text-[40px] leading-[0.9] font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px] lg:leading-[0.85]"
+          class="text-[length:clamp(1.375rem,6.6vw,2.5rem)] leading-[0.9] font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px] lg:leading-[0.85]"
         >
           {copy.ghostLines[0]}
           <br />
@@ -24,7 +24,7 @@ const copy = useTranslations(lang)('ownerIntro');
         </p>
         <h2
           data-ink
-          class="relative z-10 mt-4 text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-8 lg:text-[78px] lg:leading-[0.95]"
+          class="relative z-10 mt-3 text-[length:clamp(1.25rem,6vw,2rem)] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:mt-8 lg:text-[78px]"
         >
           {copy.titleLines[0]}
           <br />
@@ -51,6 +51,9 @@ const copy = useTranslations(lang)('ownerIntro');
     };
 
     const update = () => {
+      measure();
+      if (track.offsetHeight === 0) return;
+
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';

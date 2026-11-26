@@ -21,7 +21,10 @@ export default function EcosystemTabs({
 
   return (
     <Tabs.Root defaultValue={first} className="flex min-h-0 flex-1 flex-col">
-      <Tabs.List aria-label={label} className="flex shrink-0 gap-x-8 gap-y-2 overflow-x-auto">
+      <Tabs.List
+        aria-label={label}
+        className="flex shrink-0 [scrollbar-width:none] flex-nowrap gap-x-8 overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
+      >
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab.id}

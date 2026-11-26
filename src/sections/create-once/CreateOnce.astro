@@ -13,10 +13,10 @@ const copy = useTranslations(lang)('createOnce');
 <section id="create-once" class="bg-canvas" data-create-once>
   <div data-track class="relative h-[170vh]">
     <div class="sticky top-0 flex h-svh items-start">
-      <div class="relative mx-auto w-full max-w-[1440px] px-8 pt-[18vh] lg:px-[84px] lg:pt-[14vh]">
+      <div class="relative mx-auto w-full max-w-[1440px] px-5 pt-[16vh] lg:px-[84px] lg:pt-[14vh]">
         <p
           data-ghost
-          class="text-[32px] leading-[0.92] font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px] lg:leading-[0.85]"
+          class="text-[length:clamp(1.35rem,6.8vw,2rem)] leading-[0.92] font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px] lg:leading-[0.85]"
         >
           {copy.ghostLines.map((line, index) => (
             <>
@@ -27,7 +27,7 @@ const copy = useTranslations(lang)('createOnce');
         </p>
         <h2
           data-ink
-          class="relative z-10 mt-4 text-[28px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-8 lg:text-[78px] lg:leading-[0.95]"
+          class="relative z-10 mt-3 text-[length:clamp(1.35rem,6.4vw,1.75rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-8 lg:text-[78px] lg:leading-[0.95]"
         >
           {copy.title}
         </h2>
@@ -52,6 +52,9 @@ const copy = useTranslations(lang)('createOnce');
     };
 
     const update = () => {
+      measure();
+      if (track.offsetHeight === 0) return;
+
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';

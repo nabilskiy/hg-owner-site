@@ -56,18 +56,21 @@ const tiles = [
 ];
 ---
 
-<section id="owner-app" class="relative z-10 bg-canvas lg:-mt-[56vh]">
-  <ul class="mx-auto flex max-w-[24rem] flex-col gap-16 px-8 py-16 lg:hidden">
+<section
+  id="owner-app"
+  class="-mt-[calc(100svh-16vh-11.88vw-1.25rem)] relative z-10 bg-canvas lg:-mt-[56vh]"
+>
+  <ul class="owner-app-scroll flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-14 lg:hidden">
     {tiles.map((tile) => (
-      <li class="group relative">
-        <div class:list={['absolute inset-x-0 top-12 bottom-0 rounded-3xl', tile.panelClass]} />
+      <li class="group relative w-[78%] shrink-0 snap-center">
+        <div class:list={['absolute inset-x-0 top-10 bottom-0 rounded-3xl', tile.panelClass]} />
         <img
           src={tile.src}
           alt={tile.title}
           width="375"
           height="833"
           class:list={[
-            'relative z-10 mx-auto w-[52%] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
+            'relative z-10 mx-auto w-[64%] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
             ease,
             'group-hover:z-20 group-hover:scale-[1.1] group-hover:blur-[0px]',
           ]}
@@ -96,9 +99,16 @@ const tiles = [
     ))}
   </ul>
 
-  <div class="@container relative mx-auto hidden aspect-[1280/661] w-full max-w-[1280px] lg:block">
-    {tiles.map((tile) => (
-      <article class:list={['group absolute hover:z-30', tile.card]}>
+  <div
+    class="@container relative mx-auto hidden aspect-[1280/661] w-full max-w-[1280px] lg:block"
+    data-owner-app
+  >
+    {tiles.map((tile, index) => (
+      <article
+        data-app-card
+        style={`--i:${index}`}
+        class:list={['group absolute hover:z-30', tile.card]}
+      >
         <div class:list={['absolute inset-x-0 rounded-3xl', tile.panel, tile.panelClass]} />
         <img
           src={tile.src}
@@ -142,3 +152,79 @@ const tiles = [
     ))}
   </div>
 </section>
+
+<style>
+  .owner-app-scroll {
+    scrollbar-width: none;
+  }
+
+  .owner-app-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-owner-app].will-rise [data-app-card]:not(.is-settled) {
+      opacity: 0;
+      translate: 0 32px;
+    }
+
+    [data-owner-app].is-in [data-app-card] {
+      animation: app-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+
+    [data-app-card].is-settled {
+      animation: none;
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
+  @keyframes app-rise {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  function arm(root: HTMLElement) {
+    if (root.dataset.armed || root.offsetHeight === 0 || !desktop.matches) return;
+    root.dataset.armed = '1';
+    if (reduceMotion.matches) return;
+
+    root.classList.add('will-rise');
+    root.addEventListener('animationend', (event) => {
+      const card = event.target;
+      if (card instanceof HTMLElement && card.hasAttribute('data-app-card')) {
+        card.classList.add('is-settled');
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        root.classList.add('is-in');
+        observer.disconnect();
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(root);
+  }
+
+  function armVisible() {
+    document.querySelectorAll<HTMLElement>('[data-owner-app]').forEach(arm);
+  }
+
+  armVisible();
+  desktop.addEventListener('change', armVisible);
+  window.addEventListener('hg:lang', armVisible);
+</script>

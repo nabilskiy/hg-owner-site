@@ -200,4 +200,81 @@ const tones: Record<string, string> = {
     scale: 1.06;
     filter: drop-shadow(0 18px 28px rgb(59 52 46 / 0.22));
   }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    #channels.is-passing [data-label] {
+      color: #b9c9cb;
+    }
+
+    #channels.is-passing [data-label].is-hot {
+      color: #3b342e;
+    }
+
+    #channels.is-passing [data-piece].is-hot {
+      z-index: 40;
+      scale: 1.06;
+      filter: drop-shadow(0 18px 28px rgb(59 52 46 / 0.22));
+    }
+  }
 </style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const order = ['storefront', 'booking', 'social', 'qr', 'marketplace'];
+
+  function clearHot(root: HTMLElement) {
+    root.querySelectorAll('.is-hot').forEach((node) => node.classList.remove('is-hot'));
+  }
+
+  function run(root: HTMLElement) {
+    let step = 0;
+    root.classList.add('is-passing');
+    const stop = () => {
+      root.classList.remove('is-passing');
+      clearHot(root);
+    };
+    root.addEventListener('pointerenter', stop, { once: true });
+
+    const tick = () => {
+      if (!root.classList.contains('is-passing')) return;
+      clearHot(root);
+      const id = order[step];
+      if (!id) {
+        root.classList.remove('is-passing');
+        return;
+      }
+      root.querySelectorAll(`[data-piece="${id}"], [data-label="${id}"]`).forEach((node) => {
+        node.classList.add('is-hot');
+      });
+      step += 1;
+      window.setTimeout(tick, 420);
+    };
+
+    tick();
+  }
+
+  function arm(root: HTMLElement) {
+    if (root.dataset.armed || root.offsetHeight === 0 || !desktop.matches) return;
+    root.dataset.armed = '1';
+    if (reduceMotion.matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        run(root);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(root);
+  }
+
+  function armVisible() {
+    document.querySelectorAll<HTMLElement>('#channels').forEach(arm);
+  }
+
+  armVisible();
+  desktop.addEventListener('change', armVisible);
+  window.addEventListener('hg:lang', armVisible);
+</script>

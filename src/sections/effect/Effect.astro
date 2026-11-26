@@ -29,9 +29,9 @@ const cardFills: Record<string, string> = {
 };
 
 const cardHeights: Record<string, string> = {
-  blue: 'h-[94px] lg:h-[111px]',
-  pink: 'h-[121px] lg:h-[142px]',
-  cream: 'h-[148px] lg:h-[174px]',
+  blue: 'h-[88px] lg:h-[111px]',
+  pink: 'h-[108px] lg:h-[142px]',
+  cream: 'h-[128px] lg:h-[174px]',
 };
 
 function statParts(value: string) {
@@ -48,10 +48,10 @@ function statParts(value: string) {
   <div data-track class="relative h-[220vh]">
     <div class="sticky top-0 h-svh">
       <div class="relative mx-auto h-full max-w-[1440px]">
-        <div class="px-8 pt-[10vh] lg:px-[84px] lg:pt-[12vh]">
+        <div class="px-5 pt-24 lg:px-[84px] lg:pt-[12vh]">
           <p
             data-ghost
-            class="text-[40px] leading-none font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px]"
+            class="text-[length:clamp(1.75rem,8.5vw,2.5rem)] leading-[0.92] font-medium tracking-[-0.04em] text-[#b9c9cb] lg:text-[150px] lg:leading-none"
           >
             {copy.ghostLines.map((line, index) => (
               <>
@@ -62,7 +62,7 @@ function statParts(value: string) {
           </p>
           <h2
             data-ink
-            class="relative z-10 mt-4 text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-6 lg:text-[64px]"
+            class="relative z-10 mt-3 text-[length:clamp(1.5rem,6.8vw,2rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-6 lg:text-[64px]"
           >
             {copy.lead}
             {copy.mark.split('').map((letter, index) => (
@@ -73,7 +73,7 @@ function statParts(value: string) {
         </div>
         <ul
           data-stats
-          class="absolute right-8 bottom-8 left-8 grid items-end gap-4 sm:grid-cols-3 lg:right-auto lg:bottom-12 lg:left-1/2 lg:w-[947px] lg:-translate-x-1/2 lg:grid-cols-3 lg:gap-[25px]"
+          class="absolute right-5 bottom-5 left-5 grid items-end gap-2 lg:right-auto lg:bottom-12 lg:left-1/2 lg:w-[947px] lg:-translate-x-1/2 lg:grid-cols-3 lg:gap-[25px]"
         >
           {copy.stats.map((stat) => {
             const parts = statParts(stat.value);
@@ -88,7 +88,7 @@ function statParts(value: string) {
                 ></div>
                 <div
                   data-stat-copy
-                  class="relative flex h-full flex-col items-end px-6 pt-6 text-right lg:pt-7"
+                  class="relative flex h-full flex-col items-end px-4 pt-3 text-right lg:px-6 lg:pt-7"
                 >
                   <p
                     data-count={parts.number}
@@ -166,6 +166,7 @@ function statParts(value: string) {
     };
 
     const update = () => {
+      measure();
       if (track.offsetHeight === 0) return;
 
       if (reduceMotion.matches) {

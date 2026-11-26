@@ -32,9 +32,37 @@ function hrefFor(path: string): string {
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgb(59_52_46/0.08)]">
-  <div class="relative mx-auto flex h-20 w-full max-w-[1440px] items-center px-[18px] lg:px-[60px]">
+  <div class="relative mx-auto flex h-20 w-full max-w-[1440px] items-center gap-1 px-3 lg:gap-0 lg:px-[60px]">
+    <MobileMenu
+      client:load
+      logoSrc={logoUrl}
+      logoAlt={siteName}
+      openLabel={nav.openMenu}
+      closeLabel={nav.closeMenu}
+      menuLabel={nav.menu}
+      items={navItems.map((item) => ({
+        href: hrefFor(item.href),
+        label: labels[item.key],
+        external: item.href.startsWith('http'),
+        disclosure: item.disclosure,
+      }))}
+      forTravelersLabel={nav.forTravelers}
+      forTravelersHref={appUrl()}
+      languageLabel={nav.language}
+      languages={locales.map((locale) => ({
+        code: locale,
+        label: languageLabels[locale],
+        current: locale === lang,
+      }))}
+    />
     <a href={localizedPath(lang, '/')} class="relative z-10 shrink-0">
-      <img src={logoUrl} width="176" height="35" alt={siteName} class="h-[35px] w-auto" />
+      <img
+        src={logoUrl}
+        width="176"
+        height="35"
+        alt={siteName}
+        class="h-[22px] w-auto lg:h-[35px]"
+      />
     </a>
     <nav aria-label={nav.menu} class="absolute inset-x-0 hidden justify-center lg:flex">
       <ul class="flex items-center gap-9">
@@ -42,11 +70,17 @@ function hrefFor(path: string): string {
           <li>
             <a
               href={hrefFor(item.href)}
-              class="inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink"
+              class="group inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink"
             >
               {labels[item.key]}
               {item.disclosure ? (
-                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                  class="motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
+                >
                   <path
                     d="M2.5 4.5 6 8l3.5-3.5"
                     fill="none"
@@ -62,36 +96,14 @@ function hrefFor(path: string): string {
         ))}
       </ul>
     </nav>
-    <div class="relative z-10 ml-auto flex items-center gap-3 lg:gap-4">
+    <div class="relative z-10 ml-auto flex shrink-0 items-center gap-2 lg:gap-4">
       <a
         href={appUrl()}
-        class="hidden h-11 items-center rounded-full border border-ink px-5 text-[15px] font-medium text-ink lg:inline-flex"
+        class="inline-flex h-9 items-center rounded-full border border-ink px-2.5 text-[13px] font-medium whitespace-nowrap text-ink lg:h-11 lg:px-5 lg:text-[15px]"
       >
         {nav.forTravelers}
       </a>
       <HeaderLanguage lang={lang} />
-      <MobileMenu
-        client:load
-        logoSrc={logoUrl}
-        logoAlt={siteName}
-        openLabel={nav.openMenu}
-        closeLabel={nav.closeMenu}
-        menuLabel={nav.menu}
-        items={navItems.map((item) => ({
-          href: hrefFor(item.href),
-          label: labels[item.key],
-          external: item.href.startsWith('http'),
-          disclosure: item.disclosure,
-        }))}
-        forTravelersLabel={nav.forTravelers}
-        forTravelersHref={appUrl()}
-        languageLabel={nav.language}
-        languages={locales.map((locale) => ({
-          code: locale,
-          label: languageLabels[locale],
-          current: locale === lang,
-        }))}
-      />
     </div>
   </div>
 </header>
