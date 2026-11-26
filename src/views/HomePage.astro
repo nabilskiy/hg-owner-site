@@ -1,7 +1,6 @@
 ---
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
-import ScrollCta from '@/components/layout/ScrollCta.astro';
 import { siteName } from '@/config/site';
 import { locales } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
@@ -71,7 +70,6 @@ const localeTitles = Object.fromEntries(
       <Ecosystem lang={page.lang} />
       <Pricing lang={page.lang} />
       <Faq lang={page.lang} />
-      <ScrollCta lang={page.lang} />
     </div>
   ))}
   <Fragment slot="footer">

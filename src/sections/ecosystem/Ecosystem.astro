@@ -12,19 +12,19 @@ const section = useTranslations(lang)('ecosystem');
 const tabs = section.tabs.map((tab) => ({
   id: tab.id,
   label: tab.label,
-  title: 'title' in tab ? tab.title : '',
-  body: 'body' in tab ? tab.body : '',
-  highlight: 'highlight' in tab ? tab.highlight : '',
-  points: 'points' in tab ? tab.points : [],
+  title: tab.title,
+  body: tab.body,
+  highlight: ('highlight' in tab ? tab.highlight : undefined) ?? '',
+  points: tab.points,
 }));
 ---
 
-<section id="ecosystem" class="bg-canvas py-16 lg:py-24">
-  <div class="mx-auto max-w-[1440px] px-8 lg:px-[84px]">
-    <h2 class="max-w-[16ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]">
+<section id="ecosystem" class="bg-canvas py-12 lg:flex lg:h-svh lg:flex-col lg:pt-24 lg:pb-6">
+  <div class="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-8 lg:min-h-0 lg:px-[84px]">
+    <h2 class="max-w-[18ch] shrink-0 text-[32px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:max-w-none lg:text-[40px]">
       {section.title}
     </h2>
-    <div class="mt-8 lg:mt-10">
+    <div class="mt-6 flex min-h-0 flex-1 flex-col lg:mt-4">
       <EcosystemTabs client:visible label={section.tabsLabel} tabs={tabs} />
     </div>
   </div>

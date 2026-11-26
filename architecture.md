@@ -10,8 +10,8 @@ A large informational marketing landing page for HolidayGet (ecosystem for exper
 - No backend. Fully static output.
 - Languages: EN and HR (more may be added).
 - Priorities, in order: **speed → adaptivity → visual quality / animations → maintainability**.
-- Design source (v7): `design/Home — v7 (1440).png` and `design/Home — v7 mobile (375).png`. Mobile baseline width is 375px. Supporting frames: `design/Navigation — menu open (375).png`, `design/CTAs.png`.
-- Per-section crops and media are not in the repo yet. They land under `design/screens/<section>/` before that section is rebuilt. Until that folder exists, do not redraw the section and do not invent assets, nav submenu items, collapsed FAQ answers, store URLs, or a video file.
+- Design source: `design/slide_1` through `design/slide_13_footer`, plus the full-page export `design/Home — v7 (1440).png`. Mobile baseline width is 375px. Supporting frames: `design/Navigation — menu open (375).png`, `design/CTAs.png`.
+- The homepage block order matches those slides. Further work is detail and animation inside the existing blocks. Do not invent assets, nav submenu items, collapsed FAQ answers, store URLs, or a video file.
 - `design/scaffold-prompt.md` is the original scaffold brief, not the visual source.
 
 ### Targets
@@ -34,8 +34,8 @@ A large informational marketing landing page for HolidayGet (ecosystem for exper
 | Interactive parts | **React** islands via `@astrojs/react` |
 | Language | TypeScript, `strict: true` |
 | Styling | **Tailwind CSS** (v4, via `@tailwindcss/vite`), design tokens in `@theme` |
-| UI animation | **Motion** (`motion/react`) inside islands |
-| Scroll animation | **GSAP + ScrollTrigger** — only if a section truly needs pinning/scrub. Not installed by default |
+| UI animation | **Motion** (`motion/react`) inside islands that need React state. The current page does not import it |
+| Scroll animation | A small script plus CSS in the `.astro` section (sticky track, `transform` and a little `filter`). Do not add GSAP for this parallax |
 | Carousel | Not used by v7. Do not add one unless a later screen needs it. Remove `embla-carousel-react` when the v3 beyond-basics section is deleted |
 | Accordion / tabs | Radix UI primitives (or native `<details>` where no animation is needed) |
 | Fonts | Self-hosted **Outfit** via **Fontsource**, `font-display: swap`, preloaded critical weights only |
@@ -62,7 +62,7 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 - **S3**: private, block all public access, versioning on. Access only through CloudFront OAC.
 - **CloudFront**: HTTP/2 + HTTP/3, Brotli/gzip on, `redirect-to-https`, custom error response → `/404.html`.
 - **URL rewrite function**: `/en/` → `/en/index.html`, `/en/page` → `/en/page/index.html` (Astro `build.format: 'directory'`).
-- **Root `/`**: redirect (302) to `/en/` or `/hr/` by `Accept-Language` in the CloudFront Function. Fallback `/en/`.
+- **Root `/`**: both locales render on this URL. Language is chosen in the page (header, footer, `localStorage`) and the other tree is hidden. `/en/` and `/hr/` still build, then the page replaces the address with `/`. Do not redirect `/` to `/en/` or `/hr/`.
 - **Cache policy**:
   - `/_astro/*` (hashed assets): `Cache-Control: public, max-age=31536000, immutable`
   - `*.html`, `sitemap*.xml`, `robots.txt`: `Cache-Control: public, max-age=0, must-revalidate`
@@ -77,7 +77,7 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 /
 ├─ architecture.md
 ├─ README.md
-├─ design/                      # full-page v7 exports + screens/<section>/, not shipped
+├─ design/                      # slide_1 … slide_13_footer + full-page v7 export, not shipped
 ├─ docs/
 │  └─ decisions.md              # ADR-style log, one short entry per decision
 ├─ public/                      # favicon, robots.txt, og images, static files
@@ -88,8 +88,10 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 │  │  └─ layout/                # Header, Footer, LanguageSwitcher, StickyCta
 │  ├─ sections/                 # <Name>.astro + islands/*.tsx only if interactive
 │  │  ├─ hero/
-│  │  ├─ already-here/
+│  │  ├─ sound-familiar/        # "They're already here"
+│  │  ├─ owner-intro/
 │  │  ├─ owner-app/
+│  │  ├─ create-once/
 │  │  ├─ channels/
 │  │  ├─ effect/
 │  │  ├─ solutions/
@@ -109,9 +111,10 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 │  │  ├─ consent.ts             # consent state + analytics loader
 │  │  └─ seo.ts                 # meta / JSON-LD builders
 │  ├─ layouts/BaseLayout.astro  # <html lang>, head, SEO, fonts, consent, Header/Footer slots
+│  ├─ views/HomePage.astro      # composes the landing in design order
 │  ├─ pages/
-│  │  ├─ index.astro            # locale entry (static fallback; real redirect at CDN)
-│  │  ├─ [lang]/index.astro     # landing page, composes sections in design order
+│  │  ├─ index.astro            # renders HomePage at /
+│  │  ├─ [lang]/index.astro     # same HomePage; the URL is rewritten to /
 │  │  └─ 404.astro
 │  └─ styles/global.css         # @import "tailwindcss"; @theme tokens; base styles
 ├─ tests/e2e/                   # Playwright specs
@@ -126,60 +129,53 @@ Path aliases: `@/*` → `src/*`.
 
 ## 5. Page composition
 
-`src/pages/[lang]/index.astro` only assembles sections, in this order (v7):
+`src/views/HomePage.astro` assembles the page. `src/pages/index.astro` and `src/pages/[lang]/index.astro` both render it. Order:
 
 1. Header
-2. **Hero** — "One phone. A whole lot of business." Store badges, static composite (beach + planner + phone), "Watch how it works"
-3. **Already here** — "They're already here. Are you?" Four floating problem cards
-4. **Owner app** — "You run the business. Don't let it run you." Four benefit cards
-5. **Channels** — "Create once. Sell everywhere." Channel word-stack + device collage
-6. **Effect** — "The holidayget effect". Three stats: +25%, +40%, 3×
-7. **Solutions** — "Built for every kind of experience" plus a "500" coverage figure. Accordion, one row open: Tours & Activities, Events & Tickets, Boat rental, Equipment Rental, Transfers & Transport, Restaurants
-8. **Getting started** — "Start selling in four steps". All four visible: Registration, Create Experience, Publish, Get bookings
-9. **Ecosystem** — "Everything you need, in one connected system". Tabs: Sell, Manage, Customers, Payments, Insights, Marketplace
-10. **Pricing** — "We're in your business. Not in your pocket." Fixed SaaS plan, 0% commission on direct bookings, 15-day trial (starts after the first booking). Pills: Starter €29/month, Business €59/month, Pro €99/month
-11. **FAQ** — "Questions before you start". Accordion + Help center link. Emits FAQPage JSON-LD
-12. Footer
+2. **Hero** — "One phone. A whole lot of business." Store badges, static composite, "Watch how it works"
+3. **Sound familiar** (`sound-familiar`) — "They're already here. Are you?" Four problem cards
+4. **Owner intro** — parallax. Gray "I run a business. / Not a circus." Black "You run the business. / Don't let it run you." rises onto it
+5. **Owner app** — four benefit cards
+6. **Create once** — parallax. Gray "Why am I selling in five places…". Black "Create once. Sell everywhere."
+7. **Channels** — device collage
+8. **Effect** — parallax, then three stats: +25%, +40%, 3×
+9. **Solutions** — "Built for every kind of experience" and the coverage figure. Six categories in a row: Tours & Activities, Events & Tickets, Boat rental, Equipment Rental, Transfers & Transport, Restaurants
+10. **Getting started** — "Start selling in four steps". Registration, Create Experience, Publish, Get bookings. One-shot reveal
+11. **Ecosystem** — tabs: Sell, Manage, Customers, Payments, Insights, Marketplace. Sell has the visible copy
+12. **Pricing** — parallax. Gray "How much of my revenue will this cost me?". Black "We're in your business. Not in your pocket." Three columns below the text: Fixed, 0% on direct bookings, 15-day trial. No plan pills
+13. **FAQ** — accordion. Emits FAQPage JSON-LD
+14. **Scroll CTA** — "Start free" and "See how it works"
+15. Footer
 
-**Sticky CTA** (layout, not a section): "Start free" and "See how it works", from `design/CTAs.png`. It sits over the bottom-right of the 1440 composition and covers the footer language / cookie row there. Keep that row readable (offset, or hide the bar while the row is in view). The 375 composition does not show this bar.
+Parallax sections (owner intro, create once, effect, pricing) share one behavior: the gray line stays, the black line rises toward it, the gray blurs up to 6px, and `prefers-reduced-motion` leaves both lines in place. The script lives in the section. It is not a React island and not GSAP.
 
-**Header.** Desktop: Product, Solutions, Marketplace, Pricing, Resources, "For travelers", language. No primary CTA in the bar. Mobile bar: logo, language, menu button. Open menu (`design/Navigation — menu open (375).png`): Product, Solutions, and Resources are disclosures; Marketplace and Pricing are plain links; "For travelers" and the language control sit at the bottom. Submenu items are not in the export — render the triggers only until `design/screens/` supplies them. Pricing scrolls to `#pricing`.
+**Scroll CTA.** Fixed at the bottom-right after a short scroll. When the footer line "Follow product updates and Owner stories" enters the viewport, the same two buttons animate into the footer, centered under that line. Scrolling back plays the move in reverse. Instagram and Facebook stay on the follow row. The footer language and cookie row stays clear because the buttons have left the corner.
 
-**Footer.** Social row ("Follow product updates and Owner stories", Instagram, Facebook), then Product, Solutions (same six labels as the accordion), Resources, Company and legal. Utility row: language, "Cookie settings".
+**Header.** Desktop: Product, Solutions, Marketplace, Pricing, Resources, "For travelers", language. No primary CTA in the bar. Mobile bar: logo, language, menu button. Open menu (`design/Navigation — menu open (375).png`): Product, Solutions, and Resources are disclosures; Marketplace and Pricing are plain links; "For travelers" and the language control sit at the bottom. Submenu items are not in the export — render the triggers only. Pricing scrolls to `#pricing`.
+
+**Footer.** Follow row ("Follow product updates and Owner stories", Instagram, Facebook), then the docked CTA row, then Product, Solutions (the same six labels), Resources, Company and legal. Utility row: language, "Cookie settings".
 
 **Hero media.** The planner and phone are a bitmap, the LCP image, not a live bookings island. "Watch how it works" opens a dialog only after a video file is added; until then the control is present and does nothing. Store badges and "Start free" use URLs from `site.ts` (`PUBLIC_APP_URL` and store links). Do not invent those URLs.
 
-**Copy.** Transcribe visible v7 strings into the dictionaries on the screen pass. Collapsed FAQ answers are not in the export (only the first answer is open). Do not write them.
+**Copy.** Visible strings come from the dictionaries. Collapsed FAQ answers that are not in the export stay unwritten.
 
 **Hydration.**
 
 | Piece | How |
 |---|---|
-| Hero image, owner app, channels, effect, getting started, pricing, sticky CTA | Static `.astro` |
+| Hero, sound familiar, owner intro, owner app, create once, channels, effect, solutions, getting started, pricing, scroll CTA | Static `.astro`. Scroll and reveal scripts stay in the section |
 | "Watch how it works" dialog | Island, and only once the video asset exists. `client:visible` |
-| Already here | Island, light motion. `client:visible` |
-| Solutions accordion | `<details>` or a Radix accordion island. `client:visible` if an island. One panel open |
 | Ecosystem tabs | Radix tabs island. `client:visible` |
-| FAQ | `<details>` or accordion island. One panel open |
-| Mobile menu | Existing disclosure. `client:load` |
+| FAQ | Radix accordion island. `client:visible`. One panel open |
+| Mobile menu | `client:load` |
 | Cookie settings | `client:idle` |
 
-**v3 code still on disk.** `src/sections/` still has `sound-familiar`, `what-changes`, `beyond-basics`, `testimonials`, and `final-cta`, and it still mounts ecosystem before solutions. Leave that tree until the matching `design/screens/<section>/` folder exists, then replace it in the same change:
-
-| v3 folder | v7 |
-|---|---|
-| `sound-familiar` | `already-here` |
-| `what-changes` | `owner-app` |
-| — | `channels`, `effect`, `pricing` |
-| `solutions` | same folder, accordion instead of a card grid |
-| `getting-started` | same folder, static (all four steps visible) |
-| `ecosystem` | same folder, after getting started |
-| `beyond-basics`, `testimonials`, `final-cta` | remove |
+**Not mounted.** `src/sections/` still contains `what-changes`, `beyond-basics`, `testimonials`, and `final-cta`. They are not on the page. Do not mount them again. `sound-familiar` is the live "already here" block; do not rename it for its own sake.
 
 ## 6. Rules
 
 ### 6.1 Astro vs React
-1. Default to `.astro`. A React island is allowed **only** when the component needs client state, events, or animation.
+1. Default to `.astro`. A React island is allowed **only** when the component needs client state or events. Scroll parallax and one-shot reveals stay in the section script.
 2. Hydration directive is mandatory and deliberate: `client:load` only for the mobile menu, `client:visible` for below-the-fold islands, `client:idle` for cookie settings. The hero visual is a static image. Never use `client:only` unless a library cannot SSR; justify in a comment.
 3. Islands receive plain serializable props (strings, numbers, arrays). Pass translated strings from the `.astro` parent; do not import dictionaries inside islands.
 4. Each island must render a meaningful static HTML shell (no empty placeholders, no layout shift on hydration).
@@ -189,7 +185,7 @@ Path aliases: `@/*` → `src/*`.
 1. **No user-facing string is hardcoded** in components. Everything comes from `src/i18n/dictionaries/*.json` via `useTranslations(lang)`.
 2. Dictionary keys are namespaced by section: `hero.title`, `faq.items.0.q`. The `en.json` shape is the type; `hr.json` must satisfy it (typecheck fails otherwise).
 3. Untranslated HR strings are copied from EN and marked in `docs/todo-translations.md`, never left empty.
-4. All internal links go through a `localizedPath(lang, path)` helper. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
+4. Internal links stay on `/`. `localizedPath` does not prefix `/en` or `/hr`. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
 5. Every page has `<html lang>`, canonical, and `hreflang` alternates including `x-default`.
 
 ### 6.3 Styling
@@ -209,6 +205,9 @@ Path aliases: `@/*` → `src/*`.
 6. Prefer CSS (`:hover`, `@starting-style`, scroll-driven animations with fallback) over JS for simple effects.
 
 ### 6.5 Animation
+
+Parallax and the getting-started reveal are CSS plus a script in the `.astro` file. Do not move them into a Motion island or GSAP.
+
 1. Animate only `transform` and `opacity` (and `filter` sparingly). Never animate `width/height/top/left/margin`.
 2. All presets (durations, easings, stagger, spring settings) come from `src/lib/motion.ts`. No magic numbers in components.
 3. Respect `prefers-reduced-motion`: disable parallax/float/looping motion, keep instant state changes.
@@ -220,7 +219,7 @@ Path aliases: `@/*` → `src/*`.
 ### 6.6 Accessibility
 1. Semantic landmarks: one `<header>`, `<main>`, `<footer>`; one `<h1>`; heading levels never skip.
 2. All interactive elements are reachable and operable by keyboard with visible `:focus-visible` styles.
-3. Tabs and accordions follow WAI-ARIA patterns (Radix, or native `<details>` when there is no animation). Solutions keeps a single panel open. Ecosystem tabs keep a visible selected tab.
+3. Tabs and accordions follow WAI-ARIA patterns (Radix, or native `<details>` when there is no animation). FAQ keeps one panel open. Ecosystem tabs keep a visible selected tab.
 4. Contrast ≥ WCAG AA. Check orange-on-white CTA and white-on-navy cards.
 5. Touch targets ≥ 44×44 px on mobile.
 6. "Skip to content" link; accessibility statement linked in the footer.

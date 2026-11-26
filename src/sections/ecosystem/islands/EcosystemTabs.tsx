@@ -1,4 +1,5 @@
 import * as Tabs from '@radix-ui/react-tabs';
+import TabStage from '@/sections/ecosystem/islands/TabStage';
 
 export interface EcosystemTab {
   id: string;
@@ -19,41 +20,43 @@ export default function EcosystemTabs({
   const first = tabs[0]?.id ?? 'sell';
 
   return (
-    <Tabs.Root defaultValue={first}>
-      <Tabs.List aria-label={label} className="flex gap-x-8 gap-y-2 overflow-x-auto">
+    <Tabs.Root defaultValue={first} className="flex min-h-0 flex-1 flex-col">
+      <Tabs.List aria-label={label} className="flex shrink-0 gap-x-8 gap-y-2 overflow-x-auto">
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab.id}
             value={tab.id}
-            className="text-ink inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium data-[state=active]:border-[#dc5034]"
+            className="text-ink inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium focus-visible:outline-none data-[state=active]:border-[#dc5034]"
           >
             {tab.label}
           </Tabs.Trigger>
         ))}
       </Tabs.List>
-      <div className="mt-12 grid items-start gap-12 lg:mt-16 lg:grid-cols-2 lg:gap-16">
-        <div>
-          {tabs.map((tab) => (
-            <Tabs.Content key={tab.id} value={tab.id}>
+      <div className="mt-8 flex min-h-0 flex-1 flex-col lg:mt-6">
+        {tabs.map((tab) => (
+          <Tabs.Content
+            key={tab.id}
+            value={tab.id}
+            className="grid items-stretch gap-8 outline-none motion-safe:data-[state=active]:animate-[ecosystem-in_480ms_cubic-bezier(0.22,1,0.36,1)_both] lg:grid-cols-2 lg:gap-16"
+          >
+            <div className="min-h-0">
               {tab.title ? (
-                <h3 className="text-ink max-w-[16ch] text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[40px]">
+                <h3 className="text-ink text-[28px] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[32px]">
                   {tab.title}
                 </h3>
               ) : null}
               {tab.body ? (
-                <p className="text-ink mt-6 max-w-[36ch] text-[15px] leading-relaxed">{tab.body}</p>
+                <p className="text-ink mt-3 text-sm leading-relaxed">{tab.body}</p>
               ) : null}
               {tab.highlight ? (
-                <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-[#dc5034]">
-                  {tab.highlight}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#dc5034]">{tab.highlight}</p>
               ) : null}
               {tab.points.length > 0 ? (
-                <ul className="mt-8 border-t border-[#e4e8e6]">
+                <ul className="mt-4 border-t border-[#e4e8e6]">
                   {tab.points.map((point) => (
                     <li
                       key={point}
-                      className="text-ink flex items-center gap-3 border-b border-[#e4e8e6] py-4 text-[15px]"
+                      className="text-ink flex items-center gap-3 border-b border-[#e4e8e6] py-2.5 text-sm"
                     >
                       <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#1fa39a] text-white">
                         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -72,13 +75,12 @@ export default function EcosystemTabs({
                   ))}
                 </ul>
               ) : null}
-            </Tabs.Content>
-          ))}
-        </div>
-        <div
-          className="min-h-[420px] rounded-[28px] bg-[#d5dedb] lg:min-h-[520px]"
-          aria-hidden="true"
-        />
+            </div>
+            <div className="min-h-[280px] lg:h-full lg:min-h-0" aria-hidden="true">
+              <TabStage id={tab.id} />
+            </div>
+          </Tabs.Content>
+        ))}
       </div>
     </Tabs.Root>
   );

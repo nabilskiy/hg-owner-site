@@ -1,4 +1,5 @@
 ---
+import ScrollCta from '@/components/layout/ScrollCta.astro';
 import { footerHrefs, siteName, socialLinks } from '@/config/site';
 import { locales, type Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
@@ -27,7 +28,10 @@ function hrefFor(id: string): string {
 <footer class="bg-white">
   <div class="mx-auto max-w-[1440px] px-8 pt-16 pb-10 lg:px-[84px] lg:pt-20">
     <div class="flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-6">
-      <p class="text-center text-[22px] font-semibold tracking-[-0.02em] text-ink lg:text-[28px]">
+      <p
+        data-follow
+        class="text-center text-[22px] font-semibold tracking-[-0.02em] text-ink lg:text-[28px]"
+      >
         {footer.follow}
       </p>
       <ul class="flex flex-wrap justify-center gap-3">
@@ -75,6 +79,7 @@ function hrefFor(id: string): string {
         ))}
       </ul>
     </div>
+    <ScrollCta lang={lang} />
     <div class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,220px)_repeat(4,minmax(0,1fr))] lg:gap-8">
       <div>
         <a href={localizedPath(lang, '/')}>

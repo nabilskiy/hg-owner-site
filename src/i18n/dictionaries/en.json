@@ -200,11 +200,66 @@
           "Publishing to the HolidayGet Marketplace as an extra channel"
         ]
       },
-      { "id": "manage", "label": "Manage" },
-      { "id": "customers", "label": "Customers" },
-      { "id": "payments", "label": "Payments" },
-      { "id": "insights", "label": "Insights" },
-      { "id": "marketplace", "label": "Marketplace" }
+      {
+        "id": "manage",
+        "label": "Manage",
+        "title": "Your entire operation.\nOne simple place to manage.",
+        "body": "Create Experiences, manage bookings and control your daily operations — all from one app. Keep your availability, team and schedule perfectly in sync.",
+        "points": [
+          "Create and manage Experiences, from photos to pricing",
+          "Manage all bookings, guests and booking details",
+          "Planner calendar with availability and capacity management",
+          "Team management, roles and QR guest check-in"
+        ]
+      },
+      {
+        "id": "customers",
+        "label": "Customers",
+        "title": "Turn every guest into a returning customer.",
+        "body": "Build lasting relationships with your customers. Keep track of booking history, understand guest behaviour and bring people back with targeted offers and direct communication.",
+        "points": [
+          "Customer profiles and complete booking history",
+          "Identify new and returning customers",
+          "Offers, promotions and repeat-booking campaigns",
+          "Direct customer communication and booking updates"
+        ]
+      },
+      {
+        "id": "payments",
+        "label": "Payments",
+        "title": "Get paid. Manage invoices.\nStay in control.",
+        "body": "Manage the entire payment process in one place — from online checkout to invoices, refunds and payouts. Keep your financial operations connected to every booking.",
+        "points": [
+          "Online payments and payment status tracking",
+          "Invoice creation, delivery and management",
+          "Full and partial refunds where supported",
+          "Payout history and payment integrations"
+        ]
+      },
+      {
+        "id": "insights",
+        "label": "Insights",
+        "title": "Know what sells.\nUnderstand what drives your revenue.",
+        "body": "See how your business is performing and understand where your bookings and revenue come from. Turn real business data into better decisions with analytics and AI-powered insights.",
+        "points": [
+          "Booking sources and revenue attribution",
+          "Business and Experience performance analytics",
+          "Reports for bookings, revenue and customers",
+          "AI Business Assistant with insights and recommendations"
+        ]
+      },
+      {
+        "id": "marketplace",
+        "label": "Marketplace",
+        "title": "Reach more travellers.\nGrow beyond your own channels.",
+        "body": "Publish your Experiences on the HolidayGet Marketplace and connect with travellers looking for things to do. Gain an additional sales channel while keeping track of every booking source.",
+        "points": [
+          "Publish Experiences to the HolidayGet Marketplace",
+          "Get discovered by travellers searching for Experiences",
+          "Receive and manage Marketplace bookings",
+          "Track Marketplace performance and revenue"
+        ]
+      }
     ]
   },
   "pricing": {

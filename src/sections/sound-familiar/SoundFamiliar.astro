@@ -44,23 +44,24 @@ const cards = [
   },
 ] as const;
 
-const cardMotion =
-  'origin-center hover:z-30 motion-safe:transition-transform motion-safe:duration-[450ms] motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-3 motion-safe:hover:scale-[1.04]';
+const cardMotion = 'origin-center hover:z-30';
 ---
 
-<section id="sound-familiar" class="bg-canvas">
+<section id="sound-familiar" class="bg-canvas" data-sound-familiar>
   <div class="mx-auto max-w-[1440px] px-8 pt-6 pb-16 lg:hidden">
     <h2 class="mx-auto max-w-[18.5rem] text-center text-[32px] leading-[1.15] font-medium tracking-[-0.03em] text-ink">
       {section.title}
     </h2>
     <ul class="mx-auto mt-6 flex w-full max-w-[17.375rem] flex-col gap-2">
-      {cards.map((card) => (
+      {cards.map((card, index) => (
         <li>
           <img
             src={card.src}
             width={card.width}
             height={card.height}
             alt={card.alt}
+            data-card
+            style={`--i:${index}`}
             class={`h-auto w-full ${cardMotion}`}
           />
         </li>
@@ -72,14 +73,97 @@ const cardMotion =
     <h2 class="absolute inset-x-0 top-[17.292%] text-center text-[3.333cqw] leading-none font-medium tracking-[-0.03em] whitespace-nowrap text-ink">
       {section.title}
     </h2>
-    {cards.map((card) => (
+    {cards.map((card, index) => (
       <img
         src={card.src}
         width={card.width}
         height={card.height}
         alt={card.alt}
+        data-card
+        style={`--i:${index}`}
         class={`absolute w-[30.903%] ${card.class} ${cardMotion}`}
       />
     ))}
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    [data-sound-familiar].will-drop [data-card]:not(.is-settled) {
+      opacity: 0;
+      translate: 0 -40px;
+    }
+
+    [data-sound-familiar].is-in [data-card] {
+      animation: card-drop 720ms linear both;
+      animation-delay: calc(var(--i) * 80ms);
+    }
+
+    [data-card].is-settled {
+      animation: none;
+      opacity: 1;
+      translate: 0;
+      transition:
+        translate 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        scale 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-card].is-settled:hover {
+      translate: 0 -0.75rem;
+      scale: 1.04;
+    }
+  }
+
+  @keyframes card-drop {
+    0% {
+      opacity: 0;
+      translate: 0 -40px;
+    }
+    62% {
+      opacity: 1;
+      translate: 0 6px;
+    }
+    80% {
+      translate: 0 -3px;
+    }
+    100% {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function arm(root: HTMLElement) {
+    if (root.dataset.armed || root.offsetHeight === 0) return;
+    root.dataset.armed = '1';
+    if (reduceMotion.matches) return;
+
+    root.classList.add('will-drop');
+    root.addEventListener('animationend', (event) => {
+      const card = event.target;
+      if (card instanceof HTMLElement && card.hasAttribute('data-card')) {
+        card.classList.add('is-settled');
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        root.classList.add('is-in');
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(root);
+  }
+
+  function armVisible() {
+    document.querySelectorAll<HTMLElement>('[data-sound-familiar]').forEach(arm);
+  }
+
+  armVisible();
+  window.addEventListener('hg:lang', armVisible);
+</script>
