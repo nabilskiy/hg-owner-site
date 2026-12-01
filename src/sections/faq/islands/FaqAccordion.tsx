@@ -6,7 +6,13 @@ export interface FaqEntry {
   a?: string;
 }
 
-export default function FaqAccordion({ items }: { items: readonly FaqEntry[] }) {
+export default function FaqAccordion({
+  items,
+  openFirst = true,
+}: {
+  items: readonly FaqEntry[];
+  openFirst?: boolean;
+}) {
   const [armed, setArmed] = useState(false);
 
   if (items.length === 0) {
@@ -17,7 +23,7 @@ export default function FaqAccordion({ items }: { items: readonly FaqEntry[] }) 
     <Accordion.Root
       type="single"
       collapsible
-      defaultValue="faq-0"
+      defaultValue={openFirst ? 'faq-0' : undefined}
       className={armed ? 'is-armed' : undefined}
       onValueChange={() => setArmed(true)}
     >

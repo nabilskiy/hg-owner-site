@@ -1,0 +1,28 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import FaqAccordion from '@/sections/faq/islands/FaqAccordion';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+const items = copy.faq.map((item) => ({
+  q: item.q,
+  a: 'a' in item && item.a ? item.a : copy.answerPending,
+}));
+---
+
+<section class="bg-[#f6f6f4] py-16 lg:py-24">
+  <div class="mx-auto grid max-w-[1280px] items-start gap-12 px-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-20 lg:px-20">
+    <div>
+      <h2 class="text-[40px] leading-[1.04] font-semibold tracking-[-0.02em] text-ink lg:text-[50px]">
+        {copy.faqTitle}
+      </h2>
+      <p class="mt-5 max-w-[36ch] text-[17px] leading-relaxed text-ink">{copy.faqIntro}</p>
+    </div>
+    <FaqAccordion client:visible items={items} openFirst={false} />
+  </div>
+</section>

@@ -17,10 +17,9 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'hr'],
-    routing: {
-      prefixDefaultLocale: true,
-      redirectToDefaultLocale: false,
-    },
+    // Pages render both locales on one unprefixed URL. Automatic prefix
+    // routing would mark every address except "/" as 404.
+    routing: 'manual',
   },
   integrations: [
     react(),

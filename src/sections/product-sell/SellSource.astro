@@ -1,0 +1,209 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import listUrl from '@/assets/product-sell/booking-list.webp?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+---
+
+<section class="relative overflow-clip bg-[#cae7c6] py-6 lg:py-10">
+  <div
+    class="pointer-events-none absolute -right-[500px] -bottom-[600px] size-[1400px] bg-[radial-gradient(closest-side,#efe6b8,transparent)]"
+    aria-hidden="true"
+  ></div>
+  <div class="relative mx-auto max-w-[1280px] px-5 lg:px-20">
+    <div class="flex flex-col gap-8 lg:gap-[200px]">
+      <p
+        data-sell-parallax="0.25"
+        data-parallax-from="start"
+        data-parallax-limit="160"
+        class="sell-shift max-w-[1100px] bg-gradient-to-b from-white to-white/25 bg-clip-text text-[40px] leading-[0.94] font-semibold tracking-[-0.042em] text-transparent lg:text-[96px]"
+      >
+        {copy.display}
+      </p>
+      <h2 class="relative z-10 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink lg:text-[80px]">
+        {copy.bandTitle}
+      </h2>
+    </div>
+  </div>
+  <div class="relative mt-10 overflow-x-auto px-5 lg:px-0">
+    <div class="relative mx-auto h-[302px] w-[1105px]" data-sell-diagram>
+      <svg
+        class="absolute inset-0 h-full w-full overflow-visible"
+        viewBox="0 0 1105 302"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <path
+            id={`wire-1-${lang}`}
+            d="M200 151 C270.75 151 270.75 25 341.5 25 L463.5 25 C534.25 25 534.25 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-2-${lang}`}
+            d="M200 151 C276.25 151 276.25 67 352.5 67 L452.5 67 C528.75 67 528.75 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-3-${lang}`}
+            d="M200 151 C267 151 267 109 334 109 L471 109 C538 109 538 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-4-${lang}`}
+            d="M200 151 C283.5 151 283.5 151 367 151 L438 151 C521.5 151 521.5 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-5-${lang}`}
+            d="M200 151 C269 151 269 193 338 193 L467 193 C536 193 536 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-6-${lang}`}
+            d="M200 151 C282 151 282 235 364 235 L441 235 C523 235 523 151 605 151 L885 151"
+          ></path>
+          <path
+            id={`wire-7-${lang}`}
+            d="M200 151 C257 151 257 277 314 277 L491 277 C548 277 548 151 605 151 L885 151"
+          ></path>
+        </defs>
+        <path
+          class="fill-none stroke-[#7fb24d]"
+          stroke-width="1"
+          d="M200 151 C270.75 151 270.75 25 341.5 25 M463.5 25 C534.25 25 534.25 151 605 151 M200 151 C276.25 151 276.25 67 352.5 67 M452.5 67 C528.75 67 528.75 151 605 151 M200 151 C267 151 267 109 334 109 M471 109 C538 109 538 151 605 151 M200 151 C283.5 151 283.5 151 367 151 M438 151 C521.5 151 521.5 151 605 151 M200 151 C269 151 269 193 338 193 M467 193 C536 193 536 151 605 151 M200 151 C282 151 282 235 364 235 M441 235 C523 235 523 151 605 151 M200 151 C257 151 257 277 314 277 M491 277 C548 277 548 151 605 151 M805 151 H885"
+        ></path>
+        {[
+          ['wire-1', '5.6s', '-0.8s'],
+          ['wire-2', '6.8s', '-3.5s'],
+          ['wire-3', '6.4s', '-2.3s'],
+          ['wire-4', '4.7s', '-2.4s'],
+          ['wire-5', '4.6s', '-2.0s'],
+          ['wire-6', '6.0s', '-4.9s'],
+          ['wire-7', '5.2s', '-1.4s'],
+        ].map(([id, dur, begin]) => (
+          <g class="sell-dot">
+            <circle r="8" fill="white" opacity="0.5"></circle>
+            <circle r="4" fill="white"></circle>
+            <animateMotion dur={dur} begin={begin} repeatCount="indefinite">
+              <mpath href={`#${id}-${lang}`}></mpath>
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.08;0.92;1"
+              dur={dur}
+              begin={begin}
+              repeatCount="indefinite"
+            ></animate>
+          </g>
+        ))}
+      </svg>
+      <p class="absolute top-[85px] left-0 grid h-[132px] w-[200px] place-items-center rounded-3xl bg-white text-base font-medium text-[#02183d]">
+        {copy.tourist}
+      </p>
+      <ul
+        aria-label={copy.channelsLabel}
+        class="absolute top-[7px] left-[280px] flex w-[245px] flex-col items-center gap-1.5"
+      >
+        {copy.channelNames.map((name) => (
+          <li class="grid h-9 place-items-center rounded-full bg-[#7fb24d]/70 px-6 text-base font-medium whitespace-nowrap text-white backdrop-blur-[2px]">
+            {name}
+          </li>
+        ))}
+      </ul>
+      <p class="absolute top-[85px] left-[605px] grid h-[132px] w-[200px] place-items-center rounded-3xl bg-white text-base font-medium text-[#02183d]">
+        {copy.ownerApp}
+      </p>
+      <img
+        src={listUrl}
+        width="220"
+        height="246"
+        alt={copy.listAlt}
+        class="absolute top-7 left-[885px] w-[220px] rounded-3xl shadow-[0_0_0_16px_rgb(255_255_255/0.5),0_0_0_32px_rgb(255_255_255/0.24)]"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .sell-shift {
+    transform: translate3d(0, var(--parallax-shift, 0px), 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sell-dot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function renderParallax() {
+    const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+    document.querySelectorAll<HTMLElement>('[data-sell-parallax]').forEach((element) => {
+      const area = element.closest('section') ?? element.parentElement;
+      if (!area || area.offsetHeight === 0) return;
+      if (reduceMotion.matches) {
+        element.style.removeProperty('--parallax-shift');
+        return;
+      }
+      const speed = Number(element.dataset.sellParallax) || 0;
+      const limit = Number(element.dataset.parallaxLimit) || 0;
+      const fromStart = element.dataset.parallaxFrom === 'start';
+      const rect = area.getBoundingClientRect();
+      const startTop = Math.min(rect.top + window.scrollY, window.innerHeight);
+      const distance = fromStart
+        ? startTop - rect.top
+        : window.innerHeight / 2 - (rect.top + rect.height / 2);
+      const max = limit * scale || Math.max(0, (element.offsetHeight - area.offsetHeight) / 2);
+      const shift = Math.min(Math.max(distance * speed, fromStart ? 0 : -max), max);
+      element.style.setProperty('--parallax-shift', `${shift.toFixed(1)}px`);
+    });
+  }
+
+  let frame = 0;
+  const schedule = () => {
+    if (!frame)
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        renderParallax();
+      });
+  };
+
+  function watchDiagrams() {
+    document.querySelectorAll<HTMLElement>('[data-sell-diagram]').forEach((diagram) => {
+      if (diagram.dataset.armed || diagram.offsetHeight === 0) return;
+      diagram.dataset.armed = '1';
+      const svg = diagram.querySelector('svg');
+      if (!svg || reduceMotion.matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) svg.unpauseAnimations();
+          else svg.pauseAnimations();
+        });
+      });
+      observer.observe(diagram);
+    });
+  }
+
+  renderParallax();
+  watchDiagrams();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => {
+    schedule();
+    watchDiagrams();
+  });
+  window.addEventListener('hg:lang', () => {
+    renderParallax();
+    watchDiagrams();
+  });
+  reduceMotion.addEventListener('change', () => {
+    renderParallax();
+    watchDiagrams();
+  });
+</script>

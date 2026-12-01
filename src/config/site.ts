@@ -25,6 +25,15 @@ export const externalLinks = {
   appStore: 'https://example.com/app-store',
 } as const;
 
+export const productMenu = [
+  'sell',
+  'manage',
+  'customers',
+  'payments',
+  'insights',
+  'marketplace',
+] as const;
+
 export const navItems = [
   { key: 'product', href: '/#ecosystem', disclosure: true },
   { key: 'solutions', href: '/#solutions', disclosure: true },
@@ -34,7 +43,7 @@ export const navItems = [
 ] as const;
 
 export const footerHrefs: Record<string, string> = {
-  sell: '/#ecosystem',
+  sell: '/product/sell',
   manage: '/#ecosystem',
   customers: '/#ecosystem',
   payments: '/#ecosystem',

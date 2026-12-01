@@ -77,7 +77,8 @@ const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
     <script is:inline define:vars={{ localeTitles }}>
       (function () {
         const supported = { en: true, hr: true };
-        const segment = location.pathname.split('/').filter(Boolean)[0] || '';
+        const parts = location.pathname.split('/').filter(Boolean);
+        const segment = parts[0] || '';
         let lang = 'en';
         try {
           const saved = localStorage.getItem('hg-lang');
@@ -92,8 +93,10 @@ const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
           } catch {
             /* storage can be blocked */
           }
-          if (location.pathname !== '/') {
-            history.replaceState(null, '', '/' + location.search + location.hash);
+          const rest = parts.slice(1).join('/');
+          const nextPath = rest ? '/' + rest : '/';
+          if (location.pathname !== nextPath) {
+            history.replaceState(null, '', nextPath + location.search + location.hash);
           }
         }
         document.documentElement.lang = lang;
@@ -172,8 +175,13 @@ const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
           }
           if (localeTitles && localeTitles[lang]) document.title = localeTitles[lang];
           syncIds();
-          if (location.pathname !== '/') {
-            history.replaceState(null, '', '/' + location.search + location.hash);
+          const parts = location.pathname.split('/').filter(Boolean);
+          if (parts[0] === 'en' || parts[0] === 'hr') {
+            const rest = parts.slice(1).join('/');
+            const nextPath = rest ? '/' + rest : '/';
+            if (location.pathname !== nextPath) {
+              history.replaceState(null, '', nextPath + location.search + location.hash);
+            }
           }
           window.dispatchEvent(new Event('resize'));
           window.dispatchEvent(new CustomEvent('hg:lang', { detail: lang }));

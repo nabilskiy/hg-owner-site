@@ -1,0 +1,422 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import storefrontUrl from '@/assets/product-sell/screens/storefront.webp?url';
+import widgetUrl from '@/assets/product-sell/screens/booking-widget.webp?url';
+import linksUrl from '@/assets/product-sell/screens/links-qr.webp?url';
+import marketplaceUrl from '@/assets/product-sell/screens/marketplace.webp?url';
+import agentsUrl from '@/assets/product-sell/screens/agents.webp?url';
+import advertisingUrl from '@/assets/product-sell/screens/advertising.webp?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+const screens = [storefrontUrl, widgetUrl, linksUrl, marketplaceUrl, agentsUrl, advertisingUrl];
+const slides = copy.slides.map((slide, index) => ({
+  ...slide,
+  src: screens[index] ?? storefrontUrl,
+  active: index === 1,
+}));
+---
+
+<section
+  class="overflow-clip bg-white py-16 lg:py-20"
+  data-sell-carousel
+  aria-roledescription="carousel"
+  aria-label={copy.carouselLabel}
+>
+  <ul class="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:hidden">
+    {slides.map((slide) => (
+      <li class="w-[78%] shrink-0 snap-center">
+        <div class="flex justify-center rounded-3xl bg-[#ece4d5] px-6 pt-6 pb-6">
+          <div class="sell-phone">
+            <img
+              src={slide.src}
+              width="375"
+              height="812"
+              alt={slide.alt}
+              class="sell-phone-screen"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <p class="mt-4 text-center text-sm font-medium text-[#02183d]">{slide.eyebrow}</p>
+        <h3 class="mt-1 text-center text-2xl font-semibold tracking-[-0.01em] text-[#02183d]">
+          {slide.title}
+        </h3>
+      </li>
+    ))}
+  </ul>
+
+  <div class="relative mx-auto hidden h-[553px] touch-pan-y lg:block" data-sell-stage>
+    <ul class="relative h-full">
+      {slides.map((slide, index) => (
+        <li
+          data-sell-slide
+          class:list={['sell-slide', { 'is-active': slide.active }]}
+          style={`--offset:${index - 1}`}
+        >
+          <div class="sell-card">
+            <div class="sell-phone">
+              <img
+                src={slide.src}
+                width="375"
+                height="812"
+                alt={slide.alt}
+                class="sell-phone-screen"
+                draggable="false"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="relative mx-auto mt-6 hidden max-w-[640px] text-center lg:grid" aria-live="polite">
+    {slides.map((slide) => (
+      <div data-sell-caption class:list={['sell-caption', { 'is-active': slide.active }]}>
+        <p class="text-sm font-medium text-[#02183d]">{slide.eyebrow}</p>
+        <h3 class="text-2xl font-semibold tracking-[-0.01em] text-[#02183d]">{slide.title}</h3>
+      </div>
+    ))}
+  </div>
+
+  <div class="mx-auto mt-10 hidden max-w-[1280px] items-center justify-center gap-6 px-20 lg:flex">
+    <button
+      type="button"
+      data-sell-prev
+      class="grid size-[52px] place-items-center rounded-full border-0 bg-[#efefec] text-[#a3a38f] hover:text-ink"
+      aria-label={copy.previous}
+    >
+      <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true">
+        <path
+          d="M8.5 2.5 3.5 8l5 5.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+    <ul class="flex gap-2">
+      {slides.map((slide) => (
+        <li>
+          <button
+            type="button"
+            data-sell-tab
+            data-label={slide.tab}
+            class:list={['sell-tab', { 'is-active': slide.active }]}
+            aria-current={slide.active ? 'true' : undefined}
+          >
+            {slide.tab}
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button
+      type="button"
+      data-sell-next
+      class="grid size-[52px] place-items-center rounded-full border-0 bg-[#efefec] text-[#a3a38f] hover:text-ink"
+      aria-label={copy.next}
+    >
+      <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true">
+        <path
+          d="M3.5 2.5 8.5 8l-5 5.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .sell-slide {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 200px);
+    width: 400px;
+    height: 553px;
+    transform: rotate(calc(var(--offset) * 5deg));
+    transform-origin: 50% calc(553px / 2 + 5230px);
+    cursor: pointer;
+  }
+
+  .sell-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100%;
+    padding-top: 24px;
+    overflow: hidden;
+    background: #e9edeb;
+    border-radius: 24px;
+    transition: background-color 400ms ease;
+  }
+
+  .sell-phone {
+    flex-shrink: 0;
+    width: 244px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 32px;
+    box-shadow: 0 13px 32px rgb(0 0 0 / 16%);
+  }
+
+  .sell-phone-screen {
+    width: 100%;
+    aspect-ratio: 375 / 812;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 24px;
+  }
+
+  .sell-slide.is-active {
+    cursor: default;
+  }
+
+  .sell-slide.is-active .sell-card {
+    background: #ece4d5;
+  }
+
+  .sell-caption {
+    display: flex;
+    visibility: hidden;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 200ms ease,
+      visibility 0s linear 600ms,
+      transform 0s linear 600ms;
+  }
+
+  .sell-caption.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 600ms,
+      visibility 0s linear 600ms,
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 600ms;
+  }
+
+  .sell-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding-inline: 24px;
+    color: #5f6366;
+    white-space: nowrap;
+    background: transparent;
+    border: 2px solid #f6f6f4;
+    border-radius: 16px;
+  }
+
+  .sell-tab::after {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    font-weight: 600;
+    content: attr(data-label);
+  }
+
+  .sell-tab.is-active {
+    padding-inline: 25px;
+    font-weight: 600;
+    color: #3b342e;
+    border-width: 1px;
+    border-color: #f36434;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sell-caption,
+    .sell-caption.is-active {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const DURATION = 600;
+  const DRAG_THRESHOLD = 6;
+  const CARD_SPACING = 1.15;
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const easeOut = (progress: number) => 1 - (1 - progress) ** 3;
+  const modulo = (value: number, count: number) => ((value % count) + count) % count;
+
+  function init(carousel: HTMLElement) {
+    if (carousel.dataset.armed || carousel.offsetHeight === 0 || !desktop.matches) return;
+    const stage = carousel.querySelector<HTMLElement>('[data-sell-stage]');
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-sell-slide]')];
+    if (!stage || slides.length < 2) return;
+    carousel.dataset.armed = '1';
+
+    const captions = [...carousel.querySelectorAll<HTMLElement>('[data-sell-caption]')];
+    const tabs = [...carousel.querySelectorAll<HTMLElement>('[data-sell-tab]')];
+    const count = slides.length;
+    const half = count / 2;
+    let position = Math.max(
+      0,
+      slides.findIndex((slide) => slide.classList.contains('is-active')),
+    );
+    let target = position;
+    let frame = 0;
+    let ignoreClick = false;
+    let drag: {
+      id: number;
+      startX: number;
+      from: number;
+      lastX: number;
+      lastTime: number;
+      velocity: number;
+      moved: boolean;
+    } | null = null;
+
+    const render = () => {
+      slides.forEach((slide, index) => {
+        const offset = modulo(index - position + half, count) - half;
+        slide.style.setProperty('--offset', offset.toFixed(4));
+        slide.style.zIndex = String(count - Math.round(Math.abs(offset)));
+      });
+    };
+
+    const setActive = (index: number) => {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === index);
+        slide.setAttribute('aria-hidden', String(i !== index));
+      });
+      captions.forEach((caption, i) => caption.classList.toggle('is-active', i === index));
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('is-active', i === index);
+        if (i === index) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      });
+    };
+
+    const stop = () => {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const animateTo = (next: number) => {
+      stop();
+      target = next;
+      setActive(modulo(target, count));
+      const from = position;
+      if (reduceMotion.matches || from === target) {
+        position = target;
+        render();
+        return;
+      }
+      const startedAt = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min(1, Math.max(0, (now - startedAt) / DURATION));
+        position = from + (target - from) * easeOut(progress);
+        render();
+        frame = progress < 1 ? window.requestAnimationFrame(step) : 0;
+      };
+      frame = window.requestAnimationFrame(step);
+    };
+
+    const goTo = (index: number) => {
+      const current = modulo(target, count);
+      const delta = modulo(index - current + half, count) - half;
+      animateTo(target + delta);
+    };
+
+    carousel
+      .querySelector('[data-sell-prev]')
+      ?.addEventListener('click', () => animateTo(target - 1));
+    carousel
+      .querySelector('[data-sell-next]')
+      ?.addEventListener('click', () => animateTo(target + 1));
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => goTo(index)));
+    slides.forEach((slide, index) =>
+      slide.addEventListener('click', () => {
+        if (!ignoreClick) goTo(index);
+      }),
+    );
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      animateTo(target + (event.key === 'ArrowRight' ? 1 : -1));
+      if (tabs.includes(document.activeElement as HTMLElement)) {
+        tabs[modulo(target, count)]?.focus();
+      }
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      stop();
+      ignoreClick = false;
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        from: position,
+        lastX: event.clientX,
+        lastTime: event.timeStamp,
+        velocity: 0,
+        moved: false,
+      };
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const distance = event.clientX - drag.startX;
+      if (!drag.moved) {
+        if (Math.abs(distance) < DRAG_THRESHOLD) return;
+        drag.moved = true;
+        stage.setPointerCapture(event.pointerId);
+      }
+      const spacing = (slides[0]?.offsetWidth ?? 400) * CARD_SPACING;
+      const elapsed = event.timeStamp - drag.lastTime;
+      if (elapsed > 0) {
+        drag.velocity = -(event.clientX - drag.lastX) / spacing / elapsed;
+        drag.lastX = event.clientX;
+        drag.lastTime = event.timeStamp;
+      }
+      position = drag.from - distance / spacing;
+      render();
+    });
+
+    const release = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const { moved, velocity, lastTime } = drag;
+      const momentum =
+        event.timeStamp - lastTime < 100 ? Math.max(-1, Math.min(1, velocity * 200)) : 0;
+      drag = null;
+      ignoreClick = moved;
+      animateTo(Math.round(position + (moved ? momentum : 0)));
+    };
+
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    setActive(position);
+    render();
+  }
+
+  function arm() {
+    document.querySelectorAll<HTMLElement>('[data-sell-carousel]').forEach(init);
+  }
+
+  arm();
+  desktop.addEventListener('change', arm);
+  window.addEventListener('hg:lang', arm);
+</script>

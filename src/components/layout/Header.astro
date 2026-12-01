@@ -1,6 +1,6 @@
 ---
 import HeaderLanguage from '@/components/layout/HeaderLanguage.astro';
-import { appUrl, navItems, siteName } from '@/config/site';
+import { appUrl, footerHrefs, navItems, productMenu, siteName } from '@/config/site';
 import { locales, type Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
 import MobileMenu from '@/islands/MobileMenu';
@@ -29,6 +29,15 @@ const languageLabels: Record<Locale, string> = {
 function hrefFor(path: string): string {
   return path.startsWith('http') ? path : localizedPath(lang, path);
 }
+
+const footer = t('footer');
+const productLabels = new Map(
+  footer.columns.flatMap((column) => column.links).map((link) => [link.id, link.label]),
+);
+const productLinks = productMenu.map((id) => ({
+  label: productLabels.get(id) ?? id,
+  href: hrefFor(footerHrefs[id] ?? '/'),
+}));
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgb(59_52_46/0.08)]">
@@ -45,6 +54,7 @@ function hrefFor(path: string): string {
         label: labels[item.key],
         external: item.href.startsWith('http'),
         disclosure: item.disclosure,
+        children: item.key === 'product' ? productLinks : undefined,
       }))}
       forTravelersLabel={nav.forTravelers}
       forTravelersHref={appUrl()}
@@ -66,34 +76,72 @@ function hrefFor(path: string): string {
     </a>
     <nav aria-label={nav.menu} class="absolute inset-x-0 hidden justify-center lg:flex">
       <ul class="flex items-center gap-9">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={hrefFor(item.href)}
-              class="group inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink"
-            >
-              {labels[item.key]}
-              {item.disclosure ? (
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  aria-hidden="true"
-                  class="motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
-                >
-                  <path
-                    d="M2.5 4.5 6 8l3.5-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              ) : null}
-            </a>
-          </li>
-        ))}
+        {navItems.map((item) =>
+          item.key === 'product' ? (
+            <li>
+              <details class="group relative">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                  {labels.product}
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    class="motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
+                  >
+                    <path
+                      d="M2.5 4.5 6 8l3.5-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </summary>
+                <ul class="absolute top-full left-0 z-20 mt-2 min-w-56 rounded-2xl bg-white p-2 shadow-card ring-1 ring-line">
+                  {productLinks.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-medium text-ink hover:bg-canvas"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={hrefFor(item.href)}
+                class="group inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink"
+              >
+                {labels[item.key]}
+                {item.disclosure ? (
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    aria-hidden="true"
+                    class="motion-safe:transition-[translate] motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
+                  >
+                    <path
+                      d="M2.5 4.5 6 8l3.5-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                ) : null}
+              </a>
+            </li>
+          ),
+        )}
       </ul>
     </nav>
     <div class="relative z-10 ml-auto flex shrink-0 items-center gap-2 lg:gap-4">

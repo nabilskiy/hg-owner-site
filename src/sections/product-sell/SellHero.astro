@@ -1,0 +1,56 @@
+---
+import { externalLinks } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { localizedPath, useTranslations } from '@/i18n/utils';
+import googlePlayUrl from '@/assets/product-sell/badges/google-play.webp?url';
+import appStoreUrl from '@/assets/product-sell/badges/app-store.webp?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+const hero = useTranslations(lang)('hero');
+---
+
+<section class="bg-white">
+  <nav aria-label="Breadcrumb" class="mx-auto max-w-[1280px] px-5 pt-6 lg:px-20">
+    <ol class="flex items-center gap-2 text-sm text-ink">
+      <li>
+        <a href={localizedPath(lang, '/')} class="link-draw">
+          {copy.product}
+        </a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{copy.sell}</li>
+    </ol>
+  </nav>
+  <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-10 lg:flex-row lg:items-end lg:gap-24 lg:px-20 lg:py-10">
+    <div class="min-w-0 flex-1">
+      <p class="text-lg font-semibold text-ink">{copy.eyebrow}</p>
+      <h1 class="mt-1 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink lg:text-[80px]">
+        {copy.title}
+      </h1>
+    </div>
+    <div class="flex w-full max-w-[380px] flex-col gap-6">
+      <p class="text-lg leading-snug text-ink">
+        {copy.lead}
+        <br />
+        {copy.operation} <strong class="font-semibold">{copy.pocket}</strong>
+      </p>
+      <ul class="flex gap-3">
+        <li>
+          <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
+            <img src={googlePlayUrl} width="153" height="46" alt={hero.googlePlay} />
+          </a>
+        </li>
+        <li>
+          <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
+            <img src={appStoreUrl} width="153" height="46" alt={hero.appStore} />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

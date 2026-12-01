@@ -1,0 +1,39 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+---
+
+<section class="relative flex h-[420px] items-center overflow-clip lg:h-[720px]">
+  <div
+    data-sell-parallax="0.2"
+    class="sell-banner absolute inset-x-0 -top-16 -bottom-16 lg:-top-[180px] lg:-bottom-[180px]"
+  >
+    <img
+      src={bannerUrl}
+      width="1600"
+      height="1080"
+      alt={copy.bannerAlt}
+      class="h-full w-full object-cover"
+      loading="lazy"
+    />
+  </div>
+  <div class="relative mx-auto w-full max-w-[1280px] px-5 lg:px-20">
+    <h2 class="max-w-[12ch] text-[40px] leading-none font-semibold tracking-[-0.04em] text-white lg:text-[80px]">
+      {copy.bannerTitle}
+    </h2>
+  </div>
+</section>
+
+<style>
+  .sell-banner {
+    transform: translate3d(0, var(--parallax-shift, 0px), 0);
+  }
+</style>

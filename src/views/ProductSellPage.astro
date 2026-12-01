@@ -1,0 +1,69 @@
+---
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { siteName } from '@/config/site';
+import { locales } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SellBanner from '@/sections/product-sell/SellBanner.astro';
+import SellCarousel from '@/sections/product-sell/SellCarousel.astro';
+import SellExplore from '@/sections/product-sell/SellExplore.astro';
+import SellFaq from '@/sections/product-sell/SellFaq.astro';
+import SellHero from '@/sections/product-sell/SellHero.astro';
+import SellSource from '@/sections/product-sell/SellSource.astro';
+import SellSteps from '@/sections/product-sell/SellSteps.astro';
+
+const pages = locales.map((lang) => {
+  const copy = useTranslations(lang)('productSell');
+  return {
+    lang,
+    title: copy.title,
+    description: copy.description,
+    faqItems: copy.faq.flatMap((item) => ('a' in item && item.a ? [{ q: item.q, a: item.a }] : [])),
+  };
+});
+
+const english = pages.find((page) => page.lang === 'en');
+if (!english) {
+  throw new Error('Missing English Product / Sell copy');
+}
+const localeTitles = Object.fromEntries(
+  pages.map((page) => [page.lang, `${page.title} · ${siteName}`]),
+);
+---
+
+<BaseLayout
+  lang="en"
+  title={english.title}
+  description={english.description}
+  faqItems={english.faqItems}
+  canonicalPath="/product/sell"
+  localeTitles={localeTitles}
+>
+  <Fragment slot="header">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Header lang={page.lang} />
+        <div class="h-20" aria-hidden="true"></div>
+      </div>
+    ))}
+  </Fragment>
+  {pages.map((page) => (
+    <div data-locale={page.lang}>
+      <SellHero lang={page.lang} />
+      <SellSource lang={page.lang} />
+      <SellCarousel lang={page.lang} />
+      <SellExplore lang={page.lang} />
+      <SellSteps lang={page.lang} />
+      <SellBanner lang={page.lang} />
+      <SellFaq lang={page.lang} />
+    </div>
+  ))}
+  <Fragment slot="footer">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Footer lang={page.lang} />
+      </div>
+    ))}
+  </Fragment>
+</BaseLayout>

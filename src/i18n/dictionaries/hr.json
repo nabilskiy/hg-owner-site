@@ -505,5 +505,92 @@
         ]
       }
     ]
+  },
+  "productSell": {
+    "title": "Sell through every channel",
+    "description": "Create an Experience once and offer it through every channel. Every booking keeps its source.",
+    "product": "Product",
+    "sell": "Sell",
+    "eyebrow": "Sell",
+    "lead": "Bookings. Customers. Payments.",
+    "operation": "Your entire operation.",
+    "pocket": "All in your pocket.",
+    "display": "Every booking keeps its source",
+    "bandTitle": "One Experience, every channel",
+    "tourist": "Tourist",
+    "ownerApp": "Owner App",
+    "channelsLabel": "Sales channels",
+    "channelNames": [
+      "Storefront",
+      "Widget",
+      "Marketplace",
+      "QR",
+      "Advertising",
+      "Link",
+      "Agents & partners"
+    ],
+    "listAlt": "One booking list with the source of each booking. Example data: bookings that came from the widget, storefront, marketplace, QR, advertising, a link and agents.",
+    "carouselLabel": "Booking channels",
+    "previous": "Previous channel",
+    "next": "Next channel",
+    "slides": [
+      {
+        "eyebrow": "Owner storefront",
+        "title": "Your own page, your own brand",
+        "alt": "App screen: an experience page",
+        "tab": "Storefront"
+      },
+      {
+        "eyebrow": "Booking widget",
+        "title": "Take bookings on your own website.",
+        "alt": "App screen: experience preview with price and description",
+        "tab": "Booking widget"
+      },
+      {
+        "eyebrow": "Links & QR codes",
+        "title": "A link and a QR code for every Experience",
+        "alt": "App screen: share options and booking link",
+        "tab": "Links & QR"
+      },
+      {
+        "eyebrow": "Marketplace",
+        "title": "An extra channel, your choice",
+        "alt": "App screen: marketplace home with experiences",
+        "tab": "Marketplace"
+      },
+      {
+        "eyebrow": "Agents & partners",
+        "title": "Hotels and agents sell for you",
+        "alt": "App screen: agent profile",
+        "tab": "Agents & partners"
+      },
+      {
+        "eyebrow": "Advertising tools",
+        "title": "Caption for advertising tools will be added",
+        "alt": "App screen: advertising poster builder",
+        "tab": "Advertising"
+      }
+    ],
+    "exploreTitle": "Keep exploring",
+    "learnMore": "Learn more",
+    "explore": [{ "title": "Manage" }, { "title": "Insights" }, { "title": "Marketplace" }],
+    "stepsTitle": "Start selling in four steps",
+    "steps": ["Registration", "Create Experience", "Publish", "Get bookings"],
+    "bannerTitle": "One Experience, every channel",
+    "bannerAlt": "A kayak paddle in front of old town walls by the sea",
+    "faqTitle": "Questions before you start",
+    "faqIntro": "Short answers to what Owners ask most often. More detail lives in the Help center.",
+    "answerPending": "The answer will be added.",
+    "faq": [
+      {
+        "q": "What is HolidayGet and who is it for?",
+        "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+      },
+      { "q": "How do guests book and pay?" },
+      { "q": "How quickly can I get started?" },
+      { "q": "How do payments and payouts work?" },
+      { "q": "Can I sell on the spot and check in guests without internet?" },
+      { "q": "How much does it cost?" }
+    ]
   }
 }

@@ -3,6 +3,7 @@ export interface MobileNavItem {
   label: string;
   external?: boolean;
   disclosure?: boolean;
+  children?: { href: string; label: string }[];
 }
 
 interface Props {
@@ -103,18 +104,41 @@ export default function MobileMenu({
           <img src={logoSrc} width="176" height="35" alt={logoAlt} className="h-[35px] w-auto" />
         </div>
         <ul className="mt-2">
-          {items.map((item) => (
-            <li key={item.label} className="border-b border-[#e7e5e2]">
-              <a
-                className="text-ink flex min-h-14 items-center text-lg font-medium"
-                href={item.href}
-                {...externalProps(item.external)}
-              >
-                <span className="flex-1">{item.label}</span>
-                {item.disclosure ? <Chevron /> : null}
-              </a>
-            </li>
-          ))}
+          {items.map((item) =>
+            item.children && item.children.length > 0 ? (
+              <li key={item.label} className="border-b border-[#e7e5e2]">
+                <details>
+                  <summary className="text-ink flex min-h-14 cursor-pointer list-none items-center text-lg font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+                    <span className="flex-1">{item.label}</span>
+                    <Chevron />
+                  </summary>
+                  <ul className="pb-3">
+                    {item.children.map((child) => (
+                      <li key={child.label}>
+                        <a
+                          className="text-ink flex min-h-11 items-center pl-4 text-base font-medium"
+                          href={child.href}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            ) : (
+              <li key={item.label} className="border-b border-[#e7e5e2]">
+                <a
+                  className="text-ink flex min-h-14 items-center text-lg font-medium"
+                  href={item.href}
+                  {...externalProps(item.external)}
+                >
+                  <span className="flex-1">{item.label}</span>
+                  {item.disclosure ? <Chevron /> : null}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
         <div className="mt-auto flex flex-col gap-6">
           <a
