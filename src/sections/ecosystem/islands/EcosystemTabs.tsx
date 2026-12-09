@@ -29,7 +29,7 @@ export default function EcosystemTabs({
           <Tabs.Trigger
             key={tab.id}
             value={tab.id}
-            className="text-ink inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent px-0 text-[15px] font-medium focus-visible:outline-none data-[state=active]:border-[#dc5034]"
+            className="text-ink inline-flex min-h-11 shrink-0 cursor-pointer items-center border-0 border-b-2 border-transparent bg-transparent px-0 text-[0.9375rem] font-medium focus-visible:outline-none data-[state=active]:border-[#dc5034]"
           >
             {tab.label}
           </Tabs.Trigger>
@@ -44,7 +44,7 @@ export default function EcosystemTabs({
           >
             <div className="min-h-0">
               {tab.title ? (
-                <h3 className="text-ink text-[28px] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[32px]">
+                <h3 className="text-ink text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[2rem]">
                   {tab.title}
                 </h3>
               ) : null}
@@ -79,7 +79,7 @@ export default function EcosystemTabs({
                 </ul>
               ) : null}
             </div>
-            <div className="min-h-[280px] lg:h-full lg:min-h-0" aria-hidden="true">
+            <div className="min-h-[17.5rem] lg:h-full lg:min-h-0" aria-hidden="true">
               <TabStage id={tab.id} />
             </div>
           </Tabs.Content>

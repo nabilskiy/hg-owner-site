@@ -48,8 +48,8 @@ const cardMotion = 'origin-center hover:z-30';
 ---
 
 <section id="sound-familiar" class="bg-canvas" data-sound-familiar>
-  <div class="mx-auto max-w-[1440px] px-8 pt-6 pb-16 lg:hidden">
-    <h2 class="mx-auto max-w-[18.5rem] text-center text-[32px] leading-[1.15] font-medium tracking-[-0.03em] text-ink">
+  <div class="mx-auto max-w-[90rem] px-5 pt-6 pb-16 lg:hidden">
+    <h2 class="mx-auto max-w-[18.5rem] text-center text-[2rem] leading-[1.15] font-medium tracking-[-0.03em] text-ink">
       {section.title}
     </h2>
     <ul class="mx-auto mt-6 flex w-full max-w-[17.375rem] flex-col gap-2">
@@ -69,7 +69,7 @@ const cardMotion = 'origin-center hover:z-30';
     </ul>
   </div>
 
-  <div class="@container relative mx-auto hidden aspect-[1440/480] w-full max-w-[1440px] lg:block">
+  <div class="@container relative mx-auto hidden aspect-[1440/480] w-full max-w-[90rem] lg:block">
     <h2 class="absolute inset-x-0 top-[17.292%] text-center text-[3.333cqw] leading-none font-medium tracking-[-0.03em] whitespace-nowrap text-ink">
       {section.title}
     </h2>
@@ -91,7 +91,7 @@ const cardMotion = 'origin-center hover:z-30';
   @media (prefers-reduced-motion: no-preference) {
     [data-sound-familiar].will-drop [data-card]:not(.is-settled) {
       opacity: 0;
-      translate: 0 -40px;
+      translate: 0 -2.5rem;
     }
 
     [data-sound-familiar].is-in [data-card] {
@@ -117,14 +117,14 @@ const cardMotion = 'origin-center hover:z-30';
   @keyframes card-drop {
     0% {
       opacity: 0;
-      translate: 0 -40px;
+      translate: 0 -2.5rem;
     }
     62% {
       opacity: 1;
-      translate: 0 6px;
+      translate: 0 0.375rem;
     }
     80% {
-      translate: 0 -3px;
+      translate: 0 -0.1875rem;
     }
     100% {
       opacity: 1;

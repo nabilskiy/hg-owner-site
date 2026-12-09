@@ -40,8 +40,20 @@ const productLinks = productMenu.map((id) => ({
 }));
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgb(59_52_46/0.08)]">
-  <div class="relative mx-auto flex h-20 w-full max-w-[1440px] items-center gap-1 px-3 lg:gap-0 lg:px-[60px]">
+<header
+  data-header-autohide
+  class="fixed inset-x-0 top-0 z-50 bg-white shadow-[0_1px_0_rgb(59_52_46/0.08)] motion-safe:transition-[translate] motion-safe:duration-450 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
+>
+  <div class="relative mx-auto flex h-20 w-full max-w-[90rem] items-center gap-1 px-3 lg:gap-0 lg:px-[3.75rem]">
+    <a href={localizedPath(lang, '/')} class="relative z-10 shrink-0">
+      <img
+        src={logoUrl}
+        width="176"
+        height="35"
+        alt={siteName}
+        class="h-[1.375rem] w-auto lg:h-[2.1875rem]"
+      />
+    </a>
     <MobileMenu
       client:load
       logoSrc={logoUrl}
@@ -65,22 +77,13 @@ const productLinks = productMenu.map((id) => ({
         current: locale === lang,
       }))}
     />
-    <a href={localizedPath(lang, '/')} class="relative z-10 shrink-0">
-      <img
-        src={logoUrl}
-        width="176"
-        height="35"
-        alt={siteName}
-        class="h-[22px] w-auto lg:h-[35px]"
-      />
-    </a>
     <nav aria-label={nav.menu} class="absolute inset-x-0 hidden justify-center lg:flex">
       <ul class="flex items-center gap-9">
         {navItems.map((item) =>
           item.key === 'product' ? (
             <li>
               <details class="group relative">
-                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-[0.9375rem] font-medium whitespace-nowrap text-ink marker:content-none [&::-webkit-details-marker]:hidden">
                   {labels.product}
                   <svg
                     width="12"
@@ -104,7 +107,7 @@ const productLinks = productMenu.map((id) => ({
                     <li>
                       <a
                         href={link.href}
-                        class="flex min-h-11 items-center rounded-xl px-3 text-[15px] font-medium text-ink hover:bg-canvas"
+                        class="flex min-h-11 items-center rounded-xl px-3 text-[0.9375rem] font-medium text-ink hover:bg-canvas"
                       >
                         {link.label}
                       </a>
@@ -117,7 +120,7 @@ const productLinks = productMenu.map((id) => ({
             <li>
               <a
                 href={hrefFor(item.href)}
-                class="group inline-flex min-h-11 items-center gap-1 text-[15px] font-medium whitespace-nowrap text-ink"
+                class="group inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-medium whitespace-nowrap text-ink"
               >
                 {labels[item.key]}
                 {item.disclosure ? (
@@ -144,10 +147,10 @@ const productLinks = productMenu.map((id) => ({
         )}
       </ul>
     </nav>
-    <div class="relative z-10 ml-auto flex shrink-0 items-center gap-2 lg:gap-4">
+    <div class="relative z-10 ml-auto hidden shrink-0 items-center gap-2 lg:flex lg:gap-4">
       <a
         href={appUrl()}
-        class="inline-flex h-9 items-center rounded-full border border-ink px-2.5 text-[13px] font-medium whitespace-nowrap text-ink lg:h-11 lg:px-5 lg:text-[15px]"
+        class="inline-flex h-9 items-center rounded-full border border-ink px-2.5 text-[0.8125rem] font-medium whitespace-nowrap text-ink lg:h-11 lg:px-5 lg:text-[0.9375rem]"
       >
         {nav.forTravelers}
       </a>
@@ -155,3 +158,54 @@ const productLinks = productMenu.map((id) => ({
     </div>
   </div>
 </header>
+
+<style>
+  header[data-header-autohide].is-hidden {
+    translate: 0 -100%;
+  }
+
+  header[data-header-autohide]:has(:focus-visible) {
+    translate: none;
+  }
+</style>
+
+<script>
+  const THRESHOLD = 6;
+
+  function bind(header: HTMLElement) {
+    if (header.dataset.armed) return;
+    header.dataset.armed = '1';
+    let last = Math.max(0, window.scrollY);
+
+    const update = () => {
+      if (header.offsetHeight === 0) {
+        header.classList.remove('is-hidden');
+        return;
+      }
+      const current = Math.max(0, window.scrollY);
+      const intro = [...document.querySelectorAll<HTMLElement>('[data-intro]')].find(
+        (element) => element.offsetHeight > 0,
+      );
+      const hold = Number(intro?.dataset.headerHold) || 0;
+      const menuOpen = Boolean(header.querySelector('details[open]'));
+      if (current <= hold + header.offsetHeight || menuOpen) {
+        header.classList.remove('is-hidden');
+        last = current;
+        return;
+      }
+      if (Math.abs(current - last) < THRESHOLD) return;
+      header.classList.toggle('is-hidden', current > last);
+      last = current;
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('hg:lang', () => {
+      header.classList.remove('is-hidden');
+      last = Math.max(0, window.scrollY);
+      update();
+    });
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-header-autohide]').forEach(bind);
+</script>

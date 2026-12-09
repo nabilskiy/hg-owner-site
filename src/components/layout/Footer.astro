@@ -26,11 +26,11 @@ function hrefFor(id: string): string {
 ---
 
 <footer class="bg-white">
-  <div class="mx-auto max-w-[1440px] px-8 pt-16 pb-10 lg:px-[84px] lg:pt-20">
+  <div class="mx-auto max-w-[90rem] px-5 pt-16 pb-10 lg:px-[5.25rem] lg:pt-20">
     <div class="flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-6">
       <p
         data-follow
-        class="text-center text-[22px] font-semibold tracking-[-0.02em] text-ink lg:text-[28px]"
+        class="text-center text-[1.375rem] font-semibold tracking-[-0.02em] text-ink lg:text-[1.75rem]"
       >
         {footer.follow}
       </p>
@@ -40,7 +40,7 @@ function hrefFor(id: string): string {
             <a
               href={link.href}
               data-social
-              class="inline-flex h-11 items-center gap-2 rounded-full border border-[#ddd8d3] px-5 text-[15px] font-medium text-ink motion-safe:transition-[translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-[3px]"
+              class="inline-flex h-11 items-center gap-2 rounded-full border border-[#ddd8d3] px-5 text-[0.9375rem] font-medium text-ink motion-safe:transition-[translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-[0.1875rem]"
               target="_blank"
               rel="noreferrer"
             >
@@ -81,16 +81,16 @@ function hrefFor(id: string): string {
       </ul>
     </div>
     <ScrollCta lang={lang} />
-    <div class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,220px)_repeat(4,minmax(0,1fr))] lg:gap-8">
+    <div class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,13.75rem)_repeat(4,minmax(0,1fr))] lg:gap-8">
       <div>
         <a href={localizedPath(lang, '/')}>
-          <img src={logoUrl} width="176" height="35" alt={siteName} class="h-[35px] w-auto" />
+          <img src={logoUrl} width="176" height="35" alt={siteName} class="h-[2.1875rem] w-auto" />
         </a>
         <p class="mt-4 max-w-[22ch] text-sm leading-relaxed text-ink">{footer.blurb}</p>
       </div>
       {footer.columns.map((column) => (
         <nav aria-label={column.title}>
-          <h2 class="text-[15px] font-semibold text-ink">{column.title}</h2>
+          <h2 class="text-[0.9375rem] font-semibold text-ink">{column.title}</h2>
           <ul class="mt-4 flex flex-col gap-2.5">
             {column.links.map((link) => {
               const href = hrefFor(link.id);
@@ -99,7 +99,7 @@ function hrefFor(id: string): string {
                 <li>
                   <a
                     href={href}
-                    class="link-draw text-[15px] text-ink"
+                    class="link-draw text-[0.9375rem] text-ink"
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {link.label}

@@ -4,6 +4,7 @@ import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
 import googlePlayUrl from '@/assets/product-sell/badges/google-play.webp?url';
 import appStoreUrl from '@/assets/product-sell/badges/app-store.webp?url';
+import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
 
 interface Props {
   lang: Locale;
@@ -14,43 +15,365 @@ const copy = useTranslations(lang)('productSell');
 const hero = useTranslations(lang)('hero');
 ---
 
-<section class="bg-white">
-  <nav aria-label="Breadcrumb" class="mx-auto max-w-[1280px] px-5 pt-6 lg:px-20">
-    <ol class="flex items-center gap-2 text-sm text-ink">
-      <li>
-        <a href={localizedPath(lang, '/')} class="link-draw">
-          {copy.product}
-        </a>
-      </li>
-      <li aria-hidden="true">/</li>
-      <li aria-current="page">{copy.sell}</li>
-    </ol>
-  </nav>
-  <div class="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-10 lg:flex-row lg:items-end lg:gap-24 lg:px-20 lg:py-10">
-    <div class="min-w-0 flex-1">
-      <p class="text-lg font-semibold text-ink">{copy.eyebrow}</p>
-      <h1 class="mt-1 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink lg:text-[80px]">
-        {copy.title}
-      </h1>
-    </div>
-    <div class="flex w-full max-w-[380px] flex-col gap-6">
-      <p class="text-lg leading-snug text-ink">
-        {copy.lead}
-        <br />
-        {copy.operation} <strong class="font-semibold">{copy.pocket}</strong>
-      </p>
-      <ul class="flex gap-3">
+<div class="sell-intro" data-intro>
+  <div class="sell-intro-top bg-white" data-intro-top>
+    <nav
+      aria-label="Breadcrumb"
+      class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-[3.75rem]"
+      data-reveal
+    >
+      <ol class="flex items-center gap-2 text-sm text-ink">
         <li>
-          <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
-            <img src={googlePlayUrl} width="153" height="46" alt={hero.googlePlay} />
+          <a href={localizedPath(lang, '/')} class="link-draw">
+            {copy.product}
           </a>
         </li>
-        <li>
-          <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
-            <img src={appStoreUrl} width="153" height="46" alt={hero.appStore} />
-          </a>
-        </li>
-      </ul>
-    </div>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{copy.sell}</li>
+      </ol>
+    </nav>
+    <section class="bg-white">
+      <div class="mx-auto flex max-w-[90rem] flex-col gap-10 px-5 py-10 lg:flex-row lg:items-end lg:gap-24 lg:px-[3.75rem] lg:py-10">
+        <div class="min-w-0 flex-1">
+          <p class="text-base font-semibold text-ink lg:text-lg" data-reveal>
+            {copy.eyebrow}
+          </p>
+          <h1
+            class="mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-balance text-ink lg:text-[5rem] lg:text-wrap"
+            data-reveal
+          >
+            {copy.title}
+          </h1>
+        </div>
+        <div class="flex w-full max-w-[23.75rem] flex-col gap-3 lg:gap-6">
+          <p class="text-base leading-snug text-ink lg:text-lg" data-reveal>
+            {copy.lead}
+            <br />
+            {copy.operation} <strong class="font-semibold">{copy.pocket}</strong>
+          </p>
+          <ul class="flex gap-3" data-reveal>
+            <li>
+              <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
+                <img
+                  src={googlePlayUrl}
+                  width="153"
+                  height="46"
+                  alt={hero.googlePlay}
+                  class="h-10 w-auto lg:h-[2.875rem]"
+                />
+              </a>
+            </li>
+            <li>
+              <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
+                <img
+                  src={appStoreUrl}
+                  width="153"
+                  height="46"
+                  alt={hero.appStore}
+                  class="h-10 w-auto lg:h-[2.875rem]"
+                />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </div>
-</section>
+
+  <div class="sell-intro-photo" data-intro-photo data-zoom="0.2">
+    <img
+      class="sell-intro-image"
+      data-zoom-target
+      data-reveal="fade"
+      src={bannerUrl}
+      width="1600"
+      height="1080"
+      alt={copy.bannerAlt}
+      draggable="false"
+    />
+  </div>
+
+  <div class="sell-intro-overlay">
+    <p class="sell-intro-slogan mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]" data-reveal>
+      <span class="sell-intro-slogan-text" data-intro-slogan>
+        {copy.display}
+      </span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .sell-intro {
+    position: relative;
+  }
+
+  .sell-intro.is-pinned {
+    --intro-photo: calc(100svh - 5rem - var(--intro-top, 0px));
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sell-intro.is-pinned::after {
+    flex-shrink: 0;
+    height: var(--intro-travel, 0px);
+    content: '';
+  }
+
+  .sell-intro.is-pinned .sell-intro-top {
+    position: sticky;
+    top: 5rem;
+    z-index: 3;
+    flex-shrink: 0;
+    margin-bottom: var(--intro-photo);
+    background: #fff;
+  }
+
+  .sell-intro.is-pinned .sell-intro-top::before {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 5rem;
+    content: '';
+    background: #fff;
+  }
+
+  .sell-intro-photo {
+    height: 28.75rem;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sell-intro.is-pinned .sell-intro-photo {
+    position: sticky;
+    top: calc(5rem + var(--intro-top, 0px));
+    flex-shrink: 0;
+    height: var(--intro-photo);
+    margin-top: calc(-1 * var(--intro-photo));
+  }
+
+  .sell-intro-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(var(--zoom-scale, 1));
+    transform-origin: center center;
+  }
+
+  .sell-intro-overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 28.75rem;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .sell-intro.is-pinned .sell-intro-overlay {
+    position: sticky;
+    top: 5rem;
+    z-index: 1;
+    order: -1;
+    height: 0;
+  }
+
+  .sell-intro-slogan {
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    left: 0;
+  }
+
+  .sell-intro.is-pinned .sell-intro-slogan {
+    top: var(--intro-slogan-top, 2.5rem);
+  }
+
+  .sell-intro-slogan-text {
+    display: block;
+    max-width: 68.75rem;
+    font-size: 3.5rem;
+    font-weight: 600;
+    line-height: 0.944;
+    color: #fff;
+    letter-spacing: -0.042em;
+    opacity: var(--slogan-opacity, 1);
+  }
+
+  @media (max-width: 1023px) {
+    .sell-intro.is-pinned {
+      --intro-photo: max(calc(100svh - 5rem - var(--intro-top, 0px)), 62svh);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sell-intro-photo,
+    .sell-intro-overlay {
+      height: 45rem;
+    }
+
+    .sell-intro-slogan {
+      top: 5rem;
+    }
+
+    .sell-intro-slogan-text {
+      font-size: 9rem;
+    }
+  }
+</style>
+
+<script>
+  const DESIGN_ROOT = 16;
+  const SLOGAN_SPACE = 80;
+  const FADE_GAP = 24;
+  const FADE_END = 0.25;
+  const DEFAULT_ANGLE = 5;
+  const FILL_END = 0.5;
+
+  const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+  const topInside = (element: HTMLElement, container: HTMLElement) => {
+    let top = 0;
+    for (
+      let node: HTMLElement | null = element;
+      node && node !== container;
+      node = node.offsetParent as HTMLElement | null
+    ) {
+      top += node.offsetTop;
+    }
+    return top;
+  };
+
+  type Layout = {
+    titleTop: number;
+    sloganTop: number;
+    sloganHeight: number;
+    gap: number;
+    travel: number;
+    width: number;
+    hidden: number;
+    visible: number;
+  };
+
+  const measures: Array<() => void> = [];
+
+  function bind(intro: HTMLElement) {
+    const locale = intro.closest('[data-locale]');
+    const top = intro.querySelector<HTMLElement>('[data-intro-top]');
+    const photo = intro.querySelector<HTMLElement>('[data-intro-photo]');
+    const slogan = intro.querySelector<HTMLElement>('[data-intro-slogan]');
+    const panel = locale?.querySelector<HTMLElement>('[data-intro-panel]');
+    const title = panel?.querySelector<HTMLElement>('[data-intro-title]');
+    if (!top || !photo || !slogan || !panel || !title) return;
+
+    const picture = photo.querySelector<HTMLElement>('[data-zoom-target]');
+    const givenZoom = Number(photo.dataset.zoom);
+    const zoom = Number.isFinite(givenZoom) ? givenZoom : 0.2;
+    const givenAngle = panel.dataset.introAngle?.trim()
+      ? Number(panel.dataset.introAngle)
+      : DEFAULT_ANGLE;
+    const angle = Number.isFinite(givenAngle) ? clamp(givenAngle, 0, 45) : DEFAULT_ANGLE;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let layout: Layout | null = null;
+    let frame = 0;
+
+    const setPinned = (pinned: boolean) => {
+      intro.classList.toggle('is-pinned', pinned);
+      panel.classList.toggle('is-pinned', pinned);
+      if (pinned) return;
+      layout = null;
+      delete intro.dataset.headerHold;
+      slogan.style.removeProperty('--slogan-opacity');
+      picture?.style.removeProperty('--zoom-scale');
+      for (const name of ['--intro-travel', '--panel-progress', '--panel-slope', '--panel-fill']) {
+        panel.style.removeProperty(name);
+      }
+      for (const name of ['--intro-top', '--intro-slogan-top', '--intro-travel']) {
+        intro.style.removeProperty(name);
+      }
+    };
+
+    const render = () => {
+      frame = 0;
+      if (!layout) return;
+      const photoRect = photo.getBoundingClientRect();
+      const panelTop = panel.getBoundingClientRect().top;
+      const risen = photoRect.bottom - panelTop;
+      const covered = clamp(risen / photoRect.height, 0, 1);
+      const fill = clamp((risen - layout.hidden) / (layout.visible * FILL_END), 0, 1);
+      panel.style.setProperty('--panel-fill', fill.toFixed(3));
+      picture?.style.setProperty('--zoom-scale', (1 + zoom * covered).toFixed(4));
+      panel.style.setProperty('--panel-progress', clamp(risen / layout.travel, 0, 1).toFixed(3));
+      const slope = Math.tan((angle * (1 - covered) * Math.PI) / 180) * layout.width;
+      panel.style.setProperty('--panel-slope', `${slope.toFixed(1)}px`);
+      const distance = panelTop + layout.titleTop - photoRect.top;
+      const gone = layout.sloganTop + layout.sloganHeight * FADE_END;
+      const whole = layout.sloganTop + layout.sloganHeight + layout.gap;
+      slogan.style.setProperty(
+        '--slogan-opacity',
+        clamp((distance - gone) / (whole - gone), 0, 1).toFixed(3),
+      );
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(render);
+    };
+
+    const measure = () => {
+      if (reduced.matches || intro.offsetHeight === 0) {
+        setPinned(false);
+        return;
+      }
+      intro.style.setProperty('--intro-top', `${top.offsetHeight}px`);
+      setPinned(true);
+      const photoHeight = photo.offsetHeight;
+      const sloganHeight = slogan.offsetHeight;
+      const stickyTop = parseFloat(getComputedStyle(top).top);
+      const visibleHeight = Math.min(
+        photoHeight,
+        window.innerHeight - stickyTop - top.offsetHeight,
+      );
+      if (visibleHeight < sloganHeight) {
+        setPinned(false);
+        return;
+      }
+      const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / DESIGN_ROOT;
+      const sloganTop = Math.min(SLOGAN_SPACE * scale, (visibleHeight - sloganHeight) / 2);
+      const titleTop = topInside(title, panel);
+      const travel = Math.max(0, Math.round(photoHeight + titleTop - sloganTop));
+      intro.style.setProperty('--intro-slogan-top', `${top.offsetHeight + sloganTop}px`);
+      intro.style.setProperty('--intro-travel', `${travel}px`);
+      panel.style.setProperty('--intro-travel', `${travel}px`);
+      const pinnedAt = intro.getBoundingClientRect().top + window.scrollY - stickyTop;
+      intro.dataset.headerHold = String(Math.round(pinnedAt + travel));
+      layout = {
+        titleTop,
+        sloganTop,
+        sloganHeight,
+        travel,
+        gap: FADE_GAP * scale,
+        width: panel.offsetWidth,
+        visible: visibleHeight,
+        hidden: photoHeight - visibleHeight,
+      };
+      render();
+    };
+
+    measures.push(measure);
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', measure);
+    reduced.addEventListener('change', measure);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(top);
+      observer.observe(slogan);
+    }
+    document.fonts?.ready.then(measure);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-intro]').forEach(bind);
+  window.addEventListener('hg:lang', () => measures.forEach((measure) => measure()));
+</script>

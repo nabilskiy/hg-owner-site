@@ -26,9 +26,9 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
 ---
 
 <section id="getting-started" class="bg-canvas py-16 lg:py-24" data-steps>
-  <div class="mx-auto max-w-[1440px] px-8 lg:px-[84px]">
+  <div class="mx-auto max-w-[90rem] px-5 lg:px-[5.25rem]">
     <h2
-      class="max-w-[16ch] text-[40px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]"
+      class="max-w-[16ch] text-[2.5rem] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[4rem]"
       data-reveal
     >
       {section.title}
@@ -37,7 +37,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
       {section.steps.map((step, index) => (
         <li data-step style={`--i:${index}`}>
           <p
-            class="text-center text-[56px] leading-none font-medium lg:text-[72px]"
+            class="text-center text-[3.5rem] leading-none font-medium lg:text-[4.5rem]"
             data-piece
             data-num
           >
@@ -73,7 +73,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     [data-steps] [data-reveal],
     [data-steps] [data-piece] {
       opacity: 0;
-      translate: 0 18px;
+      translate: 0 1.125rem;
     }
 
     [data-step].is-on [data-num] {
@@ -111,7 +111,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
 
     .gs-booking {
       opacity: 0;
-      translate: 0 -8px;
+      translate: 0 -0.5rem;
     }
 
     @media (min-width: 1024px) {
@@ -344,7 +344,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
   @keyframes gs-slide {
     from {
       opacity: 0;
-      translate: 0 -8px;
+      translate: 0 -0.5rem;
     }
     to {
       opacity: 1;

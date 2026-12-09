@@ -11,22 +11,31 @@ const { lang } = Astro.props;
 const copy = useTranslations(lang)('productSell');
 ---
 
-<section class="relative flex h-[420px] items-center overflow-clip lg:h-[720px]">
+<section
+  class="relative flex h-[30rem] items-center overflow-clip lg:h-[45rem]"
+  data-sell-zoom
+  data-zoom="0.2"
+>
   <div
     data-sell-parallax="0.2"
-    class="sell-banner absolute inset-x-0 -top-16 -bottom-16 lg:-top-[180px] lg:-bottom-[180px]"
+    class="sell-banner absolute inset-x-0 -top-20 -bottom-20 lg:-top-[11.25rem] lg:-bottom-[11.25rem]"
   >
     <img
       src={bannerUrl}
       width="1600"
       height="1080"
       alt={copy.bannerAlt}
-      class="h-full w-full object-cover"
+      class="sell-banner-image h-full w-full object-cover"
+      data-zoom-target
+      data-reveal="fade"
       loading="lazy"
     />
   </div>
-  <div class="relative mx-auto w-full max-w-[1280px] px-5 lg:px-20">
-    <h2 class="max-w-[12ch] text-[40px] leading-none font-semibold tracking-[-0.04em] text-white lg:text-[80px]">
+  <div class="relative mx-auto w-full max-w-[90rem] px-5 lg:px-[3.75rem]">
+    <h2
+      class="max-w-[12ch] text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-white lg:text-[5rem]"
+      data-reveal
+    >
       {copy.bannerTitle}
     </h2>
   </div>
@@ -34,6 +43,52 @@ const copy = useTranslations(lang)('productSell');
 
 <style>
   .sell-banner {
-    transform: translate3d(0, var(--parallax-shift, 0px), 0);
+    translate: 0 var(--parallax-shift, 0px);
+  }
+
+  .sell-banner-image {
+    scale: var(--zoom-scale, 1);
+    transform-origin: center center;
   }
 </style>
+
+<script>
+  const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const render = () => {
+    document.querySelectorAll<HTMLElement>('[data-sell-zoom]').forEach((block) => {
+      const target = block.querySelector<HTMLElement>('[data-zoom-target]');
+      if (!target || block.offsetHeight === 0) return;
+      if (reduced.matches) {
+        target.style.removeProperty('--zoom-scale');
+        return;
+      }
+      const given = Number(block.dataset.zoom);
+      const zoom = Number.isFinite(given) ? given : 0.2;
+      const rect = block.getBoundingClientRect();
+      const progress = clamp(
+        (window.innerHeight - rect.top) / (window.innerHeight + rect.height),
+        0,
+        1,
+      );
+      target.style.setProperty('--zoom-scale', (1 + zoom * progress).toFixed(4));
+    });
+  };
+
+  let frame = 0;
+  const schedule = () => {
+    if (!frame) {
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        render();
+      });
+    }
+  };
+
+  render();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hg:lang', render);
+  reduced.addEventListener('change', render);
+</script>

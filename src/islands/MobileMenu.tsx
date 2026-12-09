@@ -58,7 +58,7 @@ export default function MobileMenu({
   const current = languages.find((language) => language.current) ?? languages[0];
 
   return (
-    <details className="group lg:hidden">
+    <details className="group ml-auto lg:ml-0 lg:hidden">
       <summary className="text-ink inline-flex size-11 shrink-0 cursor-pointer list-none items-center justify-center group-open:fixed group-open:top-0 group-open:right-3 group-open:z-[60] group-open:h-20 group-open:w-11 marker:content-none [&::-webkit-details-marker]:hidden">
         <svg
           width="18"
@@ -98,10 +98,16 @@ export default function MobileMenu({
       </summary>
       <nav
         aria-label={menuLabel}
-        className="fixed inset-0 z-50 flex flex-col bg-white px-[18px] pb-8"
+        className="fixed inset-0 z-50 flex flex-col bg-white px-[1.125rem] pb-8"
       >
         <div className="flex h-20 items-center">
-          <img src={logoSrc} width="176" height="35" alt={logoAlt} className="h-[35px] w-auto" />
+          <img
+            src={logoSrc}
+            width="176"
+            height="35"
+            alt={logoAlt}
+            className="h-[2.1875rem] w-auto"
+          />
         </div>
         <ul className="mt-2">
           {items.map((item) =>
@@ -142,13 +148,13 @@ export default function MobileMenu({
         </ul>
         <div className="mt-auto flex flex-col gap-6">
           <a
-            className="border-ink text-ink inline-flex h-12 items-center justify-center rounded-full border text-[15px] font-medium"
+            className="border-ink text-ink inline-flex h-12 items-center justify-center rounded-full border text-[0.9375rem] font-medium"
             href={forTravelersHref}
           >
             {forTravelersLabel}
           </a>
           <details className="relative">
-            <summary className="text-ink flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[15px] font-medium marker:content-none [&::-webkit-details-marker]:hidden">
+            <summary className="text-ink flex min-h-11 w-fit cursor-pointer list-none items-center gap-1.5 text-[0.9375rem] font-medium marker:content-none [&::-webkit-details-marker]:hidden">
               <span className="sr-only">{languageLabel}</span>
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                 <circle
@@ -180,7 +186,7 @@ export default function MobileMenu({
                     type="button"
                     data-set-lang={language.code}
                     aria-current={language.current ? 'true' : undefined}
-                    className="text-ink inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-left text-[15px] font-medium"
+                    className="text-ink inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 text-left text-[0.9375rem] font-medium"
                   >
                     {language.label}
                   </button>

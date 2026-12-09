@@ -1,10 +1,10 @@
 const panel =
-  'relative h-full min-h-[280px] overflow-hidden rounded-[28px] bg-[#d5dedb] lg:min-h-0';
+  'relative h-full min-h-[17.5rem] overflow-hidden rounded-[1.75rem] bg-[#d5dedb] lg:min-h-0';
 
 function SellStage() {
   return (
     <div className={panel}>
-      <div className="absolute top-[8%] right-[8%] left-[8%] h-[78%] rounded-[20px] bg-white shadow-[0_12px_32px_rgb(59_52_46/0.08)]">
+      <div className="absolute top-[8%] right-[8%] left-[8%] h-[78%] rounded-[1.25rem] bg-white shadow-[0_0.75rem_2rem_rgb(59_52_46/0.08)]">
         <div className="grid grid-cols-7 gap-2 px-6 pt-16">
           {Array.from({ length: 28 }, (_, index) => (
             <span
@@ -16,7 +16,7 @@ function SellStage() {
           ))}
         </div>
       </div>
-      <div className="absolute right-[10%] bottom-[7%] h-[58%] w-[34%] rounded-[24px] border-[6px] border-white bg-[#f7f7f5] shadow-[0_16px_36px_rgb(59_52_46/0.14)]">
+      <div className="absolute right-[10%] bottom-[7%] h-[58%] w-[34%] rounded-[1.5rem] border-[0.375rem] border-white bg-[#f7f7f5] shadow-[0_1rem_2.25rem_rgb(59_52_46/0.14)]">
         <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[#e4e8e6]" />
         <div className="mt-4 space-y-2 px-3">
           {Array.from({ length: 4 }, (_, index) => (

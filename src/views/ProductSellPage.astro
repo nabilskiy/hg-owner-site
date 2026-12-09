@@ -32,6 +32,36 @@ const localeTitles = Object.fromEntries(
 );
 ---
 
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-sell-reveal] [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+    }
+
+    html[data-sell-reveal] [data-reveal].is-revealed {
+      animation: sell-reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s)
+        backwards;
+    }
+
+    html[data-sell-reveal] [data-reveal='fade'].is-revealed {
+      animation-name: sell-reveal-fade;
+    }
+  }
+
+  @keyframes sell-reveal-up {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+
+  @keyframes sell-reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
 <BaseLayout
   lang="en"
   title={english.title}
@@ -48,6 +78,14 @@ const localeTitles = Object.fromEntries(
       </div>
     ))}
   </Fragment>
+  <script is:inline>
+    document.documentElement.dataset.sellReveal = '1';
+    window.setTimeout(function () {
+      if (document.documentElement.dataset.sellRevealStarted !== '1') {
+        delete document.documentElement.dataset.sellReveal;
+      }
+    }, 3000);
+  </script>
   {pages.map((page) => (
     <div data-locale={page.lang}>
       <SellHero lang={page.lang} />
@@ -59,6 +97,44 @@ const localeTitles = Object.fromEntries(
       <SellFaq lang={page.lang} />
     </div>
   ))}
+  <script>
+    const INITIAL_SCREENS = 2;
+    const STEP = 90;
+    const MAX_LOAD_DELAY = 900;
+    const MAX_SCROLL_DELAY = 360;
+
+    const show = (elements: HTMLElement[], maxDelay: number) => {
+      elements.forEach((element, index) => {
+        element.style.setProperty('--reveal-delay', `${Math.min(index * STEP, maxDelay)}ms`);
+        element.classList.add('is-revealed');
+      });
+    };
+
+    document.documentElement.dataset.sellRevealStarted = '1';
+    const elements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+
+    if (!('IntersectionObserver' in window)) {
+      show(elements, MAX_LOAD_DELAY);
+    } else {
+      const limit = window.innerHeight * INITIAL_SCREENS;
+      const first = elements.filter((element) => element.getBoundingClientRect().top < limit);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const reached = entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target as HTMLElement);
+          reached.forEach((element) => observer.unobserve(element));
+          show(reached, MAX_SCROLL_DELAY);
+        },
+        { rootMargin: '0px 0px -40px 0px' },
+      );
+
+      show(first, MAX_LOAD_DELAY);
+      elements
+        .filter((element) => !first.includes(element))
+        .forEach((element) => observer.observe(element));
+    }
+  </script>
   <Fragment slot="footer">
     {pages.map((page) => (
       <div data-locale={page.lang}>

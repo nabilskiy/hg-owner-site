@@ -66,56 +66,34 @@ const pieces = [
   },
 ];
 
-const labelIds = [
-  ['storefront', 'booking'],
-  ['booking', 'social', 'qr'],
-  ['agents', 'marketplace'],
-  ['marketplace'],
-];
-
 const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
-
-const tones: Record<string, string> = {
-  ink: 'text-ink',
-  slash: 'text-[#dc5034]',
-  muted: 'text-[#b9c9cb]',
-};
 ---
 
 <section id="channels" class="bg-canvas overflow-hidden">
-  <div class="mx-auto max-w-[1440px] px-8 pt-16 lg:px-[84px] lg:pt-24">
-    <h2 class="text-[34px] leading-[1.15] font-medium tracking-[-0.03em] lg:text-[64px] lg:leading-[1.22]">
-      {section.lines.map((line, lineIndex) => {
-        let labelIndex = 0;
-        return (
-          <>
-            {lineIndex > 0 && <br />}
-            {line
-              .split(/(\s*\/\s*)/)
-              .filter((part) => part !== '')
-              .map((part) => {
-                if (part.includes('/')) {
-                  return <span class={tones.slash}>{part}</span>;
-                }
-                const id = labelIds[lineIndex][labelIndex];
-                labelIndex += 1;
-                return (
-                  <button
-                    type="button"
-                    data-label={id}
-                    class={id === 'storefront' ? tones.ink : tones.muted}
-                  >
-                    {part}
-                  </button>
-                );
-              })}
-          </>
-        );
-      })}
+  <div class="mx-auto max-w-[90rem] px-5 pt-16 lg:px-[5.25rem] lg:pt-24">
+    <h2
+      data-channels-title
+      class="text-[2.125rem] leading-[1.15] font-medium tracking-[-0.03em] text-ink lg:text-[4rem] lg:leading-[1.22]"
+    >
+      {section.lines.map((line, lineIndex) => (
+        <>
+          {lineIndex > 0 && <br />}
+          {line
+            .split(/(\s*\/\s*)/)
+            .filter((part) => part !== '')
+            .map((part) =>
+              part.includes('/') ? (
+                <span class="text-[#dc5034]">{part}</span>
+              ) : (
+                <span data-fill>{part}</span>
+              ),
+            )}
+        </>
+      ))}
     </h2>
   </div>
 
-  <ul class="mt-8 flex snap-x gap-4 overflow-x-auto px-8 pb-12 lg:hidden">
+  <ul class="mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-12 lg:hidden">
     {pieces.map((piece) => (
       <li class="w-[68%] shrink-0 snap-center">
         <button type="button" data-piece={piece.id} class:list={['block w-full', pieceMotion]}>
@@ -131,7 +109,7 @@ const tones: Record<string, string> = {
     ))}
   </ul>
 
-  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[1440px] lg:block">
+  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[90rem] lg:block">
     {pieces.map((piece) => (
       <button
         type="button"
@@ -151,15 +129,18 @@ const tones: Record<string, string> = {
 </section>
 
 <style>
-  #channels [data-label] {
-    display: inline;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
-    transition: color 300ms ease;
+  :global(#channels [data-letter]) {
+    color: #b9c9cb;
+  }
+
+  :global(#channels [data-letter].is-on) {
+    color: #3b342e;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(#channels [data-letter]) {
+      color: #3b342e;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -170,111 +151,74 @@ const tones: Record<string, string> = {
     }
   }
 
-  #channels:has([data-piece]:is(:hover, :focus-visible)) [data-label],
-  #channels:has([data-label]:is(:hover, :focus-visible)) [data-label] {
-    color: #b9c9cb;
-  }
-
-  #channels:has([data-piece='storefront']:is(:hover, :focus-visible)) [data-label='storefront'],
-  #channels:has([data-label='storefront']:is(:hover, :focus-visible)) [data-label='storefront'],
-  #channels:has([data-piece='booking']:is(:hover, :focus-visible)) [data-label='booking'],
-  #channels:has([data-label='booking']:is(:hover, :focus-visible)) [data-label='booking'],
-  #channels:has([data-piece='social']:is(:hover, :focus-visible)) [data-label='social'],
-  #channels:has([data-label='social']:is(:hover, :focus-visible)) [data-label='social'],
-  #channels:has([data-piece='qr']:is(:hover, :focus-visible)) [data-label='qr'],
-  #channels:has([data-label='qr']:is(:hover, :focus-visible)) [data-label='qr'],
-  #channels:has([data-piece='agents']:is(:hover, :focus-visible)) [data-label='agents'],
-  #channels:has([data-label='agents']:is(:hover, :focus-visible)) [data-label='agents'],
-  #channels:has([data-piece='marketplace']:is(:hover, :focus-visible)) [data-label='marketplace'],
-  #channels:has([data-label='marketplace']:is(:hover, :focus-visible)) [data-label='marketplace'] {
-    color: #3b342e;
-  }
-
-  #channels [data-piece]:is(:hover, :focus-visible),
-  #channels:has([data-label='storefront']:is(:hover, :focus-visible)) [data-piece='storefront'],
-  #channels:has([data-label='booking']:is(:hover, :focus-visible)) [data-piece='booking'],
-  #channels:has([data-label='social']:is(:hover, :focus-visible)) [data-piece='social'],
-  #channels:has([data-label='qr']:is(:hover, :focus-visible)) [data-piece='qr'],
-  #channels:has([data-label='marketplace']:is(:hover, :focus-visible)) [data-piece='marketplace'] {
+  #channels [data-piece]:is(:hover, :focus-visible) {
     z-index: 40;
     scale: 1.06;
-    filter: drop-shadow(0 18px 28px rgb(59 52 46 / 0.22));
-  }
-
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    #channels.is-passing [data-label] {
-      color: #b9c9cb;
-    }
-
-    #channels.is-passing [data-label].is-hot {
-      color: #3b342e;
-    }
-
-    #channels.is-passing [data-piece].is-hot {
-      z-index: 40;
-      scale: 1.06;
-      filter: drop-shadow(0 18px 28px rgb(59 52 46 / 0.22));
-    }
+    filter: drop-shadow(0 1.125rem 1.75rem rgb(59 52 46 / 0.22));
   }
 </style>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = window.matchMedia('(min-width: 1024px)');
-  const order = ['storefront', 'booking', 'social', 'qr', 'marketplace'];
 
-  function clearHot(root: HTMLElement) {
-    root.querySelectorAll('.is-hot').forEach((node) => node.classList.remove('is-hot'));
-  }
-
-  function run(root: HTMLElement) {
-    let step = 0;
-    root.classList.add('is-passing');
-    const stop = () => {
-      root.classList.remove('is-passing');
-      clearHot(root);
-    };
-    root.addEventListener('pointerenter', stop, { once: true });
-
-    const tick = () => {
-      if (!root.classList.contains('is-passing')) return;
-      clearHot(root);
-      const id = order[step];
-      if (!id) {
-        root.classList.remove('is-passing');
-        return;
+  function split(heading: HTMLElement) {
+    if (heading.dataset.split === '1') return;
+    heading.dataset.split = '1';
+    heading.querySelectorAll<HTMLElement>('[data-fill]').forEach((word) => {
+      const text = word.textContent ?? '';
+      word.replaceChildren();
+      for (const char of text) {
+        if (char === ' ') {
+          word.append(char);
+          continue;
+        }
+        const letter = document.createElement('span');
+        letter.dataset.letter = '';
+        letter.textContent = char;
+        word.append(letter);
       }
-      root.querySelectorAll(`[data-piece="${id}"], [data-label="${id}"]`).forEach((node) => {
-        node.classList.add('is-hot');
-      });
-      step += 1;
-      window.setTimeout(tick, 420);
+    });
+  }
+
+  function paint(heading: HTMLElement) {
+    const letters = [...heading.querySelectorAll<HTMLElement>('[data-letter]')];
+    if (reduceMotion.matches) {
+      letters.forEach((letter) => letter.classList.add('is-on'));
+      return;
+    }
+    const start = window.innerHeight * 0.85;
+    const end = window.innerHeight * 0.3;
+    const top = heading.getBoundingClientRect().top;
+    const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+    const count = Math.round(progress * letters.length);
+    letters.forEach((letter, index) => letter.classList.toggle('is-on', index < count));
+  }
+
+  function bind(section: HTMLElement) {
+    const heading = section.querySelector<HTMLElement>('[data-channels-title]');
+    if (!heading) return;
+    split(heading);
+    if (heading.dataset.bound === '1') return;
+    heading.dataset.bound = '1';
+    const update = () => {
+      if (section.offsetHeight === 0) return;
+      paint(heading);
     };
-
-    tick();
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    reduceMotion.addEventListener('change', update);
   }
 
-  function arm(root: HTMLElement) {
-    if (root.dataset.armed || root.offsetHeight === 0 || !desktop.matches) return;
-    root.dataset.armed = '1';
-    if (reduceMotion.matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        run(root);
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(root);
+  function arm() {
+    document.querySelectorAll<HTMLElement>('#channels').forEach(bind);
   }
 
-  function armVisible() {
-    document.querySelectorAll<HTMLElement>('#channels').forEach(arm);
-  }
-
-  armVisible();
-  desktop.addEventListener('change', armVisible);
-  window.addEventListener('hg:lang', armVisible);
+  arm();
+  window.addEventListener('hg:lang', () => {
+    document.querySelectorAll<HTMLElement>('#channels').forEach((section) => {
+      const heading = section.querySelector<HTMLElement>('[data-channels-title]');
+      if (heading && section.offsetHeight > 0) paint(heading);
+    });
+  });
 </script>

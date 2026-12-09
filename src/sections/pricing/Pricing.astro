@@ -11,19 +11,19 @@ const section = useTranslations(lang)('pricing');
 ---
 
 <section id="pricing" class="bg-[#e8eeeb] [--cols-gap:1.25rem] lg:[--cols-gap:3.5rem]" data-pricing>
-  <div data-track class="relative h-[200vh]">
-    <div class="sticky top-0 h-svh">
-      <div class="mx-auto w-full max-w-[1440px] px-5 pt-24 pb-6 lg:px-[84px] lg:pt-[10vh] lg:pb-16">
-        <div class="relative">
+  <div data-track class="relative lg:h-[200vh]">
+    <div class="lg:sticky lg:top-0 lg:h-svh">
+      <div class="mx-auto w-full max-w-[90rem] px-5 pt-12 lg:px-[5.25rem] lg:pt-[10vh] lg:pb-16">
+        <div data-copy class="relative">
           <p
             data-ghost
-            class="text-[40px] leading-[0.95] font-medium tracking-[-0.045em] text-[#c5d0cc] lg:text-[128px] lg:leading-[0.86]"
+            class="text-[2.5rem] leading-[1.02] font-medium tracking-[-0.045em] text-[#c5d0cc] lg:text-[8rem] lg:leading-[0.86]"
           >
             {section.question}
           </p>
           <h2
             data-ink
-            class="absolute inset-x-0 bottom-0 z-10 text-[24px] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[64px]"
+            class="absolute inset-x-0 top-full z-10 mt-3 text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-ink lg:top-auto lg:bottom-0 lg:mt-0 lg:text-[4rem] lg:leading-[0.95]"
           >
             {section.title.includes('. ')
               ? section.title.split('. ').map((part, index, parts) => (
@@ -47,7 +47,7 @@ const section = useTranslations(lang)('pricing');
             >
               <p
                 class:list={[
-                  'text-[40px] leading-none font-semibold tracking-[-0.04em] lg:text-[72px]',
+                  'text-[4.5rem] leading-none font-semibold tracking-[-0.04em]',
                   index === 1 ? 'text-[#dc5034]' : 'text-ink',
                 ]}
               >
@@ -74,31 +74,64 @@ const section = useTranslations(lang)('pricing');
     const track = root.querySelector<HTMLElement>('[data-track]');
     const ghost = root.querySelector<HTMLElement>('[data-ghost]');
     const ink = root.querySelector<HTMLElement>('[data-ink]');
+    const copy = root.querySelector<HTMLElement>('[data-copy]');
     if (!track || !ghost || !ink) return;
 
     let rise = 0;
 
+    const unit = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+
     const measure = () => {
-      rise = Math.max(ink.offsetTop - ghost.offsetTop - 12, 0);
+      rise = Math.max(ink.offsetTop - ghost.offsetTop - 12 * unit(), 0);
     };
 
     const update = () => {
       measure();
       if (track.offsetHeight === 0) return;
 
+      const pinned = window.matchMedia('(min-width: 1024px)').matches;
+      const closeGap = (progress: number) => {
+        if (!copy) return;
+        const follow =
+          copy.nextElementSibling instanceof HTMLElement ? copy.nextElementSibling : null;
+        if (pinned) {
+          copy.style.marginBottom = '';
+          if (follow) follow.style.marginTop = '';
+          ghost.style.clipPath = '';
+          return;
+        }
+        const inkBottom = ink.offsetTop + ink.offsetHeight - rise * progress;
+        const clip = Math.max(ghost.offsetHeight - (inkBottom - ghost.offsetTop), 0);
+        ghost.style.clipPath = clip > 0.5 ? `inset(0 0 ${clip.toFixed(2)}px 0)` : '';
+        const overhang = inkBottom - copy.offsetHeight;
+        const gap = 16 * unit();
+        if (follow) {
+          copy.style.marginBottom = '';
+          follow.style.marginTop = `${(overhang + gap).toFixed(2)}px`;
+        } else {
+          copy.style.marginBottom = `${(overhang + gap).toFixed(2)}px`;
+        }
+      };
+
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';
+        closeGap(0);
         return;
       }
 
       const rect = track.getBoundingClientRect();
-      const travel = Math.max(track.offsetHeight - window.innerHeight, 0);
-      const passed = Math.min(Math.max(-rect.top, 0), travel);
-      const riseDistance = Math.min(travel, window.innerHeight * 0.7);
+      const travel = pinned
+        ? Math.max(track.offsetHeight - window.innerHeight, 0)
+        : window.innerHeight * 0.45;
+      const passed = pinned
+        ? Math.min(Math.max(-rect.top, 0), travel)
+        : Math.min(Math.max(window.innerHeight * 0.75 - rect.top, 0), travel);
+      const riseDistance = pinned ? Math.min(travel, window.innerHeight * 0.7) : travel;
       const progress = riseDistance === 0 ? 1 : Math.min(passed / riseDistance, 1);
       ink.style.transform = `translate3d(0, ${(-rise * progress).toFixed(2)}px, 0)`;
-      ghost.style.filter = progress > 0.01 ? `blur(${(progress * 6).toFixed(2)}px)` : '';
+      ghost.style.filter = progress > 0.01 ? `blur(${(progress * 6 * unit()).toFixed(2)}px)` : '';
+      closeGap(progress);
     };
 
     measure();

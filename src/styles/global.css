@@ -25,9 +25,9 @@
 
   --radius-md: 0.75rem;
   --radius-lg: 1.25rem;
-  --radius-pill: 999px;
+  --radius-pill: 62.4375rem;
 
-  --shadow-card: 0 8px 24px rgb(24 44 80 / 0.08);
+  --shadow-card: 0 0.5rem 1.5rem rgb(24 44 80 / 0.08);
 
   /* 72rem / 1152px on the 1440px desktop canvas */
   --container-page: 72rem;
@@ -36,6 +36,15 @@
 @layer base {
   html {
     color-scheme: light;
+    /* Phone mock is 375 wide. The cap keeps type from growing on wide phones. */
+    font-size: min(calc(100vw / 23.4375), 20px);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      /* 1440×720 mock. Height stops a short wide window from growing past a 2:1 frame. */
+      font-size: min(calc(100vw / 90), calc(100vh / 45));
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -54,8 +63,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--color-primary);
+    outline-offset: 0.125rem;
   }
 }
 
@@ -87,7 +96,7 @@
 @keyframes faq-in {
   from {
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 0.5rem;
   }
   to {
     opacity: 1;
@@ -98,7 +107,7 @@
 @keyframes ecosystem-in {
   from {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 0.75rem;
   }
   to {
     opacity: 1;

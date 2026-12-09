@@ -55,7 +55,7 @@ export default function FaqAccordion({
               </span>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="faq-panel text-ink max-w-[68ch] pb-5 text-[15px] leading-relaxed">
+          <Accordion.Content className="faq-panel text-ink max-w-[68ch] pb-5 text-[0.9375rem] leading-relaxed">
             {item.a}
           </Accordion.Content>
         </Accordion.Item>

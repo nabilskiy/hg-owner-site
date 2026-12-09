@@ -18,30 +18,33 @@ const cards = [
 ];
 ---
 
-<section class="bg-white py-20 lg:py-28">
-  <div class="mx-auto flex max-w-[1280px] flex-col gap-10 px-5 lg:px-20">
-    <h2 class="text-center text-[40px] leading-[1.04] font-semibold tracking-[-0.02em] text-ink lg:text-[50px]">
+<section class="bg-white py-14 lg:py-30">
+  <div class="mx-auto flex max-w-[90rem] flex-col gap-10 px-5 lg:px-[3.75rem]">
+    <h2
+      class="text-center text-[2rem] leading-[1.04] font-semibold tracking-[-0.02em] text-balance text-ink lg:text-[3.125rem] lg:text-wrap"
+      data-reveal
+    >
       {copy.exploreTitle}
     </h2>
-    <ul class="grid gap-5 lg:grid-cols-3">
+    <ul class="sell-explore -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
       {copy.explore.map((item, index) => (
-        <li>
+        <li class="w-[78%] shrink-0 snap-center lg:w-auto" data-reveal>
           {/* Pages for these cards do not exist yet. */}
           {/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid */}
           <a
             href="#"
             class:list={[
-              'teaser group relative block h-[326px] overflow-hidden rounded-3xl pt-6',
+              'teaser group relative block h-[20.375rem] overflow-hidden rounded-3xl pt-6',
               cards[index]?.tone,
             ]}
           >
-            <span class="block px-8 text-[36px] leading-[52px] font-semibold tracking-[-0.04em] text-ink">
+            <span class="block px-8 text-[1.375rem] leading-[3.25rem] font-normal tracking-[-0.04em] text-ink lg:text-[2.25rem]">
               {item.title}
             </span>
             <span class="teaser-more mt-1 block px-8 font-medium text-[#dc5034]">
               {copy.learnMore} <span aria-hidden="true">→</span>
             </span>
-            <span class="teaser-screen absolute top-[97px] left-1/2 w-[200px]">
+            <span class="teaser-screen absolute top-[6.0625rem] left-1/2 w-[12.5rem]">
               <img
                 src={cards[index]?.src}
                 width="375"
@@ -59,9 +62,17 @@ const cards = [
 </section>
 
 <style>
+  .sell-explore {
+    scrollbar-width: none;
+  }
+
+  .sell-explore::-webkit-scrollbar {
+    display: none;
+  }
+
   .teaser-more {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 0.75rem;
     transition:
       opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
       translate 480ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,7 +89,7 @@ const cards = [
   }
 
   .teaser:is(:hover, :focus-visible) .teaser-screen {
-    translate: -50% 24px;
+    translate: -50% 1.5rem;
   }
 
   @media (any-hover: none) {
@@ -88,7 +99,7 @@ const cards = [
     }
 
     .teaser-screen {
-      translate: -50% 24px;
+      translate: -50% 1.5rem;
     }
   }
 

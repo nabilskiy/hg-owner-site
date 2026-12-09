@@ -15,14 +15,18 @@ const items = copy.faq.map((item) => ({
 }));
 ---
 
-<section class="bg-[#f6f6f4] py-16 lg:py-24">
-  <div class="mx-auto grid max-w-[1280px] items-start gap-12 px-5 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-20 lg:px-20">
-    <div>
-      <h2 class="text-[40px] leading-[1.04] font-semibold tracking-[-0.02em] text-ink lg:text-[50px]">
+<section class="bg-[#f6f6f4] py-12 lg:py-20">
+  <div class="mx-auto grid max-w-[90rem] items-start gap-6 px-5 lg:grid-cols-[minmax(0,23.75rem)_minmax(0,1fr)] lg:gap-20 lg:px-[3.75rem]">
+    <div data-reveal>
+      <h2 class="text-[2rem] leading-[1.04] font-semibold tracking-[-0.02em] text-balance text-ink lg:text-[3.125rem] lg:text-wrap">
         {copy.faqTitle}
       </h2>
-      <p class="mt-5 max-w-[36ch] text-[17px] leading-relaxed text-ink">{copy.faqIntro}</p>
+      <p class="mt-3 max-w-[36ch] text-[1.0625rem] leading-relaxed text-ink lg:mt-5">
+        {copy.faqIntro}
+      </p>
     </div>
-    <FaqAccordion client:visible items={items} openFirst={false} />
+    <div data-reveal>
+      <FaqAccordion client:visible items={items} openFirst={false} />
+    </div>
   </div>
 </section>

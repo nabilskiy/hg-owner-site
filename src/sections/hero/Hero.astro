@@ -19,13 +19,13 @@ const hero = useTranslations(lang)('hero');
 ---
 
 <section id="hero">
-  <div class="mx-auto w-full max-w-[1440px] px-[18px] pt-8 lg:px-0 lg:pt-[97px]">
-    <div class="lg:pr-[123px] lg:pl-[60px]">
+  <div class="mx-auto w-full max-w-[90rem] px-5 pt-8 lg:px-0 lg:pt-[6.0625rem]">
+    <div class="lg:pr-[7.6875rem] lg:pl-[3.75rem]">
       <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <h1 class="max-w-[11em] text-[40px] leading-[1.05] font-medium tracking-[-0.03em] text-ink lg:max-w-[740px] lg:text-[78px] lg:leading-[0.92]">
+        <h1 class="max-w-[11em] text-[2.5rem] leading-[1.05] font-medium tracking-[-0.03em] text-ink lg:max-w-[46.25rem] lg:text-[4.875rem] lg:leading-[0.92]">
           {hero.title}
         </h1>
-        <div class="flex w-full max-w-[340px] flex-col gap-8 lg:max-w-[318px]">
+        <div class="flex w-full max-w-[21.25rem] flex-col gap-8 lg:max-w-[19.875rem]">
           <p class="text-base leading-snug text-ink lg:text-lg">
             {hero.lead}
             <br />
@@ -48,7 +48,7 @@ const hero = useTranslations(lang)('hero');
     Photo placeholder. Planner window and the phone sit on the beach until a video replaces them.
     Positions are measured on the 1440 export: stage is image 71 (1440×810).
   */}
-  <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[1440px] lg:mt-[87px]">
+  <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[90rem] lg:mt-[5.4375rem]">
     <div class="relative aspect-[1440/810] w-full" data-hero-stage>
       <Image
         src={background}
@@ -56,12 +56,12 @@ const hero = useTranslations(lang)('hero');
         width={1440}
         height={810}
         widths={[640, 960, 1440]}
-        sizes="(min-width: 1440px) 1440px, 100vw"
+        sizes="(min-width: 90rem) 90rem, 100vw"
         loading="eager"
         fetchpriority="high"
         class="absolute inset-0 h-full w-full object-cover"
       />
-      <div class="bg-canvas pointer-events-none absolute inset-x-0 -bottom-px h-[calc(47.407%+2px)] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_90%,#000_100%)]"></div>
+      <div class="bg-canvas pointer-events-none absolute inset-x-0 -bottom-px h-[calc(47.407%+0.125rem)] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_90%,#000_100%)]"></div>
       <img
         src={plannerUrl}
         alt=""
@@ -82,11 +82,8 @@ const hero = useTranslations(lang)('hero');
       />
       <PlayButton
         label={hero.watch}
-        class="absolute top-[73.21%] left-[16.806%] hidden lg:inline-flex"
+        class="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 lg:top-[73.21%] lg:bottom-auto lg:left-[16.806%] lg:translate-x-0"
       />
-    </div>
-    <div class="mt-6 flex justify-center lg:hidden">
-      <PlayButton label={hero.watch} />
     </div>
   </div>
 </section>
@@ -95,7 +92,7 @@ const hero = useTranslations(lang)('hero');
   @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     [data-hero-stage].will-rise [data-hero-piece]:not(.is-settled) {
       opacity: 0;
-      translate: 0 28px;
+      translate: 0 1.75rem;
     }
 
     [data-hero-stage].is-in [data-hero-piece] {
@@ -113,7 +110,7 @@ const hero = useTranslations(lang)('hero');
   @keyframes hero-rise {
     from {
       opacity: 0;
-      translate: 0 28px;
+      translate: 0 1.75rem;
     }
     to {
       opacity: 1;
