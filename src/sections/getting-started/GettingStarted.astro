@@ -399,17 +399,19 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     });
   }
 
-  function playHeading(root: HTMLElement) {
+  function playMobile(root: HTMLElement) {
     if (root.dataset.played === '1' || !shown(root)) return;
     root.dataset.played = '1';
     root.classList.add('is-in');
-  }
-
-  function playStep(step: HTMLElement) {
-    if (step.dataset.played === '1' || !shown(step)) return;
-    step.dataset.played = '1';
-    step.classList.add('is-in');
-    window.setTimeout(() => step.classList.add('is-on'), 780);
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    steps.forEach((step, index) => {
+      window.setTimeout(() => {
+        if (!shown(root)) return;
+        step.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+        step.classList.add('is-in');
+        window.setTimeout(() => step.classList.add('is-on'), 780);
+      }, index * 2200);
+    });
   }
 
   function arm(root: HTMLElement) {
@@ -425,10 +427,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     }
 
     const heading = root.querySelector<HTMLElement>('[data-reveal]');
-    if (heading) watch(heading, () => playHeading(root), 0.6);
-    root.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
-      watch(step, () => playStep(step), 0.4);
-    });
+    watch(heading ?? root, () => playMobile(root), 0.4);
   }
 
   const roots = [...document.querySelectorAll<HTMLElement>('[data-steps]')];
@@ -442,10 +441,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
         return;
       }
       const heading = root.querySelector<HTMLElement>('[data-reveal]');
-      if (heading && inView(heading, 0.6)) playHeading(root);
-      root.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
-        if (inView(step, 0.4)) playStep(step);
-      });
+      if (heading && inView(heading, 0.4)) playMobile(root);
     });
   });
 </script>

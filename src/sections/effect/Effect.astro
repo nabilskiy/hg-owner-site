@@ -29,15 +29,15 @@ const cardFills: Record<string, string> = {
 };
 
 const cardHeights: Record<string, string> = {
-  blue: 'h-[7.125rem] w-[72%] lg:h-[6.9375rem] lg:w-full',
-  pink: 'h-[7.125rem] w-[86%] lg:h-[8.875rem] lg:w-full',
-  cream: 'h-[8.375rem] w-full lg:h-[10.875rem]',
+  blue: 'relative h-[7.125rem] w-[72%] lg:h-[6.9375rem] lg:w-full',
+  pink: 'relative h-[7.125rem] w-[86%] lg:h-[8.875rem] lg:w-full',
+  cream: 'relative h-[8.375rem] w-full lg:h-[10.875rem] lg:w-full',
 };
 
 const cardShapes: Record<string, string> = {
   blue: 'rounded-t-3xl',
   pink: 'rounded-t-3xl',
-  cream: 'rounded-3xl lg:rounded-t-3xl lg:rounded-b-none',
+  cream: 'rounded-t-3xl rounded-b-[0.25rem] lg:rounded-b-none',
 };
 
 function statParts(value: string) {
@@ -68,7 +68,7 @@ function statParts(value: string) {
           </p>
           <h2
             data-ink
-            class="absolute inset-x-0 top-full z-10 mt-3 text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:static lg:inset-auto lg:top-auto lg:mt-6 lg:text-[4rem]"
+            class="relative z-10 mt-3 text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:mt-6 lg:text-[4rem]"
           >
             {copy.lead}
             {copy.mark.split('').map((letter, index) => (
@@ -79,12 +79,12 @@ function statParts(value: string) {
         </div>
         <ul
           data-stats
-          class="relative z-10 mt-8 flex flex-col items-center px-5 pb-10 lg:absolute lg:inset-x-auto lg:right-auto lg:bottom-12 lg:left-1/2 lg:mt-0 lg:w-[59.1875rem] lg:-translate-x-1/2 lg:grid lg:grid-cols-3 lg:items-end lg:gap-[1.5625rem] lg:px-0 lg:pb-0"
+          class="relative z-10 mt-8 mb-12 flex flex-col items-center px-5 lg:absolute lg:inset-x-auto lg:right-auto lg:bottom-12 lg:left-1/2 lg:mt-0 lg:mb-0 lg:w-[59.1875rem] lg:-translate-x-1/2 lg:grid lg:grid-cols-3 lg:items-end lg:gap-[1.5625rem] lg:px-0"
         >
           {copy.stats.map((stat) => {
             const parts = statParts(stat.value);
             return (
-              <li data-stat={stat.tone} class:list={['relative', cardHeights[stat.tone]]}>
+              <li data-stat={stat.tone} class={cardHeights[stat.tone]}>
                 <div
                   data-stat-fill
                   class:list={[
@@ -95,13 +95,13 @@ function statParts(value: string) {
                 ></div>
                 <div
                   data-stat-copy
-                  class="relative flex h-full flex-col items-end justify-center px-5 text-right lg:justify-start lg:px-6 lg:pt-7"
+                  class="relative flex h-full flex-col items-end justify-center pr-7 pl-3 text-right lg:items-start lg:justify-start lg:px-6 lg:pt-7 lg:text-left"
                 >
                   <p
                     data-count={parts.number}
                     data-prefix={parts.prefix}
                     data-suffix={parts.suffix}
-                    class="text-[1.75rem] leading-none font-semibold tracking-[-0.03em] text-ink"
+                    class="text-[2.75rem] leading-none font-semibold tracking-[-0.03em] text-ink lg:text-[1.75rem]"
                   >
                     {parts.prefix}0{parts.suffix}
                   </p>
@@ -123,7 +123,6 @@ function statParts(value: string) {
     const track = root.querySelector<HTMLElement>('[data-track]');
     const ghost = root.querySelector<HTMLElement>('[data-ghost]');
     const ink = root.querySelector<HTMLElement>('[data-ink]');
-    const copy = root.querySelector<HTMLElement>('[data-copy]');
     if (!track || !ghost || !ink) return;
 
     let rise = 0;
@@ -143,7 +142,7 @@ function statParts(value: string) {
     const playCounts = () => {
       root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
         const tone = el.closest<HTMLElement>('[data-stat]')?.dataset.stat ?? 'blue';
-        const delay = tone === 'pink' ? 700 : tone === 'cream' ? 1400 : 0;
+        const delay = tone === 'pink' ? 700 : tone === 'blue' ? 1400 : 0;
         const target = Number(el.dataset.count);
         if (!Number.isFinite(target) || target <= 0) {
           writeCount(el, Number(el.dataset.count) || 0);
@@ -180,33 +179,11 @@ function statParts(value: string) {
       if (track.offsetHeight === 0) return;
 
       const pinned = window.matchMedia('(min-width: 1024px)').matches;
-      const closeGap = (progress: number) => {
-        if (!copy) return;
-        const follow =
-          copy.nextElementSibling instanceof HTMLElement ? copy.nextElementSibling : null;
-        if (pinned) {
-          copy.style.marginBottom = '';
-          if (follow) follow.style.marginTop = '';
-          ghost.style.clipPath = '';
-          return;
-        }
-        const inkBottom = ink.offsetTop + ink.offsetHeight - rise * progress;
-        const clip = Math.max(ghost.offsetHeight - (inkBottom - ghost.offsetTop), 0);
-        ghost.style.clipPath = clip > 0.5 ? `inset(0 0 ${clip.toFixed(2)}px 0)` : '';
-        const overhang = inkBottom - copy.offsetHeight;
-        const gap = 16 * unit();
-        if (follow) {
-          copy.style.marginBottom = '';
-          follow.style.marginTop = `${(overhang + gap).toFixed(2)}px`;
-        } else {
-          copy.style.marginBottom = `${(overhang + gap).toFixed(2)}px`;
-        }
-      };
+      ghost.style.clipPath = '';
 
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';
-        closeGap(0);
         reveal();
         return;
       }
@@ -217,15 +194,15 @@ function statParts(value: string) {
         : window.innerHeight * 0.45;
       const passed = pinned
         ? Math.min(Math.max(-rect.top, 0), travel)
-        : Math.min(Math.max(window.innerHeight * 0.75 - rect.top, 0), travel);
+        : Math.min(Math.max(window.innerHeight * 0.62 - rect.top, 0), travel);
       const riseDistance = pinned ? Math.min(travel, window.innerHeight * 0.7) : travel;
       const textProgress = riseDistance === 0 ? 1 : Math.min(passed / riseDistance, 1);
       ink.style.transform = `translate3d(0, ${(-rise * textProgress).toFixed(2)}px, 0)`;
       ghost.style.filter =
         textProgress > 0.01 ? `blur(${(textProgress * 6 * unit()).toFixed(2)}px)` : '';
-      closeGap(textProgress);
-      const narrow = window.matchMedia('(max-width: 1023px)').matches;
-      if (narrow ? rect.top < window.innerHeight * 0.9 : textProgress >= 1) reveal();
+      const stats = root.querySelector<HTMLElement>('[data-stats]');
+      const statsTop = stats?.getBoundingClientRect().top ?? rect.top;
+      if (pinned ? textProgress >= 1 : statsTop < window.innerHeight * 0.85) reveal();
     };
 
     measure();
@@ -246,7 +223,7 @@ function statParts(value: string) {
 </script>
 
 <style>
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @media (prefers-reduced-motion: no-preference) {
     #effect [data-stat-fill] {
       scale: 1 0;
       transition: scale 700ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -265,19 +242,13 @@ function statParts(value: string) {
       opacity: 1;
     }
 
-    #effect.is-grown [data-stat='pink'] [data-stat-fill] {
-      transition-delay: 700ms;
-    }
-
-    #effect.is-grown [data-stat='cream'] [data-stat-fill] {
-      transition-delay: 1400ms;
-    }
-
+    #effect.is-grown [data-stat='pink'] [data-stat-fill],
     #effect.is-grown [data-stat='pink'] [data-stat-copy] {
       transition-delay: 700ms;
     }
 
-    #effect.is-grown [data-stat='cream'] [data-stat-copy] {
+    #effect.is-grown [data-stat='blue'] [data-stat-fill],
+    #effect.is-grown [data-stat='blue'] [data-stat-copy] {
       transition-delay: 1400ms;
     }
   }

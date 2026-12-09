@@ -28,7 +28,7 @@ const copy = useTranslations(lang)('createOnce');
           </p>
           <h2
             data-ink
-            class="absolute inset-x-0 top-full z-10 mt-3 text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-ink lg:static lg:inset-auto lg:top-auto lg:mt-8 lg:text-[4.875rem] lg:leading-[0.95]"
+            class="relative z-10 mt-3 text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.03em] text-ink lg:mt-8 lg:text-[4.875rem] lg:leading-[0.95]"
           >
             {copy.title}
           </h2>
@@ -45,7 +45,6 @@ const copy = useTranslations(lang)('createOnce');
     const track = root.querySelector<HTMLElement>('[data-track]');
     const ghost = root.querySelector<HTMLElement>('[data-ghost]');
     const ink = root.querySelector<HTMLElement>('[data-ink]');
-    const copy = root.querySelector<HTMLElement>('[data-copy]');
     if (!track || !ghost || !ink) return;
 
     let rise = 0;
@@ -61,33 +60,11 @@ const copy = useTranslations(lang)('createOnce');
       if (track.offsetHeight === 0) return;
 
       const pinned = window.matchMedia('(min-width: 1024px)').matches;
-      const closeGap = (progress: number) => {
-        if (!copy) return;
-        const follow =
-          copy.nextElementSibling instanceof HTMLElement ? copy.nextElementSibling : null;
-        if (pinned) {
-          copy.style.marginBottom = '';
-          if (follow) follow.style.marginTop = '';
-          ghost.style.clipPath = '';
-          return;
-        }
-        const inkBottom = ink.offsetTop + ink.offsetHeight - rise * progress;
-        const clip = Math.max(ghost.offsetHeight - (inkBottom - ghost.offsetTop), 0);
-        ghost.style.clipPath = clip > 0.5 ? `inset(0 0 ${clip.toFixed(2)}px 0)` : '';
-        const overhang = inkBottom - copy.offsetHeight;
-        const gap = 16 * unit();
-        if (follow) {
-          copy.style.marginBottom = '';
-          follow.style.marginTop = `${(overhang + gap).toFixed(2)}px`;
-        } else {
-          copy.style.marginBottom = `${(overhang + gap).toFixed(2)}px`;
-        }
-      };
+      ghost.style.clipPath = '';
 
       if (reduceMotion.matches) {
         ink.style.transform = '';
         ghost.style.filter = '';
-        closeGap(0);
         return;
       }
 
@@ -97,11 +74,10 @@ const copy = useTranslations(lang)('createOnce');
         : window.innerHeight * 0.45;
       const passed = pinned
         ? Math.min(Math.max(-rect.top, 0), travel)
-        : Math.min(Math.max(window.innerHeight * 0.75 - rect.top, 0), travel);
+        : Math.min(Math.max(window.innerHeight * 0.62 - rect.top, 0), travel);
       const progress = travel === 0 ? 0 : passed / travel;
       ink.style.transform = `translate3d(0, ${(-rise * progress).toFixed(2)}px, 0)`;
       ghost.style.filter = progress > 0.01 ? `blur(${(progress * 6 * unit()).toFixed(2)}px)` : '';
-      closeGap(progress);
     };
 
     measure();

@@ -22,7 +22,8 @@ const pieces = [
     alt: 'Booking widget',
     width: 269,
     height: 578,
-    class: 'top-[40.7%] left-0 z-10 w-[14.2%]',
+    from: 'left',
+    class: 'top-[38%] left-[6%] z-10 w-[16%]',
   },
   {
     id: 'social',
@@ -30,7 +31,8 @@ const pieces = [
     alt: 'Social links',
     width: 325,
     height: 578,
-    class: 'top-[11.9%] left-[16.7%] z-20 w-[20.8%]',
+    from: 'left',
+    class: 'top-[8%] left-[18%] z-20 w-[22%]',
   },
   {
     id: 'qr',
@@ -38,7 +40,8 @@ const pieces = [
     alt: 'QR codes',
     width: 440,
     height: 440,
-    class: 'top-[4.7%] left-[33.3%] z-30 w-[22.7%]',
+    from: 'up',
+    class: 'top-[2%] left-[34%] z-30 w-[24%]',
   },
   {
     id: 'social',
@@ -46,7 +49,8 @@ const pieces = [
     alt: 'Social links',
     width: 325,
     height: 578,
-    class: 'top-[41.8%] left-[37.3%] z-[15] w-[19.2%]',
+    from: 'left',
+    class: 'top-[42%] left-[36%] z-[15] w-[20%]',
   },
   {
     id: 'storefront',
@@ -54,7 +58,8 @@ const pieces = [
     alt: 'Owner storefront',
     width: 437,
     height: 580,
-    class: 'top-[33.6%] left-[54.2%] z-10 w-[29.1%]',
+    from: 'right',
+    class: 'top-[30%] left-[50%] z-10 w-[28%]',
   },
   {
     id: 'marketplace',
@@ -62,7 +67,8 @@ const pieces = [
     alt: 'HolidayGet Marketplace',
     width: 373,
     height: 578,
-    class: 'top-0 left-[75.8%] z-[25] w-[23.4%]',
+    from: 'right',
+    class: 'top-0 left-[66%] z-[25] w-[22%]',
   },
 ];
 
@@ -93,10 +99,15 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
     </h2>
   </div>
 
-  <ul class="mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-12 lg:hidden">
-    {pieces.map((piece) => (
-      <li class="w-[68%] shrink-0 snap-center">
-        <button type="button" data-piece={piece.id} class:list={['block w-full', pieceMotion]}>
+  <div class="channels-pan mt-8 overflow-x-auto pb-12 lg:hidden" data-channels-pan>
+    <div class="relative ml-[7.5%] aspect-[1440/858] w-[115%]">
+      {pieces.map((piece) => (
+        <button
+          type="button"
+          data-piece={piece.id}
+          data-from={piece.from}
+          class:list={['absolute block h-auto', pieceMotion, piece.class]}
+        >
           <img
             src={piece.src}
             alt={piece.alt}
@@ -105,15 +116,16 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
             class="h-auto w-full"
           />
         </button>
-      </li>
-    ))}
-  </ul>
+      ))}
+    </div>
+  </div>
 
-  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[90rem] lg:block">
+  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[72rem] lg:block">
     {pieces.map((piece) => (
       <button
         type="button"
         data-piece={piece.id}
+        data-from={piece.from}
         class:list={['absolute block h-auto', pieceMotion, piece.class]}
       >
         <img
@@ -143,11 +155,39 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
     }
   }
 
+  .channels-pan {
+    scrollbar-width: none;
+  }
+
+  .channels-pan::-webkit-scrollbar {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     #channels [data-piece] {
+      opacity: 0;
       transition:
+        translate 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
         scale 500ms cubic-bezier(0.4, 0, 0.2, 1),
         filter 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #channels [data-piece][data-from='left'] {
+      translate: -42% 10%;
+    }
+
+    #channels [data-piece][data-from='right'] {
+      translate: 42% 10%;
+    }
+
+    #channels [data-piece][data-from='up'] {
+      translate: 0 -40%;
+    }
+
+    #channels.is-in [data-piece] {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 
@@ -186,10 +226,15 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
       letters.forEach((letter) => letter.classList.add('is-on'));
       return;
     }
-    const start = window.innerHeight * 0.85;
-    const end = window.innerHeight * 0.3;
-    const top = heading.getBoundingClientRect().top;
-    const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
+    const box = heading.getBoundingClientRect();
+    if (box.bottom > window.innerHeight) {
+      letters.forEach((letter) => letter.classList.remove('is-on'));
+      return;
+    }
+    const startTop = window.innerHeight - box.height;
+    const endTop = window.innerHeight * 0.3;
+    const span = startTop - endTop;
+    const progress = span <= 0 ? 1 : Math.min(1, Math.max(0, (startTop - box.top) / span));
     const count = Math.round(progress * letters.length);
     letters.forEach((letter, index) => letter.classList.toggle('is-on', index < count));
   }
@@ -204,9 +249,40 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
       if (section.offsetHeight === 0) return;
       paint(heading);
     };
+    const centre = () => {
+      const pan = section.querySelector<HTMLElement>('[data-channels-pan]');
+      if (!pan || pan.scrollWidth <= pan.clientWidth + 1) return;
+      pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+    };
+    const arrive = () => {
+      if (reduceMotion.matches) {
+        section.classList.add('is-in');
+        return;
+      }
+      if (section.offsetHeight === 0 || section.dataset.arrived === '1') return;
+      section.dataset.arrived = '1';
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (section.offsetHeight === 0 || !entries.some((entry) => entry.isIntersecting)) return;
+          section.classList.add('is-in');
+          observer.disconnect();
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(section);
+    };
     update();
+    centre();
+    arrive();
     window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        update();
+        centre();
+      },
+      { passive: true },
+    );
     reduceMotion.addEventListener('change', update);
   }
 
@@ -217,8 +293,28 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
   arm();
   window.addEventListener('hg:lang', () => {
     document.querySelectorAll<HTMLElement>('#channels').forEach((section) => {
+      if (section.offsetHeight === 0) return;
       const heading = section.querySelector<HTMLElement>('[data-channels-title]');
-      if (heading && section.offsetHeight > 0) paint(heading);
+      if (heading) paint(heading);
+      const pan = section.querySelector<HTMLElement>('[data-channels-pan]');
+      if (pan && pan.scrollWidth > pan.clientWidth + 1) {
+        pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+      }
+      if (reduceMotion.matches) {
+        section.classList.add('is-in');
+        return;
+      }
+      if (section.classList.contains('is-in') || section.dataset.arrived === '1') return;
+      section.dataset.arrived = '1';
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (section.offsetHeight === 0 || !entries.some((entry) => entry.isIntersecting)) return;
+          section.classList.add('is-in');
+          observer.disconnect();
+        },
+        { threshold: 0.35 },
+      );
+      observer.observe(section);
     });
   });
 </script>

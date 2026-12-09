@@ -55,7 +55,7 @@
 
   body {
     overflow-x: clip;
-    background-color: var(--color-white);
+    background-color: var(--color-canvas);
     color: var(--color-navy);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
