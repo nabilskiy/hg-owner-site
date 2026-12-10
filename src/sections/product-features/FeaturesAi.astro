@@ -1,0 +1,34 @@
+---
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import aiUrl from '@/assets/product-features/ai.svg?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productFeatures');
+---
+
+<section class="bg-canvas">
+  <div class="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:gap-16 lg:px-[5rem] lg:py-16">
+    <div>
+      <h2 class="max-w-[14ch] text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem] lg:leading-[1.1]">
+        {copy.ai.title}
+      </h2>
+      <p class="mt-6 max-w-[32rem] text-base leading-snug text-ink lg:text-lg">{copy.ai.body}</p>
+      <ul class="mt-6 space-y-4">
+        {copy.ai.points.map((point) => (
+          <li class="flex items-start gap-3">
+            <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63]">
+              ✓
+            </span>
+            <span class="text-base leading-snug font-medium text-ink">{point}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <img src={aiUrl} alt="" width="700" height="560" class="h-auto w-full" />
+  </div>
+</section>

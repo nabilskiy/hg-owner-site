@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
 import TabStage from '@/sections/ecosystem/islands/TabStage';
 
+export interface EcosystemFeature {
+  title: string;
+  body: string;
+}
+
 export interface EcosystemTab {
   id: string;
   label: string;
@@ -9,6 +14,9 @@ export interface EcosystemTab {
   body: string;
   highlight: string;
   points: readonly string[];
+  features: readonly EcosystemFeature[];
+  learnMore: string;
+  learnMoreHref: string;
 }
 
 export default function EcosystemTabs({
@@ -83,46 +91,46 @@ export default function EcosystemTabs({
             <Tabs.Content
               key={tab.id}
               value={tab.id}
-              className="grid items-stretch gap-8 outline-none motion-safe:data-[state=active]:animate-[ecosystem-in_480ms_cubic-bezier(0.22,1,0.36,1)_both] lg:grid-cols-2 lg:gap-16"
+              className="grid items-start gap-8 outline-none motion-safe:data-[state=active]:animate-[ecosystem-in_480ms_cubic-bezier(0.22,1,0.36,1)_both] lg:grid-cols-2 lg:items-center lg:gap-16"
             >
               <div className="min-h-0">
                 {tab.title ? (
-                  <h3 className="text-ink text-[1.75rem] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[2rem]">
+                  <h3 className="text-ink text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[3.125rem] lg:leading-[3.25rem] lg:tracking-[-0.0625rem]">
                     {tab.title}
                   </h3>
                 ) : null}
-                {tab.body ? (
-                  <p className="text-ink mt-3 text-sm leading-relaxed">{tab.body}</p>
-                ) : null}
-                {tab.highlight ? (
-                  <p className="mt-2 text-sm leading-relaxed text-[#dc5034]">{tab.highlight}</p>
-                ) : null}
-                {tab.points.length > 0 ? (
-                  <ul className="mt-4 border-t border-[#e4e8e6]">
-                    {tab.points.map((point) => (
-                      <li
-                        key={point}
-                        className="text-ink flex items-center gap-3 border-b border-[#e4e8e6] py-2.5 text-sm"
-                      >
-                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#1fa39a] text-white">
-                          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                            <path
-                              d="M2.2 6.1 4.7 8.6 9.8 3.4"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.6"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6">
+                  {(tab.features.length > 0
+                    ? tab.features
+                    : tab.points.map((point) => ({ title: point, body: '' }))
+                  ).map((feature) => (
+                    <li key={feature.title} className="flex items-start gap-3">
+                      <span className="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63]">
+                        ✓
+                      </span>
+                      <span className="min-w-0">
+                        <span className="text-ink block text-[1.125rem] leading-snug font-semibold">
+                          {feature.title}
                         </span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                        {feature.body ? (
+                          <span className="mt-1 block text-base leading-snug text-[#6a6158]">
+                            {feature.body}
+                          </span>
+                        ) : null}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {tab.learnMore ? (
+                  <a
+                    href={tab.learnMoreHref}
+                    className="mt-6 inline-flex text-base font-medium text-[#dc5034]"
+                  >
+                    {tab.learnMore} <span aria-hidden="true">→</span>
+                  </a>
                 ) : null}
               </div>
-              <div className="min-h-[17.5rem] lg:h-full lg:min-h-0" aria-hidden="true">
+              <div className="min-h-[17.5rem] lg:min-h-0 lg:self-center" aria-hidden="true">
                 <TabStage id={tab.id} />
               </div>
             </Tabs.Content>

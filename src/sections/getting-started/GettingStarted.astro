@@ -132,21 +132,21 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
           opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
           translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
           color 400ms cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: calc(500ms + var(--i) * 420ms), calc(500ms + var(--i) * 420ms), 0ms;
+        transition-delay: calc(var(--i) * 420ms), calc(var(--i) * 420ms), 0ms;
       }
 
       [data-steps].is-in [data-label] {
         transition:
           opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
           translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: calc(640ms + var(--i) * 420ms);
+        transition-delay: calc(140ms + var(--i) * 420ms);
       }
 
       [data-steps].is-in [data-card] {
         transition:
           opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
           translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: calc(780ms + var(--i) * 420ms);
+        transition-delay: calc(280ms + var(--i) * 420ms);
       }
     }
 
@@ -386,13 +386,17 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
   }
 
   function playDesktop(root: HTMLElement) {
+    if (!desktop.matches) {
+      playMobile(root);
+      return;
+    }
     if (root.dataset.played === '1' || !shown(root)) return;
     root.dataset.played = '1';
     root.classList.add('is-in');
     const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
     let cursor = 0;
     steps.forEach((step, index) => {
-      const visibleAt = 1280 + index * 420;
+      const visibleAt = 280 + index * 420;
       const start = Math.max(cursor, visibleAt);
       window.setTimeout(() => step.classList.add('is-on'), start);
       cursor = start + (mockupLengths[index] ?? 1200);
@@ -400,17 +404,33 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
   }
 
   function playMobile(root: HTMLElement) {
+    if (desktop.matches) {
+      playDesktop(root);
+      return;
+    }
     if (root.dataset.played === '1' || !shown(root)) return;
     root.dataset.played = '1';
     root.classList.add('is-in');
     const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-    steps.forEach((step, index) => {
-      window.setTimeout(() => {
-        if (!shown(root)) return;
+    const reveal = (step: HTMLElement, index: number) => {
+      if (!shown(root)) return;
+      if (index > 0) {
         step.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
-        step.classList.add('is-in');
-        window.setTimeout(() => step.classList.add('is-on'), 780);
-      }, index * 2200);
+      }
+      step.classList.add('is-in');
+      window.setTimeout(
+        () => {
+          if (shown(root)) step.classList.add('is-on');
+        },
+        index === 0 ? 0 : 780,
+      );
+    };
+    steps.forEach((step, index) => {
+      if (index === 0) {
+        reveal(step, 0);
+        return;
+      }
+      window.setTimeout(() => reveal(step, index), index * 2200);
     });
   }
 
@@ -427,11 +447,19 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     }
 
     const heading = root.querySelector<HTMLElement>('[data-reveal]');
-    watch(heading ?? root, () => playMobile(root), 0.4);
+    watch(heading ?? root, () => playMobile(root), 0.15);
   }
 
   const roots = [...document.querySelectorAll<HTMLElement>('[data-steps]')];
   roots.forEach(arm);
+
+  desktop.addEventListener('change', () => {
+    roots.forEach((root) => {
+      if (!shown(root) || reduce.matches || desktop.matches || root.dataset.played !== '1') return;
+      root.classList.add('is-in');
+      root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-in'));
+    });
+  });
 
   window.addEventListener('hg:lang', () => {
     roots.forEach((root) => {
@@ -441,7 +469,7 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
         return;
       }
       const heading = root.querySelector<HTMLElement>('[data-reveal]');
-      if (heading && inView(heading, 0.4)) playMobile(root);
+      if (heading && inView(heading, 0.15)) playMobile(root);
     });
   });
 </script>

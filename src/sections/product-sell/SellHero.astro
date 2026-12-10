@@ -1,9 +1,7 @@
 ---
-import { externalLinks } from '@/config/site';
+import HeroTop from '@/components/hero/HeroTop.astro';
 import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
-import googlePlayUrl from '@/assets/product-sell/badges/google-play.webp?url';
-import appStoreUrl from '@/assets/product-sell/badges/app-store.webp?url';
 import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
 
 interface Props {
@@ -17,11 +15,7 @@ const hero = useTranslations(lang)('hero');
 
 <div class="sell-intro" data-intro>
   <div class="sell-intro-top bg-white" data-intro-top>
-    <nav
-      aria-label="Breadcrumb"
-      class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-[3.75rem]"
-      data-reveal
-    >
+    <nav aria-label="Breadcrumb" class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-20" data-reveal>
       <ol class="flex items-center gap-2 text-sm text-ink">
         <li>
           <a href={localizedPath(lang, '/')} class="link-draw">
@@ -33,49 +27,17 @@ const hero = useTranslations(lang)('hero');
       </ol>
     </nav>
     <section class="bg-white">
-      <div class="mx-auto flex max-w-[90rem] flex-col gap-10 px-5 py-10 lg:flex-row lg:items-end lg:gap-24 lg:px-[3.75rem] lg:py-10">
-        <div class="min-w-0 flex-1">
-          <p class="text-base font-semibold text-ink lg:text-lg" data-reveal>
-            {copy.eyebrow}
-          </p>
-          <h1
-            class="mt-1 text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-balance text-ink lg:text-[5rem] lg:text-wrap"
-            data-reveal
-          >
-            {copy.title}
-          </h1>
-        </div>
-        <div class="flex w-full max-w-[23.75rem] flex-col gap-3 lg:gap-6">
-          <p class="text-base leading-snug text-ink lg:text-lg" data-reveal>
-            {copy.lead}
-            <br />
-            {copy.operation} <strong class="font-semibold">{copy.pocket}</strong>
-          </p>
-          <ul class="flex gap-3" data-reveal>
-            <li>
-              <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
-                <img
-                  src={googlePlayUrl}
-                  width="153"
-                  height="46"
-                  alt={hero.googlePlay}
-                  class="h-10 w-auto lg:h-[2.875rem]"
-                />
-              </a>
-            </li>
-            <li>
-              <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
-                <img
-                  src={appStoreUrl}
-                  width="153"
-                  height="46"
-                  alt={hero.appStore}
-                  class="h-10 w-auto lg:h-[2.875rem]"
-                />
-              </a>
-            </li>
-          </ul>
-        </div>
+      <div class="mx-auto max-w-[90rem] px-5 pt-8 pb-10 lg:px-20 lg:pt-10">
+        <HeroTop
+          reveal
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          lead={copy.lead}
+          operation={copy.operation}
+          pocket={copy.pocket}
+          googlePlayLabel={hero.googlePlay}
+          appStoreLabel={hero.appStore}
+        />
       </div>
     </section>
   </div>

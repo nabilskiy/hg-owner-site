@@ -26,6 +26,7 @@ export const externalLinks = {
 } as const;
 
 export const productMenu = [
+  'allFeatures',
   'sell',
   'manage',
   'customers',
@@ -43,6 +44,7 @@ export const navItems = [
 ] as const;
 
 export const footerHrefs: Record<string, string> = {
+  allFeatures: '/product/features',
   sell: '/product/sell',
   manage: '/#ecosystem',
   customers: '/#ecosystem',

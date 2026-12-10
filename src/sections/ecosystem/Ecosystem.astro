@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
+import { localizedPath, useTranslations } from '@/i18n/utils';
 import EcosystemTabs from '@/sections/ecosystem/islands/EcosystemTabs';
 
 interface Props {
@@ -9,14 +9,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const section = useTranslations(lang)('ecosystem');
-const tabs = section.tabs.map((tab) => ({
-  id: tab.id,
-  label: tab.label,
-  title: tab.title,
-  body: tab.body,
-  highlight: ('highlight' in tab ? tab.highlight : undefined) ?? '',
-  points: tab.points,
-}));
+function text(value: unknown) {
+  return typeof value === 'string' ? value : '';
+}
+
+const tabs = section.tabs.map((tab) => {
+  const learnMore = 'learnMore' in tab ? text(tab.learnMore) : '';
+  const features = 'features' in tab && tab.features ? tab.features : [];
+  return {
+    id: tab.id,
+    label: tab.label,
+    title: tab.title,
+    body: tab.body,
+    highlight: 'highlight' in tab ? text(tab.highlight) : '',
+    points: tab.points,
+    features,
+    learnMore,
+    learnMoreHref: learnMore ? localizedPath(lang, '/product/sell') : '',
+  };
+});
 ---
 
 <section id="ecosystem" class="bg-canvas py-12 lg:flex lg:h-svh lg:flex-col lg:pt-24 lg:pb-6">

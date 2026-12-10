@@ -1,12 +1,12 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import bookingUrl from '@/assets/channels/booking.svg?url';
-import socialUrl from '@/assets/channels/social.svg?url';
-import instagramUrl from '@/assets/channels/instagram.svg?url';
+import phoneLeftUrl from '@/assets/channels/phone-13.svg?url';
+import phoneLinksUrl from '@/assets/channels/phone-14.svg?url';
+import phoneQrUrl from '@/assets/channels/phone-16.svg?url';
 import qrCardUrl from '@/assets/channels/qr-card.svg?url';
 import posterUrl from '@/assets/channels/poster.svg?url';
-import marketplaceUrl from '@/assets/channels/marketplace.svg?url';
+import tabletUrl from '@/assets/channels/tablet.svg?url';
 
 interface Props {
   lang: Locale;
@@ -18,57 +18,57 @@ const section = useTranslations(lang)('channels');
 const pieces = [
   {
     id: 'booking',
-    src: bookingUrl,
-    alt: 'Booking widget',
-    width: 269,
-    height: 578,
+    src: phoneLeftUrl,
+    alt: 'Booking list on a phone',
+    width: 282,
+    height: 538,
     from: 'left',
-    class: 'top-[38%] left-[6%] z-10 w-[16%]',
+    class: 'top-[18.53%] left-[-6.25%] z-10 w-[22.03%]',
   },
   {
     id: 'social',
-    src: socialUrl,
-    alt: 'Social links',
-    width: 325,
-    height: 578,
+    src: phoneLinksUrl,
+    alt: 'A social post on a phone',
+    width: 294,
+    height: 538,
     from: 'left',
-    class: 'top-[8%] left-[18%] z-20 w-[22%]',
+    class: 'top-[6.08%] left-[14.09%] z-20 w-[22.97%]',
+  },
+  {
+    id: 'instagram',
+    src: phoneQrUrl,
+    alt: 'An Instagram story on a phone',
+    width: 294,
+    height: 538,
+    from: 'up',
+    class: 'top-[25.31%] left-[35.36%] z-30 w-[22.97%]',
   },
   {
     id: 'qr',
     src: qrCardUrl,
-    alt: 'QR codes',
-    width: 440,
-    height: 440,
+    alt: 'A booking QR code card',
+    width: 258,
+    height: 258,
     from: 'up',
-    class: 'top-[2%] left-[34%] z-30 w-[24%]',
+    class: 'top-[-2.13%] left-[36.77%] z-40 w-[20.16%]',
   },
   {
-    id: 'social',
-    src: instagramUrl,
-    alt: 'Social links',
-    width: 325,
-    height: 578,
-    from: 'left',
-    class: 'top-[42%] left-[36%] z-[15] w-[20%]',
+    id: 'poster',
+    src: posterUrl,
+    alt: 'A printed poster with a booking QR code',
+    width: 416,
+    height: 553,
+    from: 'right',
+    class: 'top-[17.87%] left-[56.05%] z-[50] w-[32.5%]',
   },
   {
     id: 'storefront',
-    src: posterUrl,
-    alt: 'Owner storefront',
-    width: 437,
-    height: 580,
+    src: tabletUrl,
+    alt: 'A storefront on a tablet',
+    width: 382,
+    height: 538,
     from: 'right',
-    class: 'top-[30%] left-[50%] z-10 w-[28%]',
-  },
-  {
-    id: 'marketplace',
-    src: marketplaceUrl,
-    alt: 'HolidayGet Marketplace',
-    width: 373,
-    height: 578,
-    from: 'right',
-    class: 'top-0 left-[66%] z-[25] w-[22%]',
+    class: 'top-[6.08%] left-[76.46%] z-[60] w-[29.84%]',
   },
 ];
 
@@ -100,7 +100,7 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
   </div>
 
   <div class="channels-pan mt-8 overflow-x-auto pb-12 lg:hidden" data-channels-pan>
-    <div class="relative ml-[7.5%] aspect-[1440/858] w-[115%]">
+    <div class="relative ml-[10%] aspect-[1280/689] w-[120%]">
       {pieces.map((piece) => (
         <button
           type="button"
@@ -120,7 +120,7 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
     </div>
   </div>
 
-  <div class="relative mx-auto hidden aspect-[1440/858] w-full max-w-[72rem] lg:block">
+  <div class="relative mx-auto hidden aspect-[1280/689] w-full max-w-[80rem] lg:block">
     {pieces.map((piece) => (
       <button
         type="button"
@@ -192,7 +192,7 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
   }
 
   #channels [data-piece]:is(:hover, :focus-visible) {
-    z-index: 40;
+    z-index: 70;
     scale: 1.06;
     filter: drop-shadow(0 1.125rem 1.75rem rgb(59 52 46 / 0.22));
   }

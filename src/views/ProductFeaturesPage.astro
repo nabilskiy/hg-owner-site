@@ -1,0 +1,70 @@
+---
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import { siteName } from '@/config/site';
+import { locales } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FeaturesAi from '@/sections/product-features/FeaturesAi.astro';
+import FeaturesChain from '@/sections/product-features/FeaturesChain.astro';
+import FeaturesHero from '@/sections/product-features/FeaturesHero.astro';
+import FeaturesZones from '@/sections/product-features/FeaturesZones.astro';
+import Faq from '@/sections/faq/Faq.astro';
+import Pricing from '@/sections/pricing/Pricing.astro';
+
+const pages = locales.map((lang) => {
+  const t = useTranslations(lang);
+  return {
+    lang,
+    title: t('productFeatures').title,
+    description: t('productFeatures').description,
+    faqItems: t('faq').items.map((item) => ({
+      q: item.q,
+      a: 'a' in item ? item.a : undefined,
+    })),
+  };
+});
+
+const english = pages.find((page) => page.lang === 'en');
+if (!english) {
+  throw new Error('Missing English Product / All Features copy');
+}
+const localeTitles = Object.fromEntries(
+  pages.map((page) => [page.lang, `${page.title} · ${siteName}`]),
+);
+---
+
+<BaseLayout
+  lang="en"
+  title={english.title}
+  description={english.description}
+  faqItems={english.faqItems}
+  canonicalPath="/product/features"
+  localeTitles={localeTitles}
+>
+  <Fragment slot="header">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Header lang={page.lang} />
+        <div class="h-20" aria-hidden="true"></div>
+      </div>
+    ))}
+  </Fragment>
+  {pages.map((page) => (
+    <div data-locale={page.lang}>
+      <FeaturesHero lang={page.lang} />
+      <FeaturesChain lang={page.lang} />
+      <FeaturesZones lang={page.lang} />
+      <FeaturesAi lang={page.lang} />
+      <Pricing lang={page.lang} />
+      <Faq lang={page.lang} />
+    </div>
+  ))}
+  <Fragment slot="footer">
+    {pages.map((page) => (
+      <div data-locale={page.lang}>
+        <Footer lang={page.lang} />
+      </div>
+    ))}
+  </Fragment>
+</BaseLayout>

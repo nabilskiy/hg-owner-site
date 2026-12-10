@@ -35,7 +35,7 @@ const productLabels = new Map(
   footer.columns.flatMap((column) => column.links).map((link) => [link.id, link.label]),
 );
 const productLinks = productMenu.map((id) => ({
-  label: productLabels.get(id) ?? id,
+  label: id === 'allFeatures' ? nav.allFeatures : (productLabels.get(id) ?? id),
   href: hrefFor(footerHrefs[id] ?? '/'),
 }));
 ---

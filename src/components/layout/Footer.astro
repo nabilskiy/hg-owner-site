@@ -26,7 +26,7 @@ function hrefFor(id: string): string {
 ---
 
 <footer class="bg-white">
-  <div class="mx-auto max-w-[90rem] px-5 pt-16 pb-10 lg:px-[5.25rem] lg:pt-20">
+  <div class="mx-auto max-w-[90rem] px-4 pt-16 pb-10 lg:px-[5.25rem] lg:pt-20">
     <div class="flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-6">
       <p
         data-follow
@@ -81,17 +81,27 @@ function hrefFor(id: string): string {
       </ul>
     </div>
     <ScrollCta lang={lang} />
-    <div class="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,13.75rem)_repeat(4,minmax(0,1fr))] lg:gap-8">
-      <div>
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:mt-24 lg:grid-cols-[minmax(0,13.75rem)_repeat(4,minmax(0,1fr))] lg:gap-8">
+      <div class="col-span-2 lg:col-span-1">
         <a href={localizedPath(lang, '/')}>
-          <img src={logoUrl} width="176" height="35" alt={siteName} class="h-[2.1875rem] w-auto" />
+          <img
+            src={logoUrl}
+            width="122"
+            height="24"
+            alt={siteName}
+            class="h-6 w-auto lg:h-[2.1875rem]"
+          />
         </a>
-        <p class="mt-4 max-w-[22ch] text-sm leading-relaxed text-ink">{footer.blurb}</p>
+        <p class="mt-4 text-[1.0625rem] leading-snug text-ink lg:max-w-[22ch] lg:text-sm lg:leading-relaxed">
+          {footer.blurb}
+        </p>
       </div>
       {footer.columns.map((column) => (
         <nav aria-label={column.title}>
-          <h2 class="text-[0.9375rem] font-semibold text-ink">{column.title}</h2>
-          <ul class="mt-4 flex flex-col gap-2.5">
+          <h2 class="text-[1.0625rem] font-semibold text-ink lg:text-[0.9375rem]">
+            {column.title}
+          </h2>
+          <ul class="mt-2.5 flex flex-col gap-2.5">
             {column.links.map((link) => {
               const href = hrefFor(link.id);
               const external = href.startsWith('http');
@@ -99,7 +109,7 @@ function hrefFor(id: string): string {
                 <li>
                   <a
                     href={href}
-                    class="link-draw text-[0.9375rem] text-ink"
+                    class="link-draw text-[1.0625rem] text-ink lg:text-[0.9375rem]"
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {link.label}
@@ -111,9 +121,9 @@ function hrefFor(id: string): string {
         </nav>
       ))}
     </div>
-    <div class="mt-16 flex flex-col gap-4 text-sm text-ink lg:mt-24 lg:flex-row lg:items-center lg:justify-between">
+    <div class="mt-8 flex flex-col items-center gap-2 text-center text-sm text-ink lg:mt-24 lg:flex-row lg:items-center lg:justify-between lg:text-left">
       <p>{footer.copyright}</p>
-      <ul class="flex flex-wrap items-center">
+      <ul class="flex flex-wrap items-center justify-center">
         {locales.map((locale, index) => (
           <li class="flex items-center">
             {index > 0 ? (

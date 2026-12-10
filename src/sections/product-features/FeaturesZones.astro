@@ -1,0 +1,78 @@
+---
+import type { Locale } from '@/i18n/config';
+import { localizedPath, useTranslations } from '@/i18n/utils';
+import sellUrl from '@/assets/product-features/sell.svg?url';
+import manageUrl from '@/assets/product-features/manage.svg?url';
+import customersUrl from '@/assets/product-features/customers.svg?url';
+import paymentsUrl from '@/assets/product-features/payments.svg?url';
+import insightsUrl from '@/assets/product-features/insights.svg?url';
+import marketplaceUrl from '@/assets/product-features/marketplace.svg?url';
+import assistantUrl from '@/assets/product-features/assistant.svg?url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productFeatures');
+
+const visuals: Record<string, { src: string; width: number; height: number }> = {
+  sell: { src: sellUrl, width: 700, height: 574 },
+  manage: { src: manageUrl, width: 700, height: 599 },
+  customers: { src: customersUrl, width: 700, height: 614 },
+  payments: { src: paymentsUrl, width: 700, height: 619 },
+  insights: { src: insightsUrl, width: 700, height: 601 },
+  marketplace: { src: marketplaceUrl, width: 700, height: 560 },
+  assistant: { src: assistantUrl, width: 700, height: 593 },
+};
+---
+
+{copy.zones.map((zone) => {
+  const visual = visuals[zone.id];
+  return (
+    <section class="bg-canvas">
+      <div class="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-8 lg:grid-cols-2 lg:gap-16 lg:px-[5rem] lg:py-10">
+        <div class:list={[zone.visual === 'start' && 'lg:order-2']}>
+          <p class="text-sm font-semibold tracking-[0.04em] text-ink">{zone.eyebrow}</p>
+          <h2 class="mt-3 max-w-[16ch] text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem] lg:leading-[1.1]">
+            {zone.title}
+          </h2>
+          <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+            {zone.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63]">
+                  ✓
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[1.125rem] leading-snug font-semibold text-ink">
+                    {feature.title}
+                  </span>
+                  <span class="mt-1 block text-base leading-snug text-[#6a6158]">
+                    {feature.body}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={localizedPath(lang, zone.href)}
+            class="mt-6 inline-flex text-base font-medium text-[#dc5034]"
+          >
+            {copy.learnMore} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        {visual && (
+          <div class:list={['min-w-0', zone.visual === 'start' && 'lg:order-1']}>
+            <img
+              src={visual.src}
+              alt=""
+              width={visual.width}
+              height={visual.height}
+              class="h-auto w-full"
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+})}

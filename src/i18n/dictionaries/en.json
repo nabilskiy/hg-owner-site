@@ -27,7 +27,8 @@
     "pricing": "Pricing",
     "resources": "Resources",
     "forTravelers": "For travelers",
-    "startSelling": "Start selling"
+    "startSelling": "Start selling",
+    "allFeatures": "All Features"
   },
   "hero": {
     "title": "One phone. A whole lot of business.",
@@ -37,7 +38,7 @@
     "watch": "Watch how it works",
     "googlePlay": "Get it on Google Play",
     "appStore": "Download on the App Store",
-    "stageAlt": "Planner and marketplace on a sunset beach",
+    "stageAlt": "Tours on a tablet and a booking calendar on a phone, on a sunset beach",
     "startSelling": "Start selling",
     "startFree": "Start free",
     "seeHow": "See how it works",
@@ -104,7 +105,7 @@
     }
   },
   "soundFamiliar": {
-    "title": "They're already here. Are you?",
+    "title": "Still juggling bookings, calendars and messages?",
     "cards": [
       { "title": "Unread", "detail": "Messages" },
       { "title": "Missed plans", "detail": "3 calendars + a notebook" },
@@ -119,20 +120,20 @@
   "ownerApp": {
     "tiles": [
       {
-        "title": "Every booking in one record",
-        "body": "Guest, source, payment and status."
+        "title": "See what needs your attention",
+        "body": "New bookings, pending requests and payment status in one list."
       },
       {
-        "title": "Less manual work",
-        "body": "Confirmations and reminders on autopilot."
+        "title": "Know what's on today",
+        "body": "See today's departures, guest counts and who's assigned."
       },
       {
-        "title": "One availability, every channel",
-        "body": "Direct, QR, agents and partners."
+        "title": "Keep availability in sync",
+        "body": "Use the same slots and capacity across your booking channels."
       },
       {
-        "title": "Know where sales come from",
-        "body": "See which link or QR code pays off."
+        "title": "See what's been paid",
+        "body": "Check recent payments and see how much came in."
       }
     ]
   },
@@ -190,15 +191,18 @@
       {
         "id": "sell",
         "label": "Sell",
-        "title": "Your customers. Your money.\nWho invited the middleman?",
-        "body": "Take direct bookings through your website, booking widget, links and QR codes.",
-        "highlight": "Pay 0% HolidayGet commission on direct bookings.",
-        "points": [
-          "Owner storefront",
-          "Booking widget for your own website",
-          "Agents and partners, each with their own booking source",
-          "Publishing to the HolidayGet Marketplace as an extra channel"
-        ]
+        "title": "Sell through every channel",
+        "body": "",
+        "points": [],
+        "features": [
+          { "title": "Owner storefront", "body": "Your own branded booking page." },
+          { "title": "Booking widget", "body": "Booking on your own website." },
+          { "title": "Booking links and QR codes", "body": "One link or QR code per Experience." },
+          { "title": "Agents and partners", "body": "Each with their own booking source." },
+          { "title": "Marketplace", "body": "An extra channel, your choice" },
+          { "title": "Advertising", "body": "Posters and posts without a designer" }
+        ],
+        "learnMore": "Learn more"
       },
       {
         "id": "manage",
@@ -286,7 +290,7 @@
   "solutions": {
     "eyebrow": "Solutions",
     "title": "Built for every kind of experience",
-    "coverage": "Coverage of over more than 150 types of businesses",
+    "coverage": "Coverage of over 150 types of businesses",
     "items": [
       {
         "title": "Tours & Activities",
@@ -466,8 +470,7 @@
           { "id": "customers", "label": "Customers" },
           { "id": "payments", "label": "Payments" },
           { "id": "insights", "label": "Insights" },
-          { "id": "marketplace", "label": "Marketplace" },
-          { "id": "aiAssistant", "label": "AI assistant" }
+          { "id": "marketplace", "label": "Marketplace" }
         ]
       },
       {
@@ -486,22 +489,20 @@
         "links": [
           { "id": "helpCenter", "label": "Help center" },
           { "id": "guides", "label": "Guides" },
+          { "id": "faq", "label": "FAQ" },
           { "id": "blog", "label": "Blog" },
-          { "id": "pricing", "label": "Pricing" },
-          { "id": "support", "label": "Support" }
+          { "id": "pricing", "label": "Pricing" }
         ]
       },
       {
         "title": "Company and legal",
         "links": [
-          { "id": "about", "label": "About" },
           { "id": "contact", "label": "Contact" },
           { "id": "terms", "label": "Terms and Conditions" },
           { "id": "privacy", "label": "Privacy Policy" },
           { "id": "cookies", "label": "Cookies Policy" },
           { "id": "accessibility", "label": "Accessibility" },
-          { "id": "legalNotice", "label": "Legal notice" },
-          { "id": "accountDeletion", "label": "Account deletion" }
+          { "id": "legalNotice", "label": "Legal notice" }
         ]
       }
     ]
@@ -592,5 +593,154 @@
       { "q": "Can I sell on the spot and check in guests without internet?" },
       { "q": "How much does it cost?" }
     ]
+  },
+  "productFeatures": {
+    "title": "One experience. Every way to sell it. One place to manage it.",
+    "description": "Bookings. Customers. Payments. Your entire operation. All in your pocket.",
+    "eyebrow": "PRODUCT",
+    "learnMore": "Learn more",
+    "chainTitle": "One booking, everything updates",
+    "chain": [
+      { "title": "Booking", "body": "A guest books through any channel." },
+      { "title": "Availability", "body": "Capacity updates in every channel." },
+      { "title": "Planner", "body": "The slot gets its new load." },
+      { "title": "Customer", "body": "The guest profile is created or updated." },
+      { "title": "Payment", "body": "The payment status is linked to the booking." },
+      { "title": "Analytics", "body": "Revenue and source are updated." }
+    ],
+    "zones": [
+      {
+        "id": "sell",
+        "eyebrow": "SELL",
+        "title": "Sell through every channel",
+        "href": "/product/sell",
+        "visual": "end",
+        "features": [
+          { "title": "Owner storefront", "body": "Your own branded booking page." },
+          { "title": "Booking widget", "body": "Booking on your own website." },
+          { "title": "Booking links and QR codes", "body": "One link or QR code per Experience." },
+          { "title": "Agents and partners", "body": "Each with their own booking source." },
+          { "title": "Marketplace", "body": "An extra channel, your choice" },
+          { "title": "Advertising", "body": "Posters and posts without a designer" }
+        ]
+      },
+      {
+        "id": "manage",
+        "eyebrow": "MANAGE",
+        "title": "Run the whole day from one calendar",
+        "href": "/#ecosystem",
+        "visual": "start",
+        "features": [
+          { "title": "Experiences", "body": "Six categories, one guided setup." },
+          { "title": "Bookings", "body": "Create, edit and cancel in a few taps." },
+          {
+            "title": "Planner and availability",
+            "body": "Time slots, recurring schedules and capacity."
+          },
+          { "title": "Team and check-in", "body": "Roles for your team and QR check-in." }
+        ]
+      },
+      {
+        "id": "customers",
+        "eyebrow": "CUSTOMERS",
+        "title": "Keep every guest conversation in one place",
+        "href": "/#ecosystem",
+        "visual": "end",
+        "features": [
+          { "title": "Message Center", "body": "Booking requests and chats in one inbox." },
+          { "title": "Confirmations and reminders", "body": "Sent on autopilot." },
+          {
+            "title": "Pricing and promotions",
+            "body": "Set prices and promotions for chosen periods."
+          },
+          { "title": "Guest history", "body": "See who booked what, and who comes back." }
+        ]
+      },
+      {
+        "id": "payments",
+        "eyebrow": "PAYMENTS",
+        "title": "Get paid and keep the paperwork in order",
+        "href": "/#ecosystem",
+        "visual": "start",
+        "features": [
+          {
+            "title": "Online payments",
+            "body": "Guests pay online; the status is linked to the booking."
+          },
+          { "title": "Invoices", "body": "Create an invoice from any booking." },
+          { "title": "Refunds and payouts", "body": "Tied to the booking and the payment." },
+          { "title": "On-site payments", "body": "Offline payment or payment via terminal." }
+        ]
+      },
+      {
+        "id": "insights",
+        "eyebrow": "INSIGHTS",
+        "title": "See what sells and where it comes from",
+        "href": "/#ecosystem",
+        "visual": "end",
+        "features": [
+          {
+            "title": "Revenue and bookings",
+            "body": "Revenue, orders, average order and active agents."
+          },
+          { "title": "Booking sources", "body": "See which link or QR code pays off." },
+          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Ask your data",
+            "body": "The AI assistant answers questions about your business."
+          }
+        ]
+      },
+      {
+        "id": "marketplace",
+        "eyebrow": "MARKETPLACE",
+        "title": "Add HolidayGet Marketplace as an extra channel",
+        "href": "/#ecosystem",
+        "visual": "start",
+        "features": [
+          {
+            "title": "One availability",
+            "body": "Direct and Marketplace bookings share the same capacity."
+          },
+          {
+            "title": "Source in every booking",
+            "body": "Compare the Marketplace with your own channels."
+          },
+          { "title": "Traveler app and web", "body": "Guests find and book you from their phone." },
+          {
+            "title": "Direct sales stay yours",
+            "body": "The Marketplace is an extra channel, not a replacement."
+          }
+        ]
+      },
+      {
+        "id": "assistant",
+        "eyebrow": "AI assistant",
+        "title": "AI assistant",
+        "href": "/#ecosystem",
+        "visual": "end",
+        "features": [
+          {
+            "title": "Revenue and bookings",
+            "body": "Revenue, orders, average order and active agents."
+          },
+          { "title": "Booking sources", "body": "See which link or QR code pays off." },
+          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Ask your data",
+            "body": "The AI assistant answers questions about your business."
+          }
+        ]
+      }
+    ],
+    "ai": {
+      "title": "Create an Experience faster with AI",
+      "body": "Describe your Experience in your own words. The assistant drafts the title and description from your notes, photos and location. You review and approve the result.",
+      "points": [
+        "Title and description from your notes",
+        "Photo check for faces, quality and relevance",
+        "You approve everything before publishing"
+      ]
+    }
   }
 }

@@ -1,14 +1,12 @@
 ---
 import { Image } from 'astro:assets';
+import HeroTop from '@/components/hero/HeroTop.astro';
 import PlayButton from '@/sections/hero/PlayButton.astro';
-import { externalLinks } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import background from '@/assets/hero/background.png';
-import plannerUrl from '@/assets/hero/planner-window.svg?url';
-import phoneUrl from '@/assets/hero/phone.svg?url';
-import playMarketUrl from '@/assets/hero/google-play.svg?url';
-import appStoreUrl from '@/assets/hero/app-store.svg?url';
+import tabletUrl from '@/assets/hero/tablet.svg?url';
+import phoneUrl from '@/assets/hero/calendar-phone.svg?url';
 
 interface Props {
   lang: Locale;
@@ -19,34 +17,21 @@ const hero = useTranslations(lang)('hero');
 ---
 
 <section id="hero">
-  <div class="mx-auto w-full max-w-[90rem] px-5 pt-8 lg:px-0 lg:pt-[6.0625rem]">
-    <div class="lg:pr-[7.6875rem] lg:pl-[3.75rem]">
-      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <h1 class="max-w-[11em] text-[2.5rem] leading-[1.05] font-medium tracking-[-0.03em] text-ink lg:max-w-[46.25rem] lg:text-[4.875rem] lg:leading-[0.92]">
-          {hero.title}
-        </h1>
-        <div class="flex w-full max-w-[21.25rem] flex-col gap-8 lg:max-w-[19.875rem]">
-          <p class="text-base leading-snug text-ink lg:text-lg">
-            {hero.lead}
-            <br />
-            {hero.operation} <span class="font-semibold">{hero.pocket}</span>
-          </p>
-          <div class="flex gap-4">
-            <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
-              <img src={playMarketUrl} width="153" height="46" alt={hero.googlePlay} />
-            </a>
-            <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
-              <img src={appStoreUrl} width="149" height="46" alt={hero.appStore} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="mx-auto w-full max-w-[90rem] px-5 pt-8 lg:px-20 lg:pt-20">
+    <HeroTop
+      title={hero.title}
+      lead={hero.lead}
+      operation={hero.operation}
+      pocket={hero.pocket}
+      googlePlayLabel={hero.googlePlay}
+      appStoreLabel={hero.appStore}
+    />
   </div>
 
   {/*
-    Photo placeholder. Planner window and the phone sit on the beach until a video replaces them.
-    Positions are measured on the 1440 export: stage is image 71 (1440×810).
+    The marketplace screen and the calendar phone sit on the beach until a video replaces them.
+    Positions are the 1440 frame: stage is 1440×810. Each SVG includes its drop shadow, so the box is
+    shifted out from the device frame to keep the body on the Figma coordinates.
   */}
   <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[90rem] lg:mt-[5.4375rem]">
     <div class="relative aspect-[1440/810] w-full" data-hero-stage>
@@ -63,26 +48,26 @@ const hero = useTranslations(lang)('hero');
       />
       <div class="bg-canvas pointer-events-none absolute inset-x-0 -bottom-px h-[calc(47.407%+0.125rem)] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_90%,#000_100%)]"></div>
       <img
-        src={plannerUrl}
+        src={tabletUrl}
         alt=""
-        width="713"
-        height="393"
+        width="813"
+        height="555"
         data-hero-piece
         style="--i:0"
-        class="pointer-events-none absolute top-[13.704%] left-[18.889%] h-[48.519%] w-[49.514%]"
+        class="pointer-events-none absolute top-[17.16%] left-[7.644%] h-[68.457%] w-[56.458%]"
       />
       <img
         src={phoneUrl}
         alt=""
-        width="395"
-        height="721"
+        width="370"
+        height="677"
         data-hero-piece
         style="--i:1"
-        class="pointer-events-none absolute top-[6.173%] left-[55.625%] h-[89.012%] w-[27.431%]"
+        class="pointer-events-none absolute top-[10.123%] left-[62.403%] h-[83.58%] w-[25.66%]"
       />
       <PlayButton
         label={hero.watch}
-        class="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 lg:top-[73.21%] lg:bottom-auto lg:left-[16.806%] lg:translate-x-0"
+        class="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 lg:top-[85.679%] lg:bottom-auto lg:left-[5.556%] lg:translate-x-0"
       />
     </div>
   </div>

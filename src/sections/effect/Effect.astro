@@ -142,7 +142,18 @@ function statParts(value: string) {
     const playCounts = () => {
       root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
         const tone = el.closest<HTMLElement>('[data-stat]')?.dataset.stat ?? 'blue';
-        const delay = tone === 'pink' ? 700 : tone === 'blue' ? 1400 : 0;
+        const wide = window.matchMedia('(min-width: 1024px)').matches;
+        const delay = wide
+          ? tone === 'pink'
+            ? 700
+            : tone === 'cream'
+              ? 1400
+              : 0
+          : tone === 'pink'
+            ? 700
+            : tone === 'blue'
+              ? 1400
+              : 0;
         const target = Number(el.dataset.count);
         if (!Number.isFinite(target) || target <= 0) {
           writeCount(el, Number(el.dataset.count) || 0);
@@ -250,6 +261,18 @@ function statParts(value: string) {
     #effect.is-grown [data-stat='blue'] [data-stat-fill],
     #effect.is-grown [data-stat='blue'] [data-stat-copy] {
       transition-delay: 1400ms;
+    }
+
+    @media (min-width: 1024px) {
+      #effect.is-grown [data-stat='blue'] [data-stat-fill],
+      #effect.is-grown [data-stat='blue'] [data-stat-copy] {
+        transition-delay: 0ms;
+      }
+
+      #effect.is-grown [data-stat='cream'] [data-stat-fill],
+      #effect.is-grown [data-stat='cream'] [data-stat-copy] {
+        transition-delay: 1400ms;
+      }
     }
   }
 </style>

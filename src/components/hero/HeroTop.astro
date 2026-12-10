@@ -1,0 +1,76 @@
+---
+import { externalLinks } from '@/config/site';
+import playMarketUrl from '@/assets/hero/google-play.svg?url';
+import appStoreUrl from '@/assets/hero/app-store.svg?url';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  operation: string;
+  pocket: string;
+  googlePlayLabel: string;
+  appStoreLabel: string;
+  reveal?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  lead,
+  operation,
+  pocket,
+  googlePlayLabel,
+  appStoreLabel,
+  reveal = false,
+} = Astro.props;
+---
+
+<div>
+  {eyebrow ? (
+    <p class="text-lg font-semibold text-[#02183d]" data-reveal={reveal || undefined}>
+      {eyebrow}
+    </p>
+  ) : null}
+  <div
+    class:list={['flex flex-col gap-8 lg:flex-row lg:items-end lg:gap-[7.5rem]', eyebrow && 'mt-4']}
+  >
+    <h1
+      class="min-w-0 flex-1 text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-ink lg:text-[5rem] lg:tracking-[-0.2rem]"
+      data-reveal={reveal || undefined}
+    >
+      {title}
+    </h1>
+    <div class="flex w-full max-w-[23.75rem] flex-col gap-7 lg:w-[23.75rem] lg:shrink-0">
+      <p class="text-lg leading-7 text-[#5f6366]" data-reveal={reveal || undefined}>
+        {lead}
+        <br />
+        {operation} <strong class="font-semibold text-ink">{pocket}</strong>
+      </p>
+      <ul class="flex gap-4" data-reveal={reveal || undefined}>
+        <li>
+          <a href={externalLinks.googlePlay} target="_blank" rel="noreferrer">
+            <img
+              src={playMarketUrl}
+              width="153"
+              height="46"
+              alt={googlePlayLabel}
+              class="h-[2.833rem] w-auto"
+            />
+          </a>
+        </li>
+        <li>
+          <a href={externalLinks.appStore} target="_blank" rel="noreferrer">
+            <img
+              src={appStoreUrl}
+              width="149"
+              height="46"
+              alt={appStoreLabel}
+              class="h-[2.833rem] w-auto"
+            />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

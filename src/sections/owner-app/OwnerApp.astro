@@ -1,10 +1,10 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import bookingUrl from '@/assets/owner-app/booking.svg?url';
-import dailyPlanUrl from '@/assets/owner-app/daily-plan.svg?url';
-import createAdvertisingUrl from '@/assets/owner-app/create-advertising.svg?url';
-import analyticsUrl from '@/assets/owner-app/analytics.svg?url';
+import bookingUrl from '@/assets/owner-app/booking.png';
+import dailyPlanUrl from '@/assets/owner-app/daily-plan.png';
+import calendarUrl from '@/assets/owner-app/calendar.png';
+import analyticsUrl from '@/assets/owner-app/analytics.png';
 
 interface Props {
   lang: Locale;
@@ -21,133 +21,92 @@ const tiles = [
     src: bookingUrl,
     title: section.tiles[0].title,
     body: section.tiles[0].body,
-    panelClass: 'bg-[#F7E0BA]/70',
-    card: 'left-0 top-[12.708%] h-[82.072%] w-[24.18%]',
-    panel: 'top-[15.207%] h-[84.793%]',
-    phone: 'left-[23.56%] w-[53%]',
+    panelClass: 'bg-[#f7e0ba]/70',
+    aspect: 'aspect-[309.5/460]',
+    frame: 'lg:aspect-[309.5/460]',
+    phoneTop: 'lg:top-[49.24%]',
   },
   {
     src: dailyPlanUrl,
     title: section.tiles[1].title,
     body: section.tiles[1].body,
-    panelClass: 'bg-[#F4C7BE]/60',
-    card: 'left-[25.273%] top-[17.7%] h-[81.921%] w-[24.18%]',
-    panel: 'top-[16.528%] h-[83.472%]',
-    phone: 'left-[23.4%] w-[53%]',
+    panelClass: 'bg-[#f4c7be]/60',
+    aspect: 'aspect-[309.5/452]',
+    frame: 'lg:aspect-[309.5/452]',
+    phoneTop: 'lg:top-[50.11%]',
   },
   {
-    src: createAdvertisingUrl,
+    src: calendarUrl,
     title: section.tiles[2].title,
     body: section.tiles[2].body,
-    panelClass: 'bg-[#DBEEF0]',
-    card: 'left-[50.547%] top-[12.859%] h-[81.921%] w-[24.18%]',
-    panel: 'top-[15.05%] h-[84.949%]',
-    phone: 'left-[23.53%] w-[52.95%]',
+    panelClass: 'bg-[#dbeef0]',
+    aspect: 'aspect-[309.5/460]',
+    frame: 'lg:aspect-[309.5/460]',
+    phoneTop: 'lg:top-[49.24%]',
   },
   {
     src: analyticsUrl,
     title: section.tiles[3].title,
     body: section.tiles[3].body,
-    panelClass: 'bg-[#E8E8C9]/80',
-    card: 'left-[75.82%] top-[1.362%] h-[87.368%] w-[24.18%]',
-    panel: 'top-[20.346%] h-[79.654%]',
-    phone: 'left-[23.53%] w-[52.95%]',
+    panelClass: 'bg-[#ebddd6]/80',
+    aspect: 'aspect-[309.5/460]',
+    frame: 'lg:aspect-[309.5/460]',
+    phoneTop: 'lg:top-[49.24%]',
   },
 ];
 ---
 
 <section id="owner-app" class="relative z-10 lg:-mt-[56vh]">
-  <ul class="owner-app-scroll flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-14 lg:hidden">
-    {tiles.map((tile) => (
-      <li class="group relative w-[78%] shrink-0 snap-center">
-        <div class:list={['absolute inset-x-0 top-10 bottom-0 rounded-3xl', tile.panelClass]} />
-        <img
-          src={tile.src}
-          alt={tile.title}
-          width="375"
-          height="833"
-          class:list={[
-            'relative z-10 mx-auto w-[64%] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
-            ease,
-            'group-hover:z-20 group-hover:scale-[1.1] group-hover:blur-[0px]',
-          ]}
-        />
-        <div
-          class:list={[
-            'relative z-20 px-6 pt-6 pb-8 text-center',
-            ease,
-            'group-hover:translate-y-4',
-          ]}
-        >
-          <h3 class="text-2xl leading-[1.1] font-semibold tracking-[-0.02em] text-ink">
-            {tile.title}
-          </h3>
-          <p
-            class:list={[
-              'mt-2 text-[1.05rem] leading-snug text-ink/70',
-              ease,
-              'group-hover:opacity-0',
-            ]}
-          >
-            {tile.body}
-          </p>
-        </div>
-      </li>
-    ))}
-  </ul>
-
-  <div
-    class="@container relative mx-auto hidden aspect-[1280/661] w-full max-w-[80rem] lg:block"
+  <ul
+    class="owner-app-scroll mx-auto flex w-full max-w-[80rem] snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-1 pb-14 lg:grid lg:grid-cols-4 lg:items-start lg:gap-[0.875rem] lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-0"
     data-owner-app
   >
     {tiles.map((tile, index) => (
-      <article
-        data-app-card
-        style={`--i:${index}`}
-        class:list={['group absolute hover:z-30', tile.card]}
-      >
-        <div class:list={['absolute inset-x-0 rounded-3xl', tile.panel, tile.panelClass]} />
-        <img
-          src={tile.src}
-          alt={tile.title}
-          width="375"
-          height="833"
-          class:list={[
-            'absolute top-0 z-10 aspect-[164/364] origin-center scale-100 blur-[0.4px] will-change-[filter,scale]',
-            tile.phone,
-            ease,
-            'group-hover:scale-[1.1] group-hover:blur-[0px]',
-          ]}
-        />
-        <div
-          class:list={[
-            'absolute inset-x-[8%] bottom-[8%] z-20 text-center',
-            ease,
-            'group-hover:translate-y-3',
-          ]}
-        >
-          <h3
+      <li data-app-card style={`--i:${index}`} class="w-[78%] shrink-0 snap-center lg:w-auto">
+        <div class="group relative">
+          <div
             class:list={[
-              'text-[2.46cqw] leading-[1.08] font-semibold tracking-[-0.02em] text-ink',
-              ease,
-              'group-hover:translate-y-10',
+              'pointer-events-none absolute inset-x-0 top-0 rounded-3xl',
+              tile.aspect,
+              tile.panelClass,
             ]}
-          >
-            {tile.title}
-          </h3>
-          <p
+          />
+          <div class:list={['relative z-10 px-[1.75rem] pt-[2.3125rem]', tile.frame]}>
+            <h3
+              class:list={[
+                'origin-top-left text-[2rem] leading-none font-semibold tracking-[-0.02em] text-ink group-hover:scale-110',
+                ease,
+              ]}
+            >
+              {tile.title}
+            </h3>
+            <p
+              class:list={[
+                'mt-2 text-[1.25rem] leading-normal text-ink/80',
+                ease,
+                'group-hover:opacity-0',
+              ]}
+            >
+              {tile.body}
+            </p>
+          </div>
+          <img
+            src={tile.src.src}
+            alt={tile.title}
+            width={tile.src.width}
+            height={tile.src.height}
             class:list={[
-              'mt-[0.55cqw] text-[1.38cqw] leading-[1.35] text-ink/70',
+              'pointer-events-none relative z-10 mx-auto mt-4 w-[64.62%] rounded-[1.363625rem] drop-shadow-[0_0.5rem_0.75rem_rgba(0,0,0,0.16)] origin-top lg:absolute lg:left-1/2 lg:mt-0 lg:-translate-x-1/2',
+              tile.phoneTop,
               ease,
-              'group-hover:opacity-0',
+              'group-hover:scale-110',
             ]}
-          >
-            {tile.body}
-          </p>
+          />
         </div>
-      </article>
+        <div class="hidden h-[12.5rem] lg:block" aria-hidden="true"></div>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>
 
 <style>
