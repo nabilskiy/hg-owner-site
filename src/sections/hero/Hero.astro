@@ -47,15 +47,18 @@ const hero = useTranslations(lang)('hero');
         class="absolute inset-0 h-full w-full object-cover"
       />
       <div class="bg-canvas pointer-events-none absolute inset-x-0 -bottom-px h-[calc(47.407%+0.125rem)] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_90%,#000_100%)]"></div>
-      <img
-        src={tabletUrl}
-        alt=""
+      <object
+        type="image/svg+xml"
+        data={tabletUrl}
+        aria-hidden="true"
+        aria-label={hero.stageAlt}
+        tabindex="-1"
         width="813"
         height="555"
         data-hero-piece
         style="--i:0"
-        class="pointer-events-none absolute top-[17.16%] left-[7.644%] h-[68.457%] w-[56.458%]"
-      />
+        class="pointer-events-none absolute top-[17.16%] left-[7.644%] h-[68.457%] w-[56.458%] border-0"
+      ></object>
       <img
         src={phoneUrl}
         alt=""
