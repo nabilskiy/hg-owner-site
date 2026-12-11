@@ -6,6 +6,7 @@ import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import background from '@/assets/hero/background.png';
 import tabletUrl from '@/assets/hero/tablet.svg?url';
+import storefrontUrl from '@/assets/hero/storefront-direct-booking.svg?url';
 import phoneUrl from '@/assets/hero/calendar-phone.svg?url';
 
 interface Props {
@@ -59,6 +60,24 @@ const hero = useTranslations(lang)('hero');
         style="--i:0"
         class="pointer-events-none absolute top-[17.16%] left-[7.644%] h-[68.457%] w-[56.458%] border-0"
       ></object>
+      {/*
+        The booking page covers the tablet screen after the Book click.
+        The box is that screen (718×429 inside the 813×555 tablet) mapped onto the 1440×810 stage.
+      */}
+      <div
+        data-hero-piece
+        style="--i:0; border-radius: 2.222% / 3.721%"
+        class="pointer-events-none absolute top-[23.56%] left-[10.92%] h-[52.95%] w-[49.88%] overflow-hidden"
+      >
+        <img
+          src={storefrontUrl}
+          alt=""
+          width="1440"
+          height="960"
+          data-hero-screen
+          class="h-full w-full bg-white object-contain opacity-0"
+        />
+      </div>
       <img
         src={phoneUrl}
         alt=""
@@ -105,6 +124,24 @@ const hero = useTranslations(lang)('hero');
       translate: 0 0;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-screen].is-playing {
+      animation: hero-screen 3.2s linear forwards;
+    }
+  }
+
+  @keyframes hero-screen {
+    0%,
+    62% {
+      opacity: 0;
+    }
+
+    85%,
+    100% {
+      opacity: 1;
+    }
+  }
 </style>
 
 <script>
@@ -135,8 +172,27 @@ const hero = useTranslations(lang)('hero');
     observer.observe(root);
   }
 
+  function armScreen(root: HTMLElement) {
+    const screen = root.querySelector<HTMLElement>('[data-hero-screen]');
+    const tablet = root.querySelector('object');
+    if (!screen || !tablet || screen.dataset.playing || root.offsetHeight === 0) return;
+    if (reduceMotion.matches) return;
+
+    const start = () => {
+      if (screen.dataset.playing) return;
+      screen.dataset.playing = '1';
+      screen.classList.add('is-playing');
+    };
+
+    if (tablet.contentDocument?.getElementById('book-press')) start();
+    else tablet.addEventListener('load', start, { once: true });
+  }
+
   function armVisible() {
-    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(arm);
+    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach((root) => {
+      arm(root);
+      armScreen(root);
+    });
   }
 
   armVisible();
