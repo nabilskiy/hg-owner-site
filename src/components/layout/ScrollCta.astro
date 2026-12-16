@@ -80,9 +80,12 @@ const hero = useTranslations(lang)('hero');
 
     const visible = () => footer.offsetHeight > 0;
     const shouldDock = () => follow.getBoundingClientRect().top < window.innerHeight - 8;
+    const hasHeroVideo = () => Boolean(document.querySelector('[data-hero-stage] video'));
+    const heroEnded = () => document.documentElement.dataset.heroVideoEnded === '1';
 
     const reveal = () => {
-      bar.classList.toggle('is-in', docked || window.scrollY > 160);
+      const canFloat = !hasHeroVideo() || reduceMotion.matches || heroEnded();
+      bar.classList.toggle('is-in', docked || (canFloat && window.scrollY > 160));
     };
 
     const place = (next: boolean) => {
@@ -145,6 +148,7 @@ const hero = useTranslations(lang)('hero');
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('hg:hero-ended', update);
     window.addEventListener('hg:lang', () => {
       animating = false;
       if (!visible()) return;

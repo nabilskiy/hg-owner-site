@@ -14,9 +14,10 @@ const { lang } = Astro.props;
 const hero = useTranslations(lang)('hero');
 ---
 
-<section id="hero">
+<section id="hero" data-hero-reveal-root>
   <div class="mx-auto w-full max-w-[90rem] px-5 pt-8 lg:px-20 lg:pt-20">
     <HeroTop
+      reveal
       title={hero.title}
       lead={hero.lead}
       operation={hero.operation}
@@ -49,10 +50,11 @@ const hero = useTranslations(lang)('hero');
           loading="eager"
           fetchpriority="high"
           draggable="false"
+          data-reveal="fade"
           class="absolute inset-0 h-full w-full object-cover"
         />
         <div class="hero-poster-scrim" aria-hidden="true"></div>
-        <div class="hero-poster-copy mx-auto w-full max-w-[90rem] px-5 lg:px-20">
+        <div class="hero-poster-copy mx-auto w-full max-w-[90rem] px-5 lg:px-20" data-reveal>
           <p class="hero-poster-slogan">
             <span class="block">{hero.posterLine1}</span>
             <span class="block">{hero.posterLine2}</span>
@@ -64,7 +66,7 @@ const hero = useTranslations(lang)('hero');
         type="button"
         data-hero-replay
         hidden
-        class="absolute right-4 bottom-4 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-white/92 px-4 text-sm font-medium text-ink shadow-[0_0.5rem_1.5rem_rgb(59_52_46/0.14)] backdrop-blur-md transition hover:bg-white lg:right-7 lg:bottom-7"
+        class="absolute bottom-4 left-4 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-white/92 px-4 text-sm font-medium text-ink shadow-[0_0.5rem_1.5rem_rgb(59_52_46/0.14)] backdrop-blur-md transition hover:bg-white lg:bottom-8 lg:left-8"
       >
         <svg
           width="14"
@@ -151,11 +153,22 @@ const hero = useTranslations(lang)('hero');
     let ended = false;
     let preloaded = false;
     let playingPending = false;
+    let snapping = false;
+    let snapTargetY = 0;
+    let snapTimer = 0;
     let raf = 0;
 
     const getHeaderHeight = () => {
-      const header = document.querySelector<HTMLElement>('header');
-      return header ? header.getBoundingClientRect().height : 80;
+      const header = [...document.querySelectorAll<HTMLElement>('header')].find(
+        (el) => el.getBoundingClientRect().height > 0,
+      );
+      if (!header || header.classList.contains('is-hidden')) return 0;
+      return header.getBoundingClientRect().height;
+    };
+
+    const getSnapTarget = () => {
+      const rect = root.getBoundingClientRect();
+      return Math.max(0, Math.round(window.scrollY + rect.top));
     };
 
     const hidePoster = () => {
@@ -171,6 +184,8 @@ const hero = useTranslations(lang)('hero');
     video.addEventListener('ended', () => {
       ended = true;
       replayBtn.hidden = false;
+      document.documentElement.dataset.heroVideoEnded = '1';
+      window.dispatchEvent(new CustomEvent('hg:hero-ended'));
     });
 
     replayBtn.addEventListener('click', () => {
@@ -204,6 +219,11 @@ const hero = useTranslations(lang)('hero');
       if (reducedMotion.matches) return;
       const rect = root.getBoundingClientRect();
       if (rect.height === 0) return;
+
+      if (snapping && Math.abs(window.scrollY - snapTargetY) <= 6) {
+        snapping = false;
+        window.clearTimeout(snapTimer);
+      }
 
       if (!preloaded && window.scrollY > 30) {
         preloaded = true;
@@ -241,6 +261,37 @@ const hero = useTranslations(lang)('hero');
       if (!raf) raf = window.requestAnimationFrame(evaluate);
     };
 
+    const handleWheel = (event: WheelEvent) => {
+      if (reducedMotion.matches) return;
+      const rect = root.getBoundingClientRect();
+      if (rect.height === 0) return;
+
+      if (snapping) {
+        event.preventDefault();
+        return;
+      }
+
+      if (!started && event.deltaY > 0) {
+        const targetY = getSnapTarget();
+        if (window.scrollY < targetY - 12) {
+          event.preventDefault();
+          snapping = true;
+          snapTargetY = targetY;
+          window.clearTimeout(snapTimer);
+          snapTimer = window.setTimeout(() => {
+            snapping = false;
+          }, 700);
+          if (!preloaded) {
+            preloaded = true;
+            video.load();
+          }
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          tryStart();
+        }
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('scroll', scheduleEvaluate, { passive: true });
     window.addEventListener('resize', scheduleEvaluate, { passive: true });
     window.addEventListener('hg:lang', scheduleEvaluate);
@@ -248,7 +299,19 @@ const hero = useTranslations(lang)('hero');
     scheduleEvaluate();
   }
 
+  function revealHero() {
+    const STEP = 90;
+    document.documentElement.dataset.heroRevealStarted = '1';
+    document.querySelectorAll<HTMLElement>('[data-hero-reveal-root]').forEach((section) => {
+      section.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element, index) => {
+        element.style.setProperty('--reveal-delay', `${index * STEP}ms`);
+        element.classList.add('is-revealed');
+      });
+    });
+  }
+
   function armAll() {
+    revealHero();
     document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(armScrollStage);
   }
 

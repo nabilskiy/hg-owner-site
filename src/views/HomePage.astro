@@ -40,6 +40,36 @@ const localeTitles = Object.fromEntries(
 );
 ---
 
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal]:not(.is-revealed) {
+      opacity: 0;
+    }
+
+    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal].is-revealed {
+      animation: hero-reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s)
+        backwards;
+    }
+
+    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal='fade'].is-revealed {
+      animation-name: hero-reveal-fade;
+    }
+  }
+
+  @keyframes hero-reveal-up {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+  }
+
+  @keyframes hero-reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
 <BaseLayout
   lang="en"
   title={english.title}
@@ -56,6 +86,14 @@ const localeTitles = Object.fromEntries(
       </div>
     ))}
   </Fragment>
+  <script is:inline>
+    document.documentElement.dataset.heroReveal = '1';
+    window.setTimeout(function () {
+      if (document.documentElement.dataset.heroRevealStarted !== '1') {
+        delete document.documentElement.dataset.heroReveal;
+      }
+    }, 3000);
+  </script>
   {pages.map((page) => (
     <div data-locale={page.lang}>
       <Hero lang={page.lang} />
