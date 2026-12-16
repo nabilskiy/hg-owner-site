@@ -1,13 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import HeroTop from '@/components/hero/HeroTop.astro';
 import PlayButton from '@/sections/hero/PlayButton.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import background from '@/assets/hero/background.png';
-import tabletUrl from '@/assets/hero/tablet.svg?url';
-import storefrontUrl from '@/assets/hero/storefront-direct-booking.svg?url';
-import phoneUrl from '@/assets/hero/calendar-phone.svg?url';
+import videoMp4Url from '@/assets/hero/hero-channels.mp4?url';
+import videoWebmUrl from '@/assets/hero/hero-channels.webm?url';
+import posterUrl from '@/assets/hero/hero-channels-poster.webp?url';
 
 interface Props {
   lang: Locale;
@@ -29,173 +27,51 @@ const hero = useTranslations(lang)('hero');
     />
   </div>
 
-  {/*
-    The marketplace screen and the calendar phone sit on the beach until a video replaces them.
-    Positions are the 1440 frame: stage is 1440×810. Each SVG includes its drop shadow, so the box is
-    shifted out from the device frame to keep the body on the Figma coordinates.
-  */}
   <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[90rem] lg:mt-[5.4375rem]">
     <div class="relative aspect-[1440/810] w-full" data-hero-stage>
-      <Image
-        src={background}
-        alt={hero.stageAlt}
-        width={1440}
-        height={810}
-        widths={[640, 960, 1440]}
-        sizes="(min-width: 90rem) 90rem, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="absolute inset-0 h-full w-full object-cover"
-      />
-      <div class="bg-canvas pointer-events-none absolute inset-x-0 -bottom-px h-[calc(47.407%+0.125rem)] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_90%,#000_100%)]"></div>
-      <object
-        type="image/svg+xml"
-        data={tabletUrl}
-        aria-hidden="true"
+      <video
+        poster={posterUrl}
+        muted
+        playsinline
+        preload="none"
         aria-label={hero.stageAlt}
-        tabindex="-1"
-        width="813"
-        height="555"
-        data-hero-piece
-        style="--i:0"
-        class="pointer-events-none absolute top-[17.16%] left-[7.644%] h-[68.457%] w-[56.458%] border-0"
-      ></object>
-      {/*
-        The booking page covers the tablet screen after the Book click.
-        The box is that screen (718×429 inside the 813×555 tablet) mapped onto the 1440×810 stage.
-      */}
-      <div
-        data-hero-piece
-        style="--i:0; border-radius: 2.222% / 3.721%"
-        class="pointer-events-none absolute top-[23.56%] left-[10.92%] h-[52.95%] w-[49.88%] overflow-hidden"
+        class="absolute inset-0 h-full w-full object-cover"
       >
-        <img
-          src={storefrontUrl}
-          alt=""
-          width="1440"
-          height="960"
-          data-hero-screen
-          class="h-full w-full bg-white object-contain opacity-0"
-        />
-      </div>
-      <img
-        src={phoneUrl}
-        alt=""
-        width="370"
-        height="677"
-        data-hero-piece
-        style="--i:1"
-        class="pointer-events-none absolute top-[10.123%] left-[62.403%] h-[83.58%] w-[25.66%]"
-      />
+        <source src={videoMp4Url} type="video/mp4" />
+        <source src={videoWebmUrl} type="video/webm" />
+      </video>
       <PlayButton
         label={hero.watch}
-        class="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 lg:top-[85.679%] lg:bottom-auto lg:left-[5.556%] lg:translate-x-0"
+        class="absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 lg:top-[85.679%] lg:bottom-auto lg:left-[5.556%] lg:translate-x-0"
       />
     </div>
   </div>
 </section>
 
-<style>
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-    [data-hero-stage].will-rise [data-hero-piece]:not(.is-settled) {
-      opacity: 0;
-      translate: 0 1.75rem;
-    }
-
-    [data-hero-stage].is-in [data-hero-piece] {
-      animation: hero-rise 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--i) * 90ms);
-    }
-
-    [data-hero-piece].is-settled {
-      animation: none;
-      opacity: 1;
-      translate: 0;
-    }
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      translate: 0 1.75rem;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-hero-screen].is-playing {
-      animation: hero-screen 3.2s linear forwards;
-    }
-  }
-
-  @keyframes hero-screen {
-    0%,
-    62% {
-      opacity: 0;
-    }
-
-    85%,
-    100% {
-      opacity: 1;
-    }
-  }
-</style>
-
 <script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktop = window.matchMedia('(min-width: 1024px)');
-
-  function arm(root: HTMLElement) {
-    if (root.dataset.armed || root.offsetHeight === 0 || !desktop.matches) return;
-    root.dataset.armed = '1';
-    if (reduceMotion.matches) return;
-
-    root.classList.add('will-rise');
-    root.addEventListener('animationend', (event) => {
-      const piece = event.target;
-      if (piece instanceof HTMLElement && piece.hasAttribute('data-hero-piece')) {
-        piece.classList.add('is-settled');
-      }
-    });
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        root.classList.add('is-in');
-        observer.disconnect();
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(root);
-  }
-
-  function armScreen(root: HTMLElement) {
-    const screen = root.querySelector<HTMLElement>('[data-hero-screen]');
-    const tablet = root.querySelector('object');
-    if (!screen || !tablet || screen.dataset.playing || root.offsetHeight === 0) return;
-    if (reduceMotion.matches) return;
-
-    const start = () => {
-      if (screen.dataset.playing) return;
-      screen.dataset.playing = '1';
-      screen.classList.add('is-playing');
-    };
-
-    if (tablet.contentDocument?.getElementById('book-press')) start();
-    else tablet.addEventListener('load', start, { once: true });
-  }
-
-  function armVisible() {
+  function armPlay() {
     document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach((root) => {
-      arm(root);
-      armScreen(root);
+      if (root.dataset.playArmed) return;
+      const video = root.querySelector('video');
+      const button = root.querySelector<HTMLButtonElement>('[data-hero-play]');
+      if (!video || !button) return;
+      root.dataset.playArmed = '1';
+      button.addEventListener('click', () => {
+        video
+          .play()
+          .then(() => {
+            button.hidden = true;
+          })
+          .catch(() => {
+            // Leave the button so the clip can be started again.
+          });
+      });
+      video.addEventListener('ended', () => {
+        button.hidden = false;
+      });
     });
   }
 
-  armVisible();
-  desktop.addEventListener('change', armVisible);
-  window.addEventListener('hg:lang', armVisible);
+  armPlay();
+  window.addEventListener('hg:lang', armPlay);
 </script>
