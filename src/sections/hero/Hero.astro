@@ -1,6 +1,5 @@
 ---
 import HeroTop from '@/components/hero/HeroTop.astro';
-import PlayButton from '@/sections/hero/PlayButton.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import videoMp4Url from '@/assets/hero/hero-channels.mp4?url';
@@ -28,7 +27,7 @@ const hero = useTranslations(lang)('hero');
   </div>
 
   <div class="bg-canvas relative mx-auto mt-8 w-full max-w-[90rem] lg:mt-[5.4375rem]">
-    <div class="relative aspect-[1440/810] w-full" data-hero-stage>
+    <div class="relative aspect-[1440/810] w-full overflow-hidden" data-hero-stage>
       <video
         poster={posterUrl}
         muted
@@ -40,38 +39,219 @@ const hero = useTranslations(lang)('hero');
         <source src={videoMp4Url} type="video/mp4" />
         <source src={videoWebmUrl} type="video/webm" />
       </video>
-      <PlayButton
-        label={hero.watch}
-        class="absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 lg:top-[85.679%] lg:bottom-auto lg:left-[5.556%] lg:translate-x-0"
-      />
+
+      <div class="hero-poster-overlay" data-hero-poster>
+        <img
+          src={posterUrl}
+          alt=""
+          width="1920"
+          height="1080"
+          loading="eager"
+          fetchpriority="high"
+          draggable="false"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="hero-poster-scrim" aria-hidden="true"></div>
+        <div class="hero-poster-copy mx-auto w-full max-w-[90rem] px-5 lg:px-20">
+          <p class="hero-poster-slogan">
+            <span class="block">{hero.posterLine1}</span>
+            <span class="block">{hero.posterLine2}</span>
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-hero-replay
+        hidden
+        class="absolute right-4 bottom-4 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-white/92 px-4 text-sm font-medium text-ink shadow-[0_0.5rem_1.5rem_rgb(59_52_46/0.14)] backdrop-blur-md transition hover:bg-white lg:right-7 lg:bottom-7"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.8 6.5A5.5 5.5 0 1 1 3.7 11"></path>
+          <polyline points="2.5 2.8 2.8 6.6 6.6 6.3"></polyline>
+        </svg>
+        {hero.replay}
+      </button>
     </div>
   </div>
 </section>
 
-<script>
-  function armPlay() {
-    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach((root) => {
-      if (root.dataset.playArmed) return;
-      const video = root.querySelector('video');
-      const button = root.querySelector<HTMLButtonElement>('[data-hero-play]');
-      if (!video || !button) return;
-      root.dataset.playArmed = '1';
-      button.addEventListener('click', () => {
-        video
-          .play()
-          .then(() => {
-            button.hidden = true;
-          })
-          .catch(() => {
-            // Leave the button so the clip can be started again.
-          });
-      });
-      video.addEventListener('ended', () => {
-        button.hidden = false;
-      });
-    });
+<style>
+  .hero-poster-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  armPlay();
-  window.addEventListener('hg:lang', armPlay);
+  .hero-poster-overlay.is-hidden {
+    opacity: 0;
+  }
+
+  .hero-poster-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(15 23 42 / 0.24) 0%,
+      rgb(15 23 42 / 0.1) 46%,
+      rgb(15 23 42 / 0) 76%
+    );
+  }
+
+  .hero-poster-copy {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(1.25rem, 4.2vw, 3.75rem);
+  }
+
+  .hero-poster-slogan {
+    max-width: 68.75rem;
+    font-size: clamp(2.15rem, 7.6vw, 7.25rem);
+    font-weight: 600;
+    line-height: 0.95;
+    color: #fff;
+    letter-spacing: -0.042em;
+    text-shadow: 0 4px 28px rgb(15 23 42 / 0.22);
+    transition:
+      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-poster-overlay.is-hidden .hero-poster-slogan {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function armScrollStage(root: HTMLElement) {
+    if (root.dataset.scrollArmed) return;
+    const video = root.querySelector('video');
+    const poster = root.querySelector<HTMLElement>('[data-hero-poster]');
+    const replayBtn = root.querySelector<HTMLButtonElement>('[data-hero-replay]');
+    if (!video || !poster || !replayBtn) return;
+    root.dataset.scrollArmed = '1';
+
+    let started = false;
+    let ended = false;
+    let preloaded = false;
+    let playingPending = false;
+    let raf = 0;
+
+    const getHeaderHeight = () => {
+      const header = document.querySelector<HTMLElement>('header');
+      return header ? header.getBoundingClientRect().height : 80;
+    };
+
+    const hidePoster = () => {
+      poster.classList.add('is-hidden');
+    };
+
+    video.addEventListener('playing', () => {
+      playingPending = false;
+      started = true;
+      hidePoster();
+    });
+
+    video.addEventListener('ended', () => {
+      ended = true;
+      replayBtn.hidden = false;
+    });
+
+    replayBtn.addEventListener('click', () => {
+      ended = false;
+      started = true;
+      replayBtn.hidden = true;
+      hidePoster();
+      video.currentTime = 0;
+      void video.play().catch(() => {
+        replayBtn.hidden = false;
+      });
+    });
+
+    const tryStart = () => {
+      if (playingPending || !video.paused || ended) return;
+      playingPending = true;
+      void video
+        .play()
+        .then(() => {
+          playingPending = false;
+          started = true;
+          hidePoster();
+        })
+        .catch(() => {
+          playingPending = false;
+        });
+    };
+
+    const evaluate = () => {
+      raf = 0;
+      if (reducedMotion.matches) return;
+      const rect = root.getBoundingClientRect();
+      if (rect.height === 0) return;
+
+      if (!preloaded && window.scrollY > 30) {
+        preloaded = true;
+        video.load();
+      }
+
+      const headerH = getHeaderHeight();
+      const availH = Math.max(200, window.innerHeight - headerH);
+      const visibleH = Math.max(
+        0,
+        Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerH),
+      );
+      const isFullyVisible =
+        rect.height <= availH
+          ? rect.top >= headerH - 16 && rect.bottom <= window.innerHeight + 16
+          : visibleH >= availH * 0.9;
+
+      if (!started) {
+        if (window.scrollY > 20 && isFullyVisible) {
+          tryStart();
+        }
+        return;
+      }
+
+      if (ended) return;
+
+      if (visibleH <= rect.height * 0.12 && !video.paused) {
+        video.pause();
+      } else if (visibleH >= rect.height * 0.5 && video.paused) {
+        tryStart();
+      }
+    };
+
+    const scheduleEvaluate = () => {
+      if (!raf) raf = window.requestAnimationFrame(evaluate);
+    };
+
+    window.addEventListener('scroll', scheduleEvaluate, { passive: true });
+    window.addEventListener('resize', scheduleEvaluate, { passive: true });
+    window.addEventListener('hg:lang', scheduleEvaluate);
+    reducedMotion.addEventListener('change', scheduleEvaluate);
+    scheduleEvaluate();
+  }
+
+  function armAll() {
+    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(armScrollStage);
+  }
+
+  armAll();
+  window.addEventListener('hg:lang', armAll);
 </script>
