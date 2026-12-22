@@ -169,7 +169,7 @@
   "channels": {
     "lines": [
       "Owner storefront / Booking",
-      "widget / Social links / QR codes /",
+      "widget / Advertising / QR codes /",
       "Agents & partners / HolidayGet",
       "Marketplace"
     ]
@@ -210,61 +210,90 @@
       {
         "id": "manage",
         "label": "Manage",
-        "title": "Your entire operation.\nOne simple place to manage.",
-        "body": "Create Experiences, manage bookings and control your daily operations — all from one app. Keep your availability, team and schedule perfectly in sync.",
-        "points": [
-          "Create and manage Experiences, from photos to pricing",
-          "Manage all bookings, guests and booking details",
-          "Planner calendar with availability and capacity management",
-          "Team management, roles and QR guest check-in"
+        "title": "Run the whole day from one calendar",
+        "body": "",
+        "points": [],
+        "features": [
+          { "title": "Experiences", "body": "Six categories, one guided setup." },
+          { "title": "Bookings", "body": "Create, edit and cancel in a few taps." },
+          {
+            "title": "Planner and availability",
+            "body": "Time slots, recurring schedules and capacity."
+          },
+          { "title": "Team and check-in", "body": "Roles for your team and QR check-in." }
         ]
       },
       {
         "id": "customers",
         "label": "Customers",
-        "title": "Turn every guest into a returning customer.",
-        "body": "Build lasting relationships with your customers. Keep track of booking history, understand guest behaviour and bring people back with targeted offers and direct communication.",
-        "points": [
-          "Customer profiles and complete booking history",
-          "Identify new and returning customers",
-          "Offers, promotions and repeat-booking campaigns",
-          "Direct customer communication and booking updates"
+        "title": "Keep every guest conversation in one place",
+        "body": "",
+        "points": [],
+        "features": [
+          { "title": "Message Center", "body": "Booking requests and chats in one inbox." },
+          { "title": "Confirmations and reminders", "body": "Sent on autopilot." },
+          {
+            "title": "Pricing and promotions",
+            "body": "Set prices and promotions for chosen periods."
+          },
+          { "title": "Guest history", "body": "See who booked what, and who comes back." }
         ]
       },
       {
         "id": "payments",
         "label": "Payments",
-        "title": "Get paid. Manage invoices.\nStay in control.",
-        "body": "Manage the entire payment process in one place — from online checkout to invoices, refunds and payouts. Keep your financial operations connected to every booking.",
-        "points": [
-          "Online payments and payment status tracking",
-          "Invoice creation, delivery and management",
-          "Full and partial refunds where supported",
-          "Payout history and payment integrations"
+        "title": "Get paid and keep the paperwork in order",
+        "body": "",
+        "points": [],
+        "features": [
+          {
+            "title": "Online payments",
+            "body": "Guests pay online; the status is linked to the booking."
+          },
+          { "title": "Invoices", "body": "Create an invoice from any booking." },
+          { "title": "Refunds and payouts", "body": "Tied to the booking and the payment." },
+          { "title": "On-site payments", "body": "Offline payment or payment via terminal." }
         ]
       },
       {
         "id": "insights",
         "label": "Insights",
-        "title": "Know what sells.\nUnderstand what drives your revenue.",
-        "body": "See how your business is performing and understand where your bookings and revenue come from. Turn real business data into better decisions with analytics and AI-powered insights.",
-        "points": [
-          "Booking sources and revenue attribution",
-          "Business and Experience performance analytics",
-          "Reports for bookings, revenue and customers",
-          "AI Business Assistant with insights and recommendations"
+        "title": "See what sells and where it comes from",
+        "body": "",
+        "points": [],
+        "features": [
+          {
+            "title": "Revenue and bookings",
+            "body": "Revenue, orders, average order and active agents."
+          },
+          { "title": "Booking sources", "body": "See which link or QR code pays off." },
+          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Ask your data",
+            "body": "The AI assistant answers questions about your business."
+          }
         ]
       },
       {
         "id": "marketplace",
         "label": "Marketplace",
-        "title": "Reach more travellers.\nGrow beyond your own channels.",
-        "body": "Publish your Experiences on the HolidayGet Marketplace and connect with travellers looking for things to do. Gain an additional sales channel while keeping track of every booking source.",
-        "points": [
-          "Publish Experiences to the HolidayGet Marketplace",
-          "Get discovered by travellers searching for Experiences",
-          "Receive and manage Marketplace bookings",
-          "Track Marketplace performance and revenue"
+        "title": "Add HolidayGet Marketplace as an extra channel",
+        "body": "",
+        "points": [],
+        "features": [
+          {
+            "title": "One availability",
+            "body": "Direct and Marketplace bookings share the same capacity."
+          },
+          {
+            "title": "Source in every booking",
+            "body": "Compare the Marketplace with your own channels."
+          },
+          { "title": "Traveler app and web", "body": "Guests find and book you from their phone." },
+          {
+            "title": "Direct sales stay yours",
+            "body": "The Marketplace is an extra channel, not a replacement."
+          }
         ]
       }
     ]

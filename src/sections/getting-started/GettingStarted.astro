@@ -25,7 +25,7 @@ function scopeSvg(svg: string, suffix: string) {
 const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
 ---
 
-<section id="getting-started" class="bg-canvas py-16 lg:py-24" data-steps>
+<section id="getting-started" class="overflow-x-clip bg-canvas py-16 lg:py-24" data-steps>
   <div class="mx-auto max-w-[90rem] px-5 lg:px-[5.25rem]">
     <h2
       class="max-w-[16ch] text-[2.5rem] leading-[0.95] font-semibold tracking-[-0.03em] text-ink lg:text-[4rem]"
@@ -33,9 +33,16 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     >
       {section.title}
     </h2>
-    <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
+    <ol
+      class="gs-track relative -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 scroll-pl-5 lg:mx-0 lg:mt-16 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0"
+      data-steps-track
+    >
       {section.steps.map((step, index) => (
-        <li data-step style={`--i:${index}`}>
+        <li
+          data-step
+          style={`--i:${index}`}
+          class="w-[80%] shrink-0 snap-start sm:w-[72%] lg:w-auto"
+        >
           <p
             class="text-center text-[3.5rem] leading-none font-medium lg:text-[4.5rem]"
             data-piece
@@ -62,6 +69,14 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     color: #e4e8e8;
   }
 
+  .gs-track {
+    scrollbar-width: none;
+  }
+
+  .gs-track::-webkit-scrollbar {
+    display: none;
+  }
+
   .gs-visual {
     display: block;
     width: 100%;
@@ -70,10 +85,16 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-steps] [data-reveal],
-    [data-steps] [data-piece] {
+    [data-steps] [data-reveal] {
       opacity: 0;
       translate: 0 1.125rem;
+    }
+
+    @media (min-width: 1024px) {
+      [data-steps] [data-piece] {
+        opacity: 0;
+        translate: 0 1.125rem;
+      }
     }
 
     [data-step].is-on [data-num] {
@@ -151,33 +172,16 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     }
 
     @media (max-width: 1023px) {
-      [data-steps].is-in [data-reveal],
-      [data-step].is-in [data-piece] {
+      [data-steps].is-in [data-reveal] {
         opacity: 1;
         translate: 0 0;
-      }
-
-      [data-steps].is-in [data-reveal],
-      [data-step].is-in [data-label],
-      [data-step].is-in [data-card] {
         transition:
           opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
           translate 500ms cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      [data-step].is-in [data-num] {
-        transition:
-          opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
-          translate 500ms cubic-bezier(0.22, 1, 0.36, 1),
-          color 400ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      [data-step].is-in [data-label] {
-        transition-delay: 140ms;
-      }
-
-      [data-step].is-in [data-card] {
-        transition-delay: 280ms;
+      [data-steps] [data-num] {
+        transition: color 400ms cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
 
@@ -357,6 +361,9 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 1024px)');
   const mockupLengths = [1700, 2700, 1800, 1200];
+  const mobileSettleMs = 400;
+  const mobileSlideMs = 480;
+  const cleanups = new WeakMap<HTMLElement, () => void>();
 
   function shown(element: HTMLElement) {
     return element.offsetHeight > 0;
@@ -385,6 +392,13 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     observer.observe(target);
   }
 
+  function stepScrollLeft(track: HTMLElement, step: HTMLElement) {
+    const padLeft = Number.parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const delta = step.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    return Math.min(Math.max(0, track.scrollLeft + delta - padLeft), maxScroll);
+  }
+
   function playDesktop(root: HTMLElement) {
     if (!desktop.matches) {
       playMobile(root);
@@ -409,35 +423,105 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
       return;
     }
     if (root.dataset.played === '1' || !shown(root)) return;
+    const track = root.querySelector<HTMLElement>('[data-steps-track]');
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
+    if (!track || steps.length === 0) return;
+
+    cleanups.get(root)?.();
     root.dataset.played = '1';
     root.classList.add('is-in');
-    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')];
-    const reveal = (step: HTMLElement, index: number) => {
-      if (!shown(root)) return;
-      if (index > 0) {
-        step.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
-      }
-      step.classList.add('is-in');
-      window.setTimeout(
-        () => {
-          if (shown(root)) step.classList.add('is-on');
-        },
-        index === 0 ? 0 : 780,
-      );
+
+    const timers: number[] = [];
+    let autoCancelled = false;
+
+    const clearTimers = () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.length = 0;
     };
-    steps.forEach((step, index) => {
-      if (index === 0) {
-        reveal(step, 0);
-        return;
+
+    const cancelAuto = () => {
+      if (autoCancelled) return;
+      autoCancelled = true;
+      clearTimers();
+    };
+
+    const trackObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const step = entry.target as HTMLElement;
+          step.classList.add('is-on');
+          trackObserver.unobserve(step);
+        });
+      },
+      { root: track, threshold: 0.55 },
+    );
+    steps.forEach((step) => trackObserver.observe(step));
+
+    const onPointerOrTouch = () => cancelAuto();
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        cancelAuto();
       }
-      window.setTimeout(() => reveal(step, index), index * 2200);
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const step = target?.closest<HTMLElement>('[data-step]');
+      if (!step) return;
+      const targetLeft = stepScrollLeft(track, step);
+      if (Math.abs(track.scrollLeft - targetLeft) <= 16) return;
+      cancelAuto();
+      track.scrollTo({
+        left: targetLeft,
+        behavior: reduce.matches ? 'auto' : 'smooth',
+      });
+      step.classList.add('is-on');
+    };
+
+    track.addEventListener('touchstart', onPointerOrTouch, { passive: true });
+    track.addEventListener('pointerdown', onPointerOrTouch, { passive: true });
+    track.addEventListener('wheel', onWheel, { passive: true });
+    track.addEventListener('click', onClick);
+
+    cleanups.set(root, () => {
+      cancelAuto();
+      trackObserver.disconnect();
+      track.removeEventListener('touchstart', onPointerOrTouch);
+      track.removeEventListener('pointerdown', onPointerOrTouch);
+      track.removeEventListener('wheel', onWheel);
+      track.removeEventListener('click', onClick);
     });
+
+    const runStep = (index: number) => {
+      const step = steps[index];
+      if (!step || !shown(root) || desktop.matches) return;
+      step.classList.add('is-on');
+      const nextIndex = index + 1;
+      const nextStep = steps[nextIndex];
+      if (!nextStep || autoCancelled) return;
+      const waitMs = (mockupLengths[index] ?? 1200) + mobileSettleMs;
+      const advanceTimer = window.setTimeout(() => {
+        if (autoCancelled || !shown(root) || desktop.matches) return;
+        track.scrollTo({
+          left: stepScrollLeft(track, nextStep),
+          behavior: reduce.matches ? 'auto' : 'smooth',
+        });
+        const playNextTimer = window.setTimeout(() => {
+          if (autoCancelled || !shown(root) || desktop.matches) return;
+          runStep(nextIndex);
+        }, mobileSlideMs);
+        timers.push(playNextTimer);
+      }, waitMs);
+      timers.push(advanceTimer);
+    };
+
+    runStep(0);
   }
 
   function arm(root: HTMLElement) {
     if (reduce.matches) {
       root.classList.add('is-in');
-      root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-in', 'is-on'));
+      root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-on'));
       return;
     }
 
@@ -447,7 +531,9 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
     }
 
     const heading = root.querySelector<HTMLElement>('[data-reveal]');
-    watch(heading ?? root, () => playMobile(root), 0.15);
+    const track = root.querySelector<HTMLElement>('[data-steps-track]');
+    watch(heading ?? root, () => root.classList.add('is-in'), 0.15);
+    watch(track ?? root, () => playMobile(root), 0.35);
   }
 
   const roots = [...document.querySelectorAll<HTMLElement>('[data-steps]')];
@@ -455,21 +541,41 @@ const visuals = sources.map((svg, index) => scopeSvg(svg, `${lang}-${index}`));
 
   desktop.addEventListener('change', () => {
     roots.forEach((root) => {
-      if (!shown(root) || reduce.matches || desktop.matches || root.dataset.played !== '1') return;
-      root.classList.add('is-in');
-      root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-in'));
+      cleanups.get(root)?.();
+      if (!shown(root) || reduce.matches) return;
+      if (desktop.matches) {
+        if (root.dataset.played === '1') {
+          root.classList.add('is-in');
+          root.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-on'));
+        } else if (inView(root, 0.2)) {
+          playDesktop(root);
+        }
+        return;
+      }
+      if (root.dataset.played !== '1') {
+        const heading = root.querySelector<HTMLElement>('[data-reveal]');
+        const track = root.querySelector<HTMLElement>('[data-steps-track]');
+        watch(heading ?? root, () => root.classList.add('is-in'), 0.15);
+        watch(track ?? root, () => playMobile(root), 0.35);
+      }
     });
   });
 
   window.addEventListener('hg:lang', () => {
     roots.forEach((root) => {
-      if (!shown(root) || reduce.matches) return;
+      if (!shown(root)) {
+        cleanups.get(root)?.();
+        return;
+      }
+      if (reduce.matches) return;
       if (desktop.matches) {
         if (inView(root, 0.2)) playDesktop(root);
         return;
       }
       const heading = root.querySelector<HTMLElement>('[data-reveal]');
-      if (heading && inView(heading, 0.15)) playMobile(root);
+      const track = root.querySelector<HTMLElement>('[data-steps-track]');
+      if (inView(heading ?? root, 0.15)) root.classList.add('is-in');
+      if (inView(track ?? root, 0.35)) playMobile(root);
     });
   });
 </script>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
+import { DEMO_VIDEOS } from '@/sections/ecosystem/demoVideos';
 import TabStage from '@/sections/ecosystem/islands/TabStage';
 
 export interface EcosystemFeature {
@@ -28,8 +29,13 @@ export default function EcosystemTabs({
 }) {
   const first = tabs[0]?.id ?? 'sell';
   const [value, setValue] = useState(first);
+  const [activeCue, setActiveCue] = useState<number | null>(DEMO_VIDEOS[first] ? 0 : null);
   const rootRef = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
+
+  useEffect(() => {
+    setActiveCue(DEMO_VIDEOS[value] ? 0 : null);
+  }, [value]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -43,7 +49,7 @@ export default function EcosystemTabs({
         return tabs[(index + 1) % tabs.length]?.id ?? current;
       });
     };
-    const id = window.setInterval(tick, 5000);
+    const id = window.setInterval(tick, 10500);
     return () => window.clearInterval(id);
   }, [tabs]);
 
@@ -103,23 +109,38 @@ export default function EcosystemTabs({
                   {(tab.features.length > 0
                     ? tab.features
                     : tab.points.map((point) => ({ title: point, body: '' }))
-                  ).map((feature) => (
-                    <li key={feature.title} className="flex items-start gap-3">
-                      <span className="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63]">
-                        ✓
-                      </span>
-                      <span className="min-w-0">
-                        <span className="text-ink block text-[1.125rem] leading-snug font-semibold">
-                          {feature.title}
+                  ).map((feature, idx) => {
+                    const hasSync = tab.id === value && activeCue !== null;
+                    const isActive = hasSync && activeCue === idx;
+                    return (
+                      <li
+                        key={feature.title}
+                        className={`flex items-start gap-3 transition-opacity duration-300 ${
+                          hasSync && !isActive ? 'opacity-65' : 'opacity-100'
+                        }`}
+                      >
+                        <span
+                          className={`grid size-[1.375rem] shrink-0 place-items-center rounded-full text-[0.6875rem] leading-none font-semibold transition-all duration-300 ${
+                            isActive
+                              ? 'scale-110 bg-[#1ab5c1] text-white shadow-[0_0_0_4px_rgba(26,181,193,0.18)]'
+                              : 'bg-[#d9f3f5] text-[#0f5a63]'
+                          }`}
+                        >
+                          ✓
                         </span>
-                        {feature.body ? (
-                          <span className="mt-1 block text-base leading-snug text-[#6a6158]">
-                            {feature.body}
+                        <span className="min-w-0">
+                          <span className="text-ink block text-[1.125rem] leading-snug font-semibold">
+                            {feature.title}
                           </span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
+                          {feature.body ? (
+                            <span className="mt-1 block text-base leading-snug text-[#6a6158]">
+                              {feature.body}
+                            </span>
+                          ) : null}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
                 {tab.learnMore ? (
                   <a
@@ -131,7 +152,7 @@ export default function EcosystemTabs({
                 ) : null}
               </div>
               <div className="min-h-[17.5rem] lg:min-h-0 lg:self-center" aria-hidden="true">
-                <TabStage id={tab.id} />
+                <TabStage id={tab.id} onCueChange={tab.id === value ? setActiveCue : undefined} />
               </div>
             </Tabs.Content>
           ))}

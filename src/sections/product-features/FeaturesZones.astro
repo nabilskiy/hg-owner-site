@@ -1,13 +1,8 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
-import sellUrl from '@/assets/product-features/sell.svg?url';
-import manageUrl from '@/assets/product-features/manage.svg?url';
-import customersUrl from '@/assets/product-features/customers.svg?url';
-import paymentsUrl from '@/assets/product-features/payments.svg?url';
-import insightsUrl from '@/assets/product-features/insights.svg?url';
-import marketplaceUrl from '@/assets/product-features/marketplace.svg?url';
-import assistantUrl from '@/assets/product-features/assistant.svg?url';
+import { DEMO_VIDEOS } from '@/sections/ecosystem/demoVideos';
+import placeholderUrl from '@/assets/replace-placeholder.webp?url';
 
 interface Props {
   lang: Locale;
@@ -15,22 +10,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = useTranslations(lang)('productFeatures');
-
-const visuals: Record<string, { src: string; width: number; height: number }> = {
-  sell: { src: sellUrl, width: 700, height: 574 },
-  manage: { src: manageUrl, width: 700, height: 599 },
-  customers: { src: customersUrl, width: 700, height: 614 },
-  payments: { src: paymentsUrl, width: 700, height: 619 },
-  insights: { src: insightsUrl, width: 700, height: 601 },
-  marketplace: { src: marketplaceUrl, width: 700, height: 560 },
-  assistant: { src: assistantUrl, width: 700, height: 593 },
-};
 ---
 
 {copy.zones.map((zone) => {
-  const visual = visuals[zone.id];
+  const demo = DEMO_VIDEOS[zone.id];
   return (
-    <section class="bg-canvas">
+    <section class="bg-canvas" data-feature-zone={demo ? zone.id : undefined}>
       <div class="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-8 lg:grid-cols-2 lg:gap-16 lg:px-[5rem] lg:py-10">
         <div class:list={[zone.visual === 'start' && 'lg:order-2']}>
           <p class="text-sm font-semibold tracking-[0.04em] text-ink">{zone.eyebrow}</p>
@@ -38,9 +23,15 @@ const visuals: Record<string, { src: string; width: number; height: number }> = 
             {zone.title}
           </h2>
           <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-            {zone.features.map((feature) => (
-              <li class="flex items-start gap-3">
-                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63]">
+            {zone.features.map((feature, idx) => (
+              <li
+                data-feature-item={demo ? idx : undefined}
+                class:list={[
+                  'group flex items-start gap-3 transition-opacity duration-300',
+                  demo && 'data-[dim=true]:opacity-65',
+                ]}
+              >
+                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63] transition-all duration-300 group-data-[active=true]:scale-110 group-data-[active=true]:bg-[#1ab5c1] group-data-[active=true]:text-white group-data-[active=true]:shadow-[0_0_0_4px_rgba(26,181,193,0.18)]">
                   ✓
                 </span>
                 <span class="min-w-0">
@@ -61,18 +52,89 @@ const visuals: Record<string, { src: string; width: number; height: number }> = 
             {copy.learnMore} <span aria-hidden="true">→</span>
           </a>
         </div>
-        {visual && (
+        {demo ? (
           <div class:list={['min-w-0', zone.visual === 'start' && 'lg:order-1']}>
-            <img
-              src={visual.src}
-              alt=""
-              width={visual.width}
-              height={visual.height}
-              class="h-auto w-full"
-            />
+            <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
+              <video
+                data-demo-video
+                data-cues={demo.cues.join(',')}
+                poster={demo.poster}
+                width="1080"
+                height="1080"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                class="block h-full w-full object-contain"
+              >
+                <source src={demo.webm} type="video/webm" />
+                <source src={demo.mp4} type="video/mp4" />
+              </video>
+            </div>
+          </div>
+        ) : (
+          <div class:list={['min-w-0', zone.visual === 'start' && 'lg:order-1']}>
+            <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
+              <img
+                src={placeholderUrl}
+                alt=""
+                width="554"
+                height="554"
+                class="absolute inset-0 h-full w-full object-contain"
+              />
+            </div>
           </div>
         )}
       </div>
     </section>
   );
 })}
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const zones = document.querySelectorAll<HTMLElement>('[data-feature-zone]');
+
+  if (!reduced && zones.length > 0) {
+    zones.forEach((zone) => {
+      const video = zone.querySelector<HTMLVideoElement>('[data-demo-video]');
+      if (!video) return;
+      const items = [...zone.querySelectorAll<HTMLElement>('[data-feature-item]')];
+      const cues = (video.dataset.cues ?? '')
+        .split(',')
+        .map((n) => Number(n))
+        .filter((n) => Number.isFinite(n));
+
+      let lastActive = -1;
+      const syncCue = () => {
+        if (cues.length === 0) return;
+        let active = 0;
+        for (let i = 0; i < cues.length; i += 1) {
+          if (video.currentTime >= cues[i]!) active = i;
+        }
+        if (active === lastActive) return;
+        lastActive = active;
+        items.forEach((item, idx) => {
+          item.dataset.active = idx === active ? 'true' : 'false';
+          item.dataset.dim = idx === active ? 'false' : 'true';
+        });
+      };
+
+      video.addEventListener('timeupdate', syncCue);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              syncCue();
+              void video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          }
+        },
+        { threshold: 0.25 },
+      );
+      observer.observe(video);
+    });
+  }
+</script>

@@ -1,12 +1,13 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import phoneLeftUrl from '@/assets/channels/phone-13.svg?url';
-import phoneLinksUrl from '@/assets/channels/phone-14.svg?url';
-import phoneQrUrl from '@/assets/channels/phone-16.svg?url';
-import qrCardUrl from '@/assets/channels/qr-card.svg?url';
-import posterUrl from '@/assets/channels/poster.svg?url';
-import tabletUrl from '@/assets/channels/tablet.svg?url';
+import ownerHubUrl from '@/assets/channels/owner-hub.webp?url';
+import storefrontUrl from '@/assets/channels/storefront.webp?url';
+import widgetUrl from '@/assets/channels/widget.webp?url';
+import advertisingUrl from '@/assets/channels/advertising.webp?url';
+import qrUrl from '@/assets/channels/qr.webp?url';
+import agentsUrl from '@/assets/channels/agents.webp?url';
+import marketplaceUrl from '@/assets/channels/marketplace.webp?url';
 
 interface Props {
   lang: Locale;
@@ -15,67 +16,104 @@ interface Props {
 const { lang } = Astro.props;
 const section = useTranslations(lang)('channels');
 
-const pieces = [
+const nodes = [
   {
-    id: 'booking',
-    src: phoneLeftUrl,
-    alt: 'Booking list on a phone',
-    width: 282,
-    height: 538,
-    from: 'left',
-    class: 'top-[18.53%] left-[-6.25%] z-10 w-[22.03%]',
+    id: 'storefront',
+    label: 'Storefront',
+    src: storefrontUrl,
+    alt: 'Owner storefront experience page',
+    width: 960,
+    height: 737,
+    aspect: 'aspect-[960/737]',
+    side: 'left',
+    row: 0,
+    pos: 'left-[8.52%] top-[2%] w-[19.38%]',
+    path: 'M 530 195 C 455 195, 435 133, 357 133',
+    hubDot: [530, 195] as const,
+    nodeDot: [357, 133] as const,
   },
   {
-    id: 'social',
-    src: phoneLinksUrl,
-    alt: 'A social post on a phone',
-    width: 294,
-    height: 538,
-    from: 'left',
-    class: 'top-[6.08%] left-[14.09%] z-20 w-[22.97%]',
+    id: 'widget',
+    label: 'Widget',
+    src: widgetUrl,
+    alt: 'Embedded booking widget on an operator website',
+    width: 960,
+    height: 747,
+    aspect: 'aspect-[960/747]',
+    side: 'left',
+    row: 1,
+    pos: 'left-[1.48%] top-[34%] w-[20.16%]',
+    path: 'M 530 330 C 420 330, 385 362, 277 362',
+    hubDot: [530, 330] as const,
+    nodeDot: [277, 362] as const,
   },
   {
-    id: 'instagram',
-    src: phoneQrUrl,
-    alt: 'An Instagram story on a phone',
-    width: 294,
-    height: 538,
-    from: 'up',
-    class: 'top-[25.31%] left-[35.36%] z-30 w-[22.97%]',
+    id: 'marketplace',
+    label: 'Marketplace',
+    src: marketplaceUrl,
+    alt: 'HolidayGet Marketplace tours and activities catalog',
+    width: 1024,
+    height: 685,
+    aspect: 'aspect-[1024/685]',
+    side: 'left',
+    row: 2,
+    pos: 'left-[7.5%] top-[68.5%] w-[21.41%]',
+    path: 'M 530 465 C 455 465, 440 595, 370 595',
+    hubDot: [530, 465] as const,
+    nodeDot: [370, 595] as const,
   },
   {
     id: 'qr',
-    src: qrCardUrl,
-    alt: 'A booking QR code card',
-    width: 258,
-    height: 258,
-    from: 'up',
-    class: 'top-[-2.13%] left-[36.77%] z-40 w-[20.16%]',
+    label: 'QR',
+    src: qrUrl,
+    alt: 'On-location kayak rental QR code sign',
+    width: 750,
+    height: 989,
+    aspect: 'aspect-[750/989]',
+    side: 'right',
+    row: 0,
+    pos: 'left-[68.44%] top-[4%] w-[14.22%]',
+    path: 'M 750 200 C 810 200, 825 172, 876 172',
+    hubDot: [750, 200] as const,
+    nodeDot: [876, 172] as const,
   },
   {
-    id: 'poster',
-    src: posterUrl,
-    alt: 'A printed poster with a booking QR code',
-    width: 416,
-    height: 553,
-    from: 'right',
-    class: 'top-[17.87%] left-[56.05%] z-[50] w-[32.5%]',
+    id: 'advertising',
+    label: 'Advertising',
+    src: advertisingUrl,
+    alt: 'Social and print advertising campaign creator',
+    width: 750,
+    height: 989,
+    aspect: 'aspect-[750/989]',
+    side: 'right',
+    row: 1,
+    pos: 'left-[84.53%] top-[30.5%] w-[14.53%]',
+    path: 'M 750 330 C 905 330, 960 360, 1082 360',
+    hubDot: [750, 330] as const,
+    nodeDot: [1082, 360] as const,
   },
   {
-    id: 'storefront',
-    src: tabletUrl,
-    alt: 'A storefront on a tablet',
-    width: 382,
-    height: 538,
-    from: 'right',
-    class: 'top-[6.08%] left-[76.46%] z-[60] w-[29.84%]',
+    id: 'agents',
+    label: 'Agents & Partners',
+    src: agentsUrl,
+    alt: 'Hotel partners and travel agencies booking counter display',
+    width: 750,
+    height: 989,
+    aspect: 'aspect-[750/989]',
+    side: 'right',
+    row: 2,
+    pos: 'left-[68.44%] top-[59.5%] w-[14.22%]',
+    path: 'M 750 465 C 810 465, 825 560, 876 560',
+    hubDot: [750, 465] as const,
+    nodeDot: [876, 560] as const,
   },
-];
+] as const;
 
-const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
+const wideNodes = [nodes[0], nodes[1], nodes[2]];
+const tallNodes = [nodes[3], nodes[4], nodes[5]];
 ---
 
-<section id="channels" class="bg-canvas overflow-hidden">
+<section id="channels" class="bg-canvas overflow-x-clip" data-channels-section>
   <div class="mx-auto max-w-[90rem] px-5 pt-16 lg:px-[5.25rem] lg:pt-24">
     <h2
       data-channels-title
@@ -99,50 +137,209 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
     </h2>
   </div>
 
-  <div class="channels-pan mt-8 overflow-x-auto pb-12 lg:hidden" data-channels-pan>
-    <div class="relative ml-[10%] aspect-[1280/689] w-[120%]">
-      {pieces.map((piece) => (
-        <button
-          type="button"
-          data-piece={piece.id}
-          data-from={piece.from}
-          class:list={['absolute block h-auto', pieceMotion, piece.class]}
+  <!-- Desktop Hub-and-Spoke (Left: 3 Wide, Right: 3 Vertical, Native Aspects) -->
+  <div class="mx-auto hidden max-w-[90rem] px-[5.25rem] pt-10 pb-24 lg:block">
+    <div class="hub-stage relative mx-auto aspect-[1280/700] w-full max-w-[80rem]" data-hub-stage>
+      <svg
+        class="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1280 700"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <circle
+          cx="640"
+          cy="335"
+          r="172"
+          fill="none"
+          stroke="rgba(12, 184, 203, 0.11)"
+          stroke-width="1.25"
+        ></circle>
+        <circle
+          cx="640"
+          cy="335"
+          r="245"
+          fill="none"
+          stroke="rgba(12, 184, 203, 0.07)"
+          stroke-width="1.25"
+          stroke-dasharray="4 8"
+        ></circle>
+
+        {nodes.map((node) => (
+          <g class="hub-spoke" data-spoke={node.id} data-spoke-row={node.row}>
+            <path d={node.path} class="hub-line-base"></path>
+            <path d={node.path} class="hub-line-active" data-draw-path></path>
+            <circle cx={node.hubDot[0]} cy={node.hubDot[1]} r="4" class="hub-dot-origin"></circle>
+            <circle
+              cx={node.nodeDot[0]}
+              cy={node.nodeDot[1]}
+              r="5"
+              class="hub-dot-end"
+              data-end-dot
+            ></circle>
+            <circle r="4.5" class="hub-orb" data-orb></circle>
+          </g>
+        ))}
+      </svg>
+
+      <!-- Center Hub: Owner App -->
+      <div
+        class="hub-phone-wrap pointer-events-none absolute top-[13.57%] left-[41.41%] z-20 h-[67.14%] w-[17.19%]"
+        data-hub-phone
+      >
+        <div class="hub-ambient" aria-hidden="true"></div>
+        <div class="hub-phone-frame relative h-full w-full">
+          <div class="hub-phone-screen relative h-full w-full overflow-hidden bg-white">
+            <div class="hub-phone-island" aria-hidden="true"></div>
+            <img
+              src={ownerHubUrl}
+              alt="HolidayGet Owner App home screen"
+              width="480"
+              height="1039"
+              loading="lazy"
+              decoding="async"
+              class="block h-full w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-badge pointer-events-none absolute top-[84.5%] left-1/2 z-20 -translate-x-1/2">
+        <span class="hub-badge-dot" aria-hidden="true"></span>
+        <span>Owner App · Create once</span>
+      </div>
+
+      <!-- 6 Channel Cards (Native Aspect Ratios) -->
+      {nodes.map((node) => (
+        <div
+          class:list={['hub-node-wrap absolute z-10', node.pos]}
+          data-node-wrap={node.id}
+          data-node-side={node.side}
+          data-node-row={node.row}
         >
-          <img
-            src={piece.src}
-            alt={piece.alt}
-            width={piece.width}
-            height={piece.height}
-            class="h-auto w-full"
-          />
-        </button>
+          <button
+            type="button"
+            class="hub-card-btn relative block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+            data-hub-node={node.id}
+          >
+            <span class="hub-card-label mb-1.5 block">{node.label}</span>
+            <span class:list={['hub-card-frame relative block w-full', node.aspect]}>
+              <img
+                src={node.src}
+                alt={node.alt}
+                width={node.width}
+                height={node.height}
+                loading="lazy"
+                decoding="async"
+                class="block h-full w-full rounded-[0.875rem] object-contain"
+              />
+              <span class="hub-node-glow" aria-hidden="true"></span>
+            </span>
+          </button>
+        </div>
       ))}
     </div>
   </div>
 
-  <div class="relative mx-auto hidden aspect-[1280/689] w-full max-w-[80rem] lg:block">
-    {pieces.map((piece) => (
-      <button
-        type="button"
-        data-piece={piece.id}
-        data-from={piece.from}
-        class:list={['absolute block h-auto', pieceMotion, piece.class]}
+  <!-- Mobile & Tablet Vertical Hub-and-Spoke (2-Column Staggered Native Aspects) -->
+  <div class="mx-auto max-w-[90rem] px-5 pt-10 pb-16 lg:hidden">
+    <div class="flex flex-col items-center">
+      <div class="hub-phone-frame relative aspect-[480/1039] w-[11rem]">
+        <div class="hub-phone-screen relative h-full w-full overflow-hidden bg-white">
+          <div class="hub-phone-island hub-phone-island-sm" aria-hidden="true"></div>
+          <img
+            src={ownerHubUrl}
+            alt="HolidayGet Owner App home screen"
+            width="480"
+            height="1039"
+            loading="lazy"
+            decoding="async"
+            class="block h-full w-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <div class="hub-badge mt-4">
+        <span class="hub-badge-dot" aria-hidden="true"></span>
+        <span>Owner App · Create once</span>
+      </div>
+
+      <svg
+        class="mx-auto block h-14 w-full max-w-[22.5rem]"
+        viewBox="0 0 360 56"
+        aria-hidden="true"
+        data-mobile-tree
       >
-        <img
-          src={piece.src}
-          alt={piece.alt}
-          width={piece.width}
-          height={piece.height}
-          class="h-auto w-full"
-        />
-      </button>
-    ))}
+        <path d="M 180 0 C 180 28, 90 24, 90 56" class="hub-line-base"></path>
+        <path d="M 180 0 L 180 56" class="hub-line-base"></path>
+        <path d="M 180 0 C 180 28, 270 24, 270 56" class="hub-line-base"></path>
+        <path d="M 180 0 C 180 28, 90 24, 90 56" class="hub-line-active" data-tree-path></path>
+        <path d="M 180 0 L 180 56" class="hub-line-active" data-tree-path></path>
+        <path d="M 180 0 C 180 28, 270 24, 270 56" class="hub-line-active" data-tree-path></path>
+        <circle cx="90" cy="54" r="3.5" class="hub-dot-end"></circle>
+        <circle cx="180" cy="54" r="3.5" class="hub-dot-end"></circle>
+        <circle cx="270" cy="54" r="3.5" class="hub-dot-end"></circle>
+      </svg>
+    </div>
+
+    <div class="mt-2 grid grid-cols-2 items-start gap-3.5 sm:grid-cols-3 sm:gap-4">
+      {wideNodes.map((node, idx) => (
+        <button
+          type="button"
+          class:list={[
+            'hub-mobile-card relative block cursor-pointer border-0 bg-transparent p-0 text-left',
+            idx === 2 ? 'col-span-2 mx-auto w-[72%] sm:col-span-1 sm:w-full' : 'w-full',
+          ]}
+          data-hub-node={node.id}
+        >
+          <span class="hub-card-label mb-1.5 block">{node.label}</span>
+          <span class:list={['hub-card-frame relative block w-full', node.aspect]}>
+            <img
+              src={node.src}
+              alt={node.alt}
+              width={node.width}
+              height={node.height}
+              loading="lazy"
+              decoding="async"
+              class="block h-full w-full rounded-[0.875rem] object-contain"
+            />
+            <span class="hub-node-glow" aria-hidden="true"></span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-5 grid grid-cols-3 items-start gap-2.5 sm:gap-4">
+      {tallNodes.map((node) => (
+        <button
+          type="button"
+          class="hub-mobile-card relative block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
+          data-hub-node={node.id}
+        >
+          <span class="hub-card-label mb-1.5 block text-[0.75rem] leading-tight whitespace-normal sm:text-[0.875rem] sm:whitespace-nowrap">
+            {node.label}
+          </span>
+          <span class:list={['hub-card-frame relative block w-full', node.aspect]}>
+            <img
+              src={node.src}
+              alt={node.alt}
+              width={node.width}
+              height={node.height}
+              loading="lazy"
+              decoding="async"
+              class="block h-full w-full rounded-[0.875rem] object-contain"
+            />
+            <span class="hub-node-glow" aria-hidden="true"></span>
+          </span>
+        </button>
+      ))}
+    </div>
   </div>
 </section>
 
 <style>
   :global(#channels [data-letter]) {
     color: #b9c9cb;
+    transition: color 220ms ease;
   }
 
   :global(#channels [data-letter].is-on) {
@@ -152,54 +349,260 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
   @media (prefers-reduced-motion: reduce) {
     :global(#channels [data-letter]) {
       color: #3b342e;
+      transition: none;
     }
   }
 
-  .channels-pan {
-    scrollbar-width: none;
+  .hub-ambient {
+    position: absolute;
+    inset: -16%;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(12, 184, 203, 0.16) 0%, rgba(12, 184, 203, 0) 68%);
+    pointer-events: none;
   }
 
-  .channels-pan::-webkit-scrollbar {
-    display: none;
+  .hub-phone-frame {
+    padding: 0.375rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(148deg, #ffffff 0%, #eef2f6 44%, #dce3ec 100%);
+    box-shadow:
+      0 28px 56px -18px rgba(15, 23, 42, 0.28),
+      0 10px 22px -10px rgba(15, 23, 42, 0.14),
+      0 0 0 1px rgba(15, 23, 42, 0.12),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+      inset 0 -1.5px 2px rgba(148, 163, 184, 0.42);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    #channels [data-piece] {
-      opacity: 0;
-      transition:
-        translate 800ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-        scale 500ms cubic-bezier(0.4, 0, 0.2, 1),
-        filter 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  .hub-phone-screen {
+    border-radius: 1.375rem;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+  }
+
+  @media (min-width: 1024px) {
+    .hub-phone-frame {
+      padding: 0.4375rem;
+      border-radius: 2rem;
     }
 
-    #channels [data-piece][data-from='left'] {
-      translate: -42% 10%;
-    }
-
-    #channels [data-piece][data-from='right'] {
-      translate: 42% 10%;
-    }
-
-    #channels [data-piece][data-from='up'] {
-      translate: 0 -40%;
-    }
-
-    #channels.is-in [data-piece] {
-      opacity: 1;
-      translate: 0 0;
+    .hub-phone-screen {
+      border-radius: 1.625rem;
     }
   }
 
-  #channels [data-piece]:is(:hover, :focus-visible) {
-    z-index: 70;
-    scale: 1.06;
-    filter: drop-shadow(0 1.125rem 1.75rem rgb(59 52 46 / 0.22));
+  .hub-phone-island {
+    position: absolute;
+    top: 0.4375rem;
+    left: 50%;
+    z-index: 2;
+    width: 32%;
+    height: 0.875rem;
+    border-radius: 999px;
+    background: #0f172a;
+    translate: -50% 0;
+  }
+
+  .hub-phone-island-sm {
+    top: 0.375rem;
+    height: 0.75rem;
+  }
+
+  .hub-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.9375rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow:
+      0 10px 26px -14px rgba(15, 23, 42, 0.24),
+      0 0 0 1px rgba(15, 23, 42, 0.08);
+  }
+
+  .hub-badge-dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: #0cb8cb;
+    box-shadow: 0 0 0 3px rgba(12, 184, 203, 0.2);
+  }
+
+  .hub-spoke {
+    transition: opacity 240ms ease;
+  }
+
+  .hub-line-base {
+    fill: none;
+    stroke: rgba(59, 52, 46, 0.14);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .hub-line-active {
+    fill: none;
+    stroke: #0cb8cb;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition:
+      stroke-width 240ms ease,
+      filter 240ms ease;
+  }
+
+  .hub-dot-origin {
+    fill: #0cb8cb;
+    stroke: #ffffff;
+    stroke-width: 2;
+  }
+
+  .hub-dot-end {
+    fill: #ffffff;
+    stroke: #0cb8cb;
+    stroke-width: 2;
+    transition:
+      fill 240ms ease,
+      r 240ms ease;
+  }
+
+  .hub-orb {
+    fill: #ffffff;
+    stroke: #08a3b5;
+    stroke-width: 2.5;
+    opacity: 0;
+  }
+
+  [data-hub-stage][data-has-active='1'] .hub-spoke {
+    opacity: 0.2;
+  }
+
+  [data-hub-stage][data-has-active='1'] .hub-spoke.is-active {
+    opacity: 1;
+  }
+
+  .hub-spoke.is-active .hub-line-active {
+    stroke-width: 3;
+    filter: drop-shadow(0 0 5px rgba(12, 184, 203, 0.55));
+  }
+
+  .hub-spoke.is-active .hub-dot-end {
+    fill: #0cb8cb;
+  }
+
+  .hub-node-wrap {
+    will-change: transform, opacity;
+  }
+
+  .hub-node-wrap:has(.hub-card-btn.is-active) {
+    z-index: 35;
+  }
+
+  .hub-card-label {
+    font-size: 0.875rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1024px) {
+    .hub-card-label {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .hub-card-frame {
+    border-radius: 0.875rem;
+    background: #ffffff;
+    box-shadow:
+      0 16px 34px -16px rgba(15, 23, 42, 0.28),
+      0 4px 12px -6px rgba(15, 23, 42, 0.14),
+      0 0 0 1.5px rgba(15, 23, 42, 0.34);
+    transition: box-shadow 260ms ease;
+  }
+
+  .hub-card-btn {
+    transform-origin: 50% 50%;
+    transition:
+      translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease;
+  }
+
+  .hub-node-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: 1rem;
+    border: 2.5px solid #0cb8cb;
+    background: rgba(11, 192, 212, 0.04);
+    box-shadow:
+      0 0 0 3px rgba(20, 197, 216, 0.22),
+      0 0 22px 3px rgba(20, 197, 216, 0.34),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .hub-mobile-card {
+    transition:
+      scale 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease;
+  }
+
+  [data-hub-stage][data-has-active='1'] .hub-card-btn {
+    opacity: 0.58;
+  }
+
+  [data-hub-stage][data-has-active='1'] .hub-card-btn.is-active,
+  .hub-card-btn.is-active {
+    opacity: 1;
+    translate: 0 -0.25rem;
+    scale: 1.07;
+  }
+
+  .hub-card-btn.is-active .hub-card-frame {
+    box-shadow:
+      0 26px 52px -16px rgba(15, 23, 42, 0.36),
+      0 8px 20px -8px rgba(15, 23, 42, 0.18),
+      0 0 0 1.5px rgba(12, 184, 203, 0.2);
+  }
+
+  .hub-card-btn.is-active .hub-node-glow,
+  .hub-mobile-card.is-active .hub-node-glow {
+    opacity: 1;
+  }
+
+  .hub-mobile-card.is-active {
+    scale: 1.02;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-spoke,
+    .hub-line-active,
+    .hub-dot-end,
+    .hub-card-frame,
+    .hub-card-btn,
+    .hub-node-glow,
+    .hub-mobile-card {
+      transition: none;
+    }
   }
 </style>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function clamp(v: number, min: number, max: number) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function easeOutCubic(t: number) {
+    return 1 - Math.pow(1 - t, 3);
+  }
 
   function split(heading: HTMLElement) {
     if (heading.dataset.split === '1') return;
@@ -245,45 +648,178 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
     split(heading);
     if (heading.dataset.bound === '1') return;
     heading.dataset.bound = '1';
-    const update = () => {
-      if (section.offsetHeight === 0) return;
-      paint(heading);
+
+    const stage = section.querySelector<HTMLElement>('[data-hub-stage]');
+    const phoneEl = section.querySelector<HTMLElement>('[data-hub-phone]');
+    const spokeGroups = [...section.querySelectorAll<SVGGElement>('[data-spoke]')];
+    const nodeWraps = [...section.querySelectorAll<HTMLElement>('[data-node-wrap]')];
+    const allNodes = [...section.querySelectorAll<HTMLElement>('[data-hub-node]')];
+    const mobileTree = section.querySelector<SVGSVGElement>('[data-mobile-tree]');
+    const mobilePaths = mobileTree
+      ? [...mobileTree.querySelectorAll<SVGPathElement>('[data-tree-path]')]
+      : [];
+
+    const spokeData = spokeGroups.map((group) => {
+      const id = group.dataset.spoke ?? '';
+      const row = Number(group.dataset.spokeRow ?? 0);
+      const drawPath = group.querySelector<SVGPathElement>('[data-draw-path]');
+      const orb = group.querySelector<SVGCircleElement>('[data-orb]');
+      const endDot = group.querySelector<SVGCircleElement>('[data-end-dot]');
+      const len = drawPath ? drawPath.getTotalLength() : 0;
+      if (drawPath) {
+        drawPath.style.strokeDasharray = String(len);
+        drawPath.style.strokeDashoffset = String(len);
+      }
+      const wrap = nodeWraps.find((w) => w.dataset.nodeWrap === id) ?? null;
+      const side = wrap?.dataset.nodeSide ?? 'left';
+      return { id, row, drawPath, orb, endDot, len, wrap, side };
+    });
+
+    const mobilePathData = mobilePaths.map((path) => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+      return { path, len };
+    });
+
+    let activeId: string | null = null;
+    const setActive = (id: string | null) => {
+      activeId = id;
+      if (stage) {
+        if (id) {
+          stage.dataset.hasActive = '1';
+        } else {
+          delete stage.dataset.hasActive;
+        }
+      }
+      spokeGroups.forEach((g) => g.classList.toggle('is-active', g.dataset.spoke === id));
+      allNodes.forEach((n) => n.classList.toggle('is-active', n.dataset.hubNode === id));
     };
-    const centre = () => {
-      const pan = section.querySelector<HTMLElement>('[data-channels-pan]');
-      if (!pan || pan.scrollWidth <= pan.clientWidth + 1) return;
-      pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
-    };
-    const arrive = () => {
-      if (reduceMotion.matches) {
-        section.classList.add('is-in');
+
+    allNodes.forEach((node) => {
+      const id = node.dataset.hubNode ?? '';
+      if (!id) return;
+      if (node.classList.contains('hub-mobile-card')) {
+        node.addEventListener('click', () => {
+          setActive(activeId === id ? null : id);
+        });
         return;
       }
-      if (section.offsetHeight === 0 || section.dataset.arrived === '1') return;
-      section.dataset.arrived = '1';
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (section.offsetHeight === 0 || !entries.some((entry) => entry.isIntersecting)) return;
-          section.classList.add('is-in');
-          observer.disconnect();
-        },
-        { threshold: 0.35 },
-      );
-      observer.observe(section);
+      node.addEventListener('mouseenter', () => setActive(id));
+      node.addEventListener('mouseleave', () => setActive(null));
+      node.addEventListener('focus', () => setActive(id));
+      node.addEventListener('blur', () => setActive(null));
+    });
+
+    let rafId = 0;
+
+    const renderHub = () => {
+      if (section.offsetHeight === 0) return;
+
+      if (reduceMotion.matches) {
+        if (phoneEl) {
+          phoneEl.style.opacity = '1';
+          phoneEl.style.transform = '';
+        }
+        spokeData.forEach((s) => {
+          if (s.drawPath) s.drawPath.style.strokeDashoffset = '0';
+          if (s.orb) s.orb.style.opacity = '0';
+          if (s.endDot) s.endDot.style.opacity = '1';
+          if (s.wrap) {
+            s.wrap.style.opacity = '1';
+            s.wrap.style.transform = '';
+          }
+        });
+        mobilePathData.forEach(({ path }) => {
+          path.style.strokeDashoffset = '0';
+        });
+        return;
+      }
+
+      if (stage && stage.offsetHeight > 0) {
+        const rect = stage.getBoundingClientRect();
+        const raw = clamp(
+          (window.innerHeight * 0.85 - rect.top) / (window.innerHeight * 0.58),
+          0,
+          1,
+        );
+
+        if (phoneEl) {
+          const phoneP = easeOutCubic(clamp(raw / 0.3, 0, 1));
+          phoneEl.style.opacity = (0.4 + 0.6 * phoneP).toFixed(3);
+          phoneEl.style.transform =
+            phoneP >= 0.999 ? '' : `scale(${(0.95 + 0.05 * phoneP).toFixed(4)})`;
+        }
+
+        spokeData.forEach((s) => {
+          const stagger = s.row * 0.08;
+          const p = easeOutCubic(clamp((raw - stagger) / 0.58, 0, 1));
+
+          if (s.drawPath) {
+            s.drawPath.style.strokeDashoffset = (s.len * (1 - p)).toFixed(2);
+          }
+
+          if (s.orb && s.drawPath) {
+            if (p > 0.02 && p < 0.99) {
+              const pt = s.drawPath.getPointAtLength(p * s.len);
+              s.orb.setAttribute('cx', pt.x.toFixed(1));
+              s.orb.setAttribute('cy', pt.y.toFixed(1));
+              s.orb.style.opacity = '1';
+            } else {
+              s.orb.style.opacity = '0';
+            }
+          }
+
+          if (s.endDot) {
+            s.endDot.style.opacity = p > 0.9 ? '1' : String(clamp((p - 0.65) / 0.25, 0, 1));
+          }
+
+          if (s.wrap) {
+            const np = easeOutCubic(clamp((p - 0.5) / 0.5, 0, 1));
+            s.wrap.style.opacity = np.toFixed(3);
+            if (np >= 0.999) {
+              s.wrap.style.transform = '';
+            } else {
+              const dir = s.side === 'left' ? -18 : 18;
+              s.wrap.style.transform = `translate3d(${(dir * (1 - np)).toFixed(2)}px, 0, 0)`;
+            }
+          }
+        });
+      }
+
+      if (mobileTree && mobileTree.getBoundingClientRect().height > 0) {
+        const trect = mobileTree.getBoundingClientRect();
+        const mp = easeOutCubic(
+          clamp((window.innerHeight * 0.88 - trect.top) / (window.innerHeight * 0.43), 0, 1),
+        );
+        mobilePathData.forEach(({ path, len }) => {
+          path.style.strokeDashoffset = (len * (1 - mp)).toFixed(2);
+        });
+      }
     };
-    update();
-    centre();
-    arrive();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener(
-      'resize',
-      () => {
-        update();
-        centre();
-      },
-      { passive: true },
-    );
-    reduceMotion.addEventListener('change', update);
+
+    const scheduleRender = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (section.offsetHeight === 0) return;
+        paint(heading);
+        renderHub();
+      });
+    };
+
+    const refresh = () => {
+      if (section.offsetHeight === 0) return;
+      paint(heading);
+      renderHub();
+    };
+
+    (section as HTMLElement & { __refreshChannels?: () => void }).__refreshChannels = refresh;
+
+    refresh();
+    window.addEventListener('scroll', scheduleRender, { passive: true });
+    window.addEventListener('resize', refresh, { passive: true });
+    reduceMotion.addEventListener('change', refresh);
   }
 
   function arm() {
@@ -293,28 +829,9 @@ const pieceMotion = 'origin-center cursor-pointer border-0 bg-transparent p-0';
   arm();
   window.addEventListener('hg:lang', () => {
     document.querySelectorAll<HTMLElement>('#channels').forEach((section) => {
-      if (section.offsetHeight === 0) return;
-      const heading = section.querySelector<HTMLElement>('[data-channels-title]');
-      if (heading) paint(heading);
-      const pan = section.querySelector<HTMLElement>('[data-channels-pan]');
-      if (pan && pan.scrollWidth > pan.clientWidth + 1) {
-        pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
-      }
-      if (reduceMotion.matches) {
-        section.classList.add('is-in');
-        return;
-      }
-      if (section.classList.contains('is-in') || section.dataset.arrived === '1') return;
-      section.dataset.arrived = '1';
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (section.offsetHeight === 0 || !entries.some((entry) => entry.isIntersecting)) return;
-          section.classList.add('is-in');
-          observer.disconnect();
-        },
-        { threshold: 0.35 },
-      );
-      observer.observe(section);
+      const refresh = (section as HTMLElement & { __refreshChannels?: () => void })
+        .__refreshChannels;
+      if (refresh) refresh();
     });
   });
 </script>

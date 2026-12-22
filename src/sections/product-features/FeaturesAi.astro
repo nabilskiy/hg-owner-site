@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import aiUrl from '@/assets/product-features/ai.svg?url';
+import placeholderUrl from '@/assets/replace-placeholder.webp?url';
 
 interface Props {
   lang: Locale;
@@ -29,6 +29,14 @@ const copy = useTranslations(lang)('productFeatures');
         ))}
       </ul>
     </div>
-    <img src={aiUrl} alt="" width="700" height="560" class="h-auto w-full" />
+    <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
+      <img
+        src={placeholderUrl}
+        alt=""
+        width="554"
+        height="554"
+        class="absolute inset-0 h-full w-full object-contain"
+      />
+    </div>
   </div>
 </section>
