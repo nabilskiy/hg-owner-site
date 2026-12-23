@@ -7,10 +7,12 @@ import '@fontsource/outfit/latin-ext-500.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-ext-600.css';
 import outfit500 from '@fontsource/outfit/files/outfit-latin-500-normal.woff2?url';
-import CookieSettings from '@/islands/CookieSettings';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
 import { siteName } from '@/config/site';
-import { locales, type Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { localizedPath, stripLocalePrefix, useTranslations } from '@/i18n/utils';
+import CookieSettings, { type ConsentCopy } from '@/islands/CookieSettings';
 import {
   absoluteUrl,
   faqPageJsonLd,
@@ -19,52 +21,44 @@ import {
   type FaqItem,
 } from '@/lib/seo';
 
-interface ConsentCopy {
-  title: string;
-  description: string;
-  acceptAll: string;
-  reject: string;
-  manage: string;
-  save: string;
-  necessary: string;
-  analytics: string;
-}
-
 interface Props {
   lang: Locale;
   title: string;
   description: string;
   faqItems?: readonly FaqItem[];
   canonicalPath?: string;
-  localeTitles?: Partial<Record<Locale, string>>;
+  preloadImage?: { href: string; type?: string };
+  showChrome?: boolean;
 }
 
-const { lang, title, description, faqItems = [], canonicalPath, localeTitles = {} } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  faqItems = [],
+  canonicalPath,
+  preloadImage,
+  showChrome = true,
+} = Astro.props;
 const t = useTranslations(lang);
 const common = t('common');
+const footer = t('footer');
 
-function consentCopy(locale: Locale): ConsentCopy {
-  const messages = useTranslations(locale);
-  const commonCopy = messages('common');
-  const footerCopy = messages('footer');
-  return {
-    title: commonCopy.consentTitle,
-    description: commonCopy.consentDescription,
-    acceptAll: commonCopy.consentAccept,
-    reject: commonCopy.consentReject,
-    manage: footerCopy.cookieSettings,
-    save: commonCopy.consentSave,
-    necessary: commonCopy.consentNecessary,
-    analytics: commonCopy.consentAnalytics,
-  };
-}
+const consent: ConsentCopy = {
+  title: common.consentTitle,
+  description: common.consentDescription,
+  acceptAll: common.consentAccept,
+  reject: common.consentReject,
+  manage: footer.cookieSettings,
+  save: common.consentSave,
+  necessary: common.consentNecessary,
+  analytics: common.consentAnalytics,
+};
 
-const consent = Object.fromEntries(
-  locales.map((locale) => [locale, consentCopy(locale)]),
-) as Record<Locale, ConsentCopy>;
 const site = Astro.site ?? new URL('http://localhost:4321');
-const canonical = absoluteUrl(site, canonicalPath ?? Astro.url.pathname);
-const alternates = localeAlternates(site);
+const basePath = stripLocalePrefix(canonicalPath ?? Astro.url.pathname);
+const canonical = absoluteUrl(site, localizedPath(lang, basePath));
+const alternates = localeAlternates(site, basePath);
 const documentTitle = `${title} · ${siteName}`;
 const faqLd = faqPageJsonLd(faqItems);
 const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
@@ -74,48 +68,14 @@ const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline define:vars={{ localeTitles }}>
-      (function () {
-        const supported = { en: true, hr: true };
-        const parts = location.pathname.split('/').filter(Boolean);
-        const segment = parts[0] || '';
-        let lang = 'en';
-        try {
-          const saved = localStorage.getItem('hg-lang');
-          if (saved && supported[saved]) lang = saved;
-        } catch {
-          /* storage can be blocked */
+    <script is:inline>
+      document.documentElement.dataset.revealReady = '1';
+      window.setTimeout(function () {
+        if (document.documentElement.dataset.revealStarted !== '1') {
+          delete document.documentElement.dataset.revealReady;
         }
-        if (supported[segment]) {
-          lang = segment;
-          try {
-            localStorage.setItem('hg-lang', segment);
-          } catch {
-            /* storage can be blocked */
-          }
-          const rest = parts.slice(1).join('/');
-          const nextPath = rest ? '/' + rest : '/';
-          if (location.pathname !== nextPath) {
-            history.replaceState(null, '', nextPath + location.search + location.hash);
-          }
-        }
-        document.documentElement.lang = lang;
-        document.documentElement.dataset.lang = lang;
-        if (localeTitles && localeTitles[lang]) document.title = localeTitles[lang];
-      })();
+      }, 3000);
     </script>
-    <style is:inline>
-      html:not([data-lang='hr']) [data-locale='hr'] {
-        display: none !important;
-      }
-      html[data-lang='hr'] [data-locale='en'] {
-        display: none !important;
-      }
-      html,
-      body {
-        background: #f6f6f4;
-      }
-    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
@@ -131,85 +91,39 @@ const ogLocale = lang === 'hr' ? 'hr_HR' : 'en_US';
     <meta property="og:locale:alternate" content={lang === 'hr' ? 'en_US' : 'hr_HR'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={outfit500} as="font" type="font/woff2" crossorigin />
+    {preloadImage ? (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.href}
+        type={preloadImage.type}
+        fetchpriority="high"
+      />
+    ) : null}
     <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd(site))} />
     {faqLd ? <script type="application/ld+json" set:html={JSON.stringify(faqLd)} /> : null}
   </head>
-  <body class="font-sans text-navy">
+  <body class="bg-canvas font-sans text-navy">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3"
     >
       {common.skipToContent}
     </a>
-    <slot name="header" />
+    {showChrome ? (
+      <>
+        <Header lang={lang} currentPath={basePath} />
+        <div class="h-20" aria-hidden="true"></div>
+      </>
+    ) : null}
     <main id="main">
       <slot />
     </main>
-    <slot name="footer" />
-    <CookieSettings client:idle copies={consent} />
-    <script is:inline define:vars={{ localeTitles }}>
-      (function () {
-        function syncIds() {
-          const lang = document.documentElement.dataset.lang || 'en';
-          for (const root of document.querySelectorAll('[data-locale]')) {
-            const active = root.getAttribute('data-locale') === lang;
-            for (const el of root.querySelectorAll('[id], [data-saved-id]')) {
-              const saved = el.getAttribute('data-saved-id');
-              if (active) {
-                if (!el.id && saved) el.id = saved;
-              } else if (el.id) {
-                el.setAttribute('data-saved-id', el.id);
-                el.removeAttribute('id');
-              }
-            }
-          }
-        }
-
-        function apply(lang) {
-          document.documentElement.lang = lang;
-          document.documentElement.dataset.lang = lang;
-          try {
-            localStorage.setItem('hg-lang', lang);
-          } catch {
-            /* storage can be blocked */
-          }
-          if (localeTitles && localeTitles[lang]) document.title = localeTitles[lang];
-          syncIds();
-          const parts = location.pathname.split('/').filter(Boolean);
-          if (parts[0] === 'en' || parts[0] === 'hr') {
-            const rest = parts.slice(1).join('/');
-            const nextPath = rest ? '/' + rest : '/';
-            if (location.pathname !== nextPath) {
-              history.replaceState(null, '', nextPath + location.search + location.hash);
-            }
-          }
-          window.dispatchEvent(new Event('resize'));
-          window.dispatchEvent(new CustomEvent('hg:lang', { detail: lang }));
-          if (location.hash.length > 1) {
-            const target = document.getElementById(location.hash.slice(1));
-            if (target) target.scrollIntoView();
-          }
-        }
-
-        syncIds();
-        document.addEventListener('click', (event) => {
-          const node = event.target;
-          const trigger = node instanceof Element ? node.closest('[data-set-lang]') : null;
-          if (!trigger) return;
-          const next = trigger.getAttribute('data-set-lang');
-          if (next !== 'en' && next !== 'hr') return;
-          if (trigger.tagName === 'A') {
-            try {
-              localStorage.setItem('hg-lang', next);
-            } catch {
-              /* storage can be blocked */
-            }
-            return;
-          }
-          event.preventDefault();
-          apply(next);
-        });
-      })();
+    {showChrome ? <Footer lang={lang} currentPath={basePath} /> : null}
+    <CookieSettings client:idle lang={lang} copy={consent} />
+    <script>
+      import { initReveals } from '@/lib/reveal';
+      initReveals();
     </script>
   </body>
 </html>

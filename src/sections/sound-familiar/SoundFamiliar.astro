@@ -1,10 +1,6 @@
 ---
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
-import messagesUrl from '@/assets/sound-familiar/messages.svg?url';
-import missedPlansUrl from '@/assets/sound-familiar/missed-plans.svg?url';
-import guideUrl from '@/assets/sound-familiar/guide.svg?url';
-import overbookedUrl from '@/assets/sound-familiar/overbooked.svg?url';
 
 interface Props {
   lang: Locale;
@@ -13,38 +9,31 @@ interface Props {
 const { lang } = Astro.props;
 const section = useTranslations(lang)('soundFamiliar');
 
-const cards = [
+const cardConfigs = [
   {
-    src: messagesUrl,
-    width: 445,
-    height: 108,
-    alt: `${section.cards[0].title}. ${section.cards[0].detail}`,
-    class: 'top-[40%] left-[8.333%] z-10',
+    id: 'messages',
+    tilt: 'rotate-[2.02deg]',
+    desktopClass: 'top-[40%] left-[8.333%] z-10',
   },
   {
-    src: missedPlansUrl,
-    width: 445,
-    height: 107,
-    alt: `${section.cards[1].title}. ${section.cards[1].detail}`,
-    class: 'top-[54.167%] left-[25.833%] z-20',
+    id: 'missed-plans',
+    tilt: '-rotate-[2.02deg]',
+    desktopClass: 'top-[54.167%] left-[25.833%] z-20',
   },
   {
-    src: guideUrl,
-    width: 445,
-    height: 108,
-    alt: `${section.cards[2].title}. ${section.cards[2].detail}`,
-    class: 'top-[32.917%] left-[43.333%] z-10',
+    id: 'guide',
+    tilt: 'rotate-[2.02deg]',
+    desktopClass: 'top-[32.917%] left-[43.333%] z-10',
   },
   {
-    src: overbookedUrl,
-    width: 445,
-    height: 108,
-    alt: `${section.cards[3].title}. ${section.cards[3].detail}`,
-    class: 'top-[52.917%] left-[60.833%] z-20',
+    id: 'overbooked',
+    tilt: '-rotate-[2.02deg]',
+    desktopClass: 'top-[52.917%] left-[60.833%] z-20',
   },
 ] as const;
 
-const cardMotion = 'origin-center hover:z-30';
+const cardSurface =
+  'sf-card flex items-center gap-[0.875rem] rounded-[1.35rem] bg-white px-[1.35rem] py-[1rem] shadow-[0_0.25rem_1rem_rgb(59_52_46/0.06)] ring-2 ring-canvas lg:gap-[1.15cqw] lg:rounded-[1.5cqw] lg:px-[1.65cqw] lg:py-[1.35cqw]';
 ---
 
 <section id="sound-familiar" class="bg-canvas" data-sound-familiar>
@@ -52,20 +41,135 @@ const cardMotion = 'origin-center hover:z-30';
     <h2 class="mx-auto max-w-[18.5rem] text-center text-[2rem] leading-[1.15] font-medium tracking-[-0.03em] text-ink">
       {section.title}
     </h2>
-    <ul class="mx-auto mt-6 flex w-full max-w-[17.375rem] flex-col gap-2">
-      {cards.map((card, index) => (
-        <li>
-          <img
-            src={card.src}
-            width={card.width}
-            height={card.height}
-            alt={card.alt}
-            data-card
-            style={`--i:${index}`}
-            class={`h-auto w-full ${cardMotion}`}
-          />
-        </li>
-      ))}
+    <ul class="mx-auto mt-6 flex w-full max-w-[19rem] flex-col gap-3">
+      {cardConfigs.map((cfg, index) => {
+        const card = section.cards[index]!;
+        return (
+          <li>
+            <div data-card style={`--i:${index}`} class:list={[cardSurface, cfg.tilt]}>
+              <div class="relative size-11 shrink-0">
+                {cfg.id === 'messages' && (
+                  <>
+                    <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="sf-mail-bg-m" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#58aefb" />
+                          <stop offset="100%" stop-color="#1978f2" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="48" height="48" rx="11" fill="url(#sf-mail-bg-m)" />
+                      <rect x="8.5" y="13.5" width="31" height="21" rx="3.2" fill="#ffffff" />
+                      <path
+                        d="M9.8 15.2 24 26l14.2-10.8"
+                        fill="none"
+                        stroke="#8fc3ff"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M9.8 32.8 18.8 23.2M38.2 32.8 29.2 23.2"
+                        fill="none"
+                        stroke="#d8ebff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="absolute -top-1.5 -right-1.5 grid size-5.5 place-items-center rounded-full bg-danger text-[0.6875rem] leading-none font-semibold text-white ring-2 ring-white">
+                      23
+                    </span>
+                  </>
+                )}
+                {cfg.id === 'missed-plans' && (
+                  <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="47"
+                      height="47"
+                      rx="11"
+                      fill="#f9f9f9"
+                      stroke="#e6e6e6"
+                    />
+                    <path
+                      d="M1 11.5C1 5.7 5.7 1 11.5 1h25C42.3 1 47 5.7 47 11.5V15H1v-3.5Z"
+                      fill="#f03d37"
+                    />
+                    <g fill="#2b2b2b">
+                      <circle cx="15" cy="22" r="1.5" />
+                      <circle cx="20.5" cy="22" r="1.5" />
+                      <circle cx="26" cy="22" r="1.5" />
+                      <circle cx="31.5" cy="22" r="1.5" />
+                      <circle cx="37" cy="22" r="1.5" />
+                      <circle cx="9.5" cy="28" r="1.5" />
+                      <circle cx="15" cy="28" r="1.5" />
+                      <circle cx="20.5" cy="28" r="1.5" />
+                      <circle cx="26" cy="28" r="1.5" />
+                      <circle cx="31.5" cy="28" r="1.5" />
+                      <circle cx="37" cy="28" r="1.5" />
+                      <circle cx="9.5" cy="34" r="1.5" />
+                      <circle cx="15" cy="34" r="1.5" />
+                      <circle cx="20.5" cy="34" r="1.5" />
+                      <circle cx="31.5" cy="34" r="1.5" />
+                      <circle cx="37" cy="34" r="1.5" />
+                      <circle cx="9.5" cy="40" r="1.5" />
+                      <circle cx="15" cy="40" r="1.5" />
+                      <circle cx="20.5" cy="40" r="1.5" />
+                    </g>
+                    <circle cx="26" cy="34" r="2.2" fill="#f03d37" />
+                  </svg>
+                )}
+                {cfg.id === 'guide' && (
+                  <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                    <circle cx="24" cy="24" r="24" fill="#dc5034" />
+                    <path
+                      d="M17.5 14.5h4.2M17.5 14.5v4.2M17.5 14.5l5.9 6.1 6.7-6.3"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="2.1"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M14.3 29.8c2.6-2.4 6-3.7 9.7-3.7s7.1 1.3 9.7 3.7c.7.6.8 1.6.2 2.4l-1.9 2.3c-.6.7-1.6.8-2.3.3l-2.6-1.9c-.6-.4-.9-1.1-.8-1.8.1-.5-.2-.9-.7-1a10.4 10.4 0 0 0-3.2 0c-.5.1-.8.5-.7 1 .1.7-.2 1.4-.8 1.8l-2.6 1.9c-.7.5-1.7.4-2.3-.3l-1.9-2.3c-.6-.8-.5-1.8.2-2.4Z"
+                      fill="#ffffff"
+                    />
+                  </svg>
+                )}
+                {cfg.id === 'overbooked' && (
+                  <>
+                    <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                      <rect
+                        x="1"
+                        y="1"
+                        width="46"
+                        height="46"
+                        rx="10"
+                        fill="#fdfdfd"
+                        stroke="#8a8683"
+                        stroke-width="1"
+                      />
+                      <circle cx="11.5" cy="14" r="3.6" fill="#2c84f6" />
+                      <circle cx="11.5" cy="24" r="3.6" fill="#ea4335" />
+                      <circle cx="11.5" cy="34" r="3.6" fill="#f5a623" />
+                      <rect x="19" y="13" width="21" height="2" rx="1" fill="#d5d7da" />
+                      <rect x="19" y="23" width="21" height="2" rx="1" fill="#d5d7da" />
+                      <rect x="19" y="33" width="21" height="2" rx="1" fill="#d5d7da" />
+                    </svg>
+                    <span class="absolute -top-1 -right-1 size-3.5 rounded-full bg-danger ring-2 ring-white"></span>
+                  </>
+                )}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[0.8125rem] leading-[1.2] font-medium text-danger">{card.title}</p>
+                <p class="mt-0.5 text-[1.125rem] leading-[1.15] font-medium tracking-[-0.02em] text-ink">
+                  {card.detail}
+                </p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   </div>
 
@@ -73,21 +177,148 @@ const cardMotion = 'origin-center hover:z-30';
     <h2 class="absolute inset-x-0 top-[17.292%] text-center text-[3.333cqw] leading-none font-medium tracking-[-0.03em] whitespace-nowrap text-ink">
       {section.title}
     </h2>
-    {cards.map((card, index) => (
-      <img
-        src={card.src}
-        width={card.width}
-        height={card.height}
-        alt={card.alt}
-        data-card
-        style={`--i:${index}`}
-        class={`absolute w-[30.903%] ${card.class} ${cardMotion}`}
-      />
-    ))}
+    {cardConfigs.map((cfg, index) => {
+      const card = section.cards[index]!;
+      return (
+        <div
+          data-card
+          style={`--i:${index}`}
+          class:list={['absolute w-[30.903%]', cfg.desktopClass, cfg.tilt, cardSurface]}
+        >
+          <div class="relative size-[3.333cqw] shrink-0">
+            {cfg.id === 'messages' && (
+              <>
+                <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sf-mail-bg-d" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#58aefb" />
+                      <stop offset="100%" stop-color="#1978f2" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="48" height="48" rx="11" fill="url(#sf-mail-bg-d)" />
+                  <rect x="8.5" y="13.5" width="31" height="21" rx="3.2" fill="#ffffff" />
+                  <path
+                    d="M9.8 15.2 24 26l14.2-10.8"
+                    fill="none"
+                    stroke="#8fc3ff"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.8 32.8 18.8 23.2M38.2 32.8 29.2 23.2"
+                    fill="none"
+                    stroke="#d8ebff"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="absolute -top-[0.42cqw] -right-[0.42cqw] grid size-[1.667cqw] place-items-center rounded-full bg-danger text-[0.88cqw] leading-none font-semibold text-white ring-2 ring-white">
+                  23
+                </span>
+              </>
+            )}
+            {cfg.id === 'missed-plans' && (
+              <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width="47"
+                  height="47"
+                  rx="11"
+                  fill="#f9f9f9"
+                  stroke="#e6e6e6"
+                />
+                <path
+                  d="M1 11.5C1 5.7 5.7 1 11.5 1h25C42.3 1 47 5.7 47 11.5V15H1v-3.5Z"
+                  fill="#f03d37"
+                />
+                <g fill="#2b2b2b">
+                  <circle cx="15" cy="22" r="1.5" />
+                  <circle cx="20.5" cy="22" r="1.5" />
+                  <circle cx="26" cy="22" r="1.5" />
+                  <circle cx="31.5" cy="22" r="1.5" />
+                  <circle cx="37" cy="22" r="1.5" />
+                  <circle cx="9.5" cy="28" r="1.5" />
+                  <circle cx="15" cy="28" r="1.5" />
+                  <circle cx="20.5" cy="28" r="1.5" />
+                  <circle cx="26" cy="28" r="1.5" />
+                  <circle cx="31.5" cy="28" r="1.5" />
+                  <circle cx="37" cy="28" r="1.5" />
+                  <circle cx="9.5" cy="34" r="1.5" />
+                  <circle cx="15" cy="34" r="1.5" />
+                  <circle cx="20.5" cy="34" r="1.5" />
+                  <circle cx="31.5" cy="34" r="1.5" />
+                  <circle cx="37" cy="34" r="1.5" />
+                  <circle cx="9.5" cy="40" r="1.5" />
+                  <circle cx="15" cy="40" r="1.5" />
+                  <circle cx="20.5" cy="40" r="1.5" />
+                </g>
+                <circle cx="26" cy="34" r="2.2" fill="#f03d37" />
+              </svg>
+            )}
+            {cfg.id === 'guide' && (
+              <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                <circle cx="24" cy="24" r="24" fill="#dc5034" />
+                <path
+                  d="M17.5 14.5h4.2M17.5 14.5v4.2M17.5 14.5l5.9 6.1 6.7-6.3"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M14.3 29.8c2.6-2.4 6-3.7 9.7-3.7s7.1 1.3 9.7 3.7c.7.6.8 1.6.2 2.4l-1.9 2.3c-.6.7-1.6.8-2.3.3l-2.6-1.9c-.6-.4-.9-1.1-.8-1.8.1-.5-.2-.9-.7-1a10.4 10.4 0 0 0-3.2 0c-.5.1-.8.5-.7 1 .1.7-.2 1.4-.8 1.8l-2.6 1.9c-.7.5-1.7.4-2.3-.3l-1.9-2.3c-.6-.8-.5-1.8.2-2.4Z"
+                  fill="#ffffff"
+                />
+              </svg>
+            )}
+            {cfg.id === 'overbooked' && (
+              <>
+                <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
+                  <rect
+                    x="1"
+                    y="1"
+                    width="46"
+                    height="46"
+                    rx="10"
+                    fill="#fdfdfd"
+                    stroke="#8a8683"
+                    stroke-width="1"
+                  />
+                  <circle cx="11.5" cy="14" r="3.6" fill="#2c84f6" />
+                  <circle cx="11.5" cy="24" r="3.6" fill="#ea4335" />
+                  <circle cx="11.5" cy="34" r="3.6" fill="#f5a623" />
+                  <rect x="19" y="13" width="21" height="2" rx="1" fill="#d5d7da" />
+                  <rect x="19" y="23" width="21" height="2" rx="1" fill="#d5d7da" />
+                  <rect x="19" y="33" width="21" height="2" rx="1" fill="#d5d7da" />
+                </svg>
+                <span class="absolute -top-[0.28cqw] -right-[0.28cqw] size-[0.92cqw] rounded-full bg-danger ring-2 ring-white"></span>
+              </>
+            )}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[0.972cqw] leading-[1.2] font-medium text-danger">{card.title}</p>
+            <p class="mt-[0.18cqw] text-[1.528cqw] leading-[1.15] font-medium tracking-[-0.02em] text-ink">
+              {card.detail}
+            </p>
+          </div>
+        </div>
+      );
+    })}
   </div>
 </section>
 
 <style>
+  .sf-card {
+    transform-origin: center;
+  }
+
+  .sf-card:hover {
+    z-index: 30;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     [data-sound-familiar].will-drop [data-card]:not(.is-settled) {
       opacity: 0;
@@ -160,10 +391,5 @@ const cardMotion = 'origin-center hover:z-30';
     observer.observe(root);
   }
 
-  function armVisible() {
-    document.querySelectorAll<HTMLElement>('[data-sound-familiar]').forEach(arm);
-  }
-
-  armVisible();
-  window.addEventListener('hg:lang', armVisible);
+  document.querySelectorAll<HTMLElement>('[data-sound-familiar]').forEach(arm);
 </script>

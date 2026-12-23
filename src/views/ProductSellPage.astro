@@ -1,145 +1,52 @@
 ---
-import Footer from '@/components/layout/Footer.astro';
-import Header from '@/components/layout/Header.astro';
-import { siteName } from '@/config/site';
-import { locales } from '@/i18n/config';
+import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
+import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/sections/faq/Faq.astro';
 import SellBanner from '@/sections/product-sell/SellBanner.astro';
 import SellCarousel from '@/sections/product-sell/SellCarousel.astro';
 import SellExplore from '@/sections/product-sell/SellExplore.astro';
-import SellFaq from '@/sections/product-sell/SellFaq.astro';
 import SellHero from '@/sections/product-sell/SellHero.astro';
 import SellSource from '@/sections/product-sell/SellSource.astro';
 import SellSteps from '@/sections/product-sell/SellSteps.astro';
 
-const pages = locales.map((lang) => {
-  const copy = useTranslations(lang)('productSell');
-  return {
-    lang,
-    title: copy.title,
-    description: copy.description,
-    faqItems: copy.faq.flatMap((item) => ('a' in item && item.a ? [{ q: item.q, a: item.a }] : [])),
-  };
-});
-
-const english = pages.find((page) => page.lang === 'en');
-if (!english) {
-  throw new Error('Missing English Product / Sell copy');
+interface Props {
+  lang: Locale;
 }
-const localeTitles = Object.fromEntries(
-  pages.map((page) => [page.lang, `${page.title} · ${siteName}`]),
+
+const { lang } = Astro.props;
+const copy = useTranslations(lang)('productSell');
+const faqItems = copy.faq.flatMap((item) =>
+  'a' in item && item.a ? [{ q: item.q, a: item.a }] : [],
 );
+const displayFaqItems = copy.faq.map((item) => ({
+  q: item.q,
+  a: 'a' in item && item.a ? item.a : copy.answerPending,
+}));
 ---
 
-<style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-sell-reveal] [data-reveal]:not(.is-revealed) {
-      opacity: 0;
-    }
-
-    html[data-sell-reveal] [data-reveal].is-revealed {
-      animation: sell-reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s)
-        backwards;
-    }
-
-    html[data-sell-reveal] [data-reveal='fade'].is-revealed {
-      animation-name: sell-reveal-fade;
-    }
-  }
-
-  @keyframes sell-reveal-up {
-    from {
-      opacity: 0;
-      translate: 0 2.5rem;
-    }
-  }
-
-  @keyframes sell-reveal-fade {
-    from {
-      opacity: 0;
-    }
-  }
-</style>
-
 <BaseLayout
-  lang="en"
-  title={english.title}
-  description={english.description}
-  faqItems={english.faqItems}
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  faqItems={faqItems}
   canonicalPath="/product/sell"
-  localeTitles={localeTitles}
+  preloadImage={{ href: bannerUrl, type: 'image/webp' }}
 >
-  <Fragment slot="header">
-    {pages.map((page) => (
-      <div data-locale={page.lang}>
-        <Header lang={page.lang} />
-        <div class="h-20" aria-hidden="true"></div>
-      </div>
-    ))}
-  </Fragment>
-  <script is:inline>
-    document.documentElement.dataset.sellReveal = '1';
-    window.setTimeout(function () {
-      if (document.documentElement.dataset.sellRevealStarted !== '1') {
-        delete document.documentElement.dataset.sellReveal;
-      }
-    }, 3000);
-  </script>
-  {pages.map((page) => (
-    <div data-locale={page.lang}>
-      <SellHero lang={page.lang} />
-      <SellSource lang={page.lang} />
-      <SellCarousel lang={page.lang} />
-      <SellExplore lang={page.lang} />
-      <SellSteps lang={page.lang} />
-      <SellBanner lang={page.lang} />
-      <SellFaq lang={page.lang} />
-    </div>
-  ))}
-  <script>
-    const INITIAL_SCREENS = 2;
-    const STEP = 90;
-    const MAX_LOAD_DELAY = 900;
-    const MAX_SCROLL_DELAY = 360;
-
-    const show = (elements: HTMLElement[], maxDelay: number) => {
-      elements.forEach((element, index) => {
-        element.style.setProperty('--reveal-delay', `${Math.min(index * STEP, maxDelay)}ms`);
-        element.classList.add('is-revealed');
-      });
-    };
-
-    document.documentElement.dataset.sellRevealStarted = '1';
-    const elements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
-
-    if (!('IntersectionObserver' in window)) {
-      show(elements, MAX_LOAD_DELAY);
-    } else {
-      const limit = window.innerHeight * INITIAL_SCREENS;
-      const first = elements.filter((element) => element.getBoundingClientRect().top < limit);
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const reached = entries
-            .filter((entry) => entry.isIntersecting)
-            .map((entry) => entry.target as HTMLElement);
-          reached.forEach((element) => observer.unobserve(element));
-          show(reached, MAX_SCROLL_DELAY);
-        },
-        { rootMargin: '0px 0px -40px 0px' },
-      );
-
-      show(first, MAX_LOAD_DELAY);
-      elements
-        .filter((element) => !first.includes(element))
-        .forEach((element) => observer.observe(element));
-    }
-  </script>
-  <Fragment slot="footer">
-    {pages.map((page) => (
-      <div data-locale={page.lang}>
-        <Footer lang={page.lang} />
-      </div>
-    ))}
-  </Fragment>
+  <SellHero lang={lang} />
+  <SellSource lang={lang} />
+  <SellCarousel lang={lang} />
+  <SellExplore lang={lang} />
+  <SellSteps lang={lang} />
+  <SellBanner lang={lang} />
+  <Faq
+    lang={lang}
+    title={copy.faqTitle}
+    description={copy.faqIntro}
+    items={displayFaqItems}
+    openFirst={false}
+    variant="compact"
+    reveal
+  />
 </BaseLayout>

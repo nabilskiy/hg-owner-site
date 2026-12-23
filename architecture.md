@@ -10,7 +10,7 @@ A large informational marketing landing page for HolidayGet (ecosystem for exper
 - No backend. Fully static output.
 - Languages: EN and HR (more may be added).
 - Priorities, in order: **speed → adaptivity → visual quality / animations → maintainability**.
-- Design source: `design/slide_1` through `design/slide_13_footer`, plus the full-page export `design/Home — v7 (1440).png`. Mobile baseline width is 375px. Supporting frames: `design/Navigation — menu open (375).png`, `design/CTAs.png`.
+- Design source: `design/slide_1` through `design/slide_13_footer`, plus the full-page export `design/Home — v7 (1440).png`. Mobile baseline width is 375px. Supporting frames: `design/Navigation — menu open (375).png`, `design/CTAs.png`, and Figma `Product 1440` / `Sell`.
 - The homepage block order matches those slides. Further work is detail and animation inside the existing blocks. Do not invent assets, nav submenu items, collapsed FAQ answers, store URLs, or a video file.
 - `design/scaffold-prompt.md` is the original scaffold brief, not the visual source.
 
@@ -34,9 +34,9 @@ A large informational marketing landing page for HolidayGet (ecosystem for exper
 | Interactive parts | **React** islands via `@astrojs/react` |
 | Language | TypeScript, `strict: true` |
 | Styling | **Tailwind CSS** (v4, via `@tailwindcss/vite`), design tokens in `@theme` |
-| UI animation | **Motion** (`motion/react`) inside islands that need React state. The current page does not import it |
-| Scroll animation | A small script plus CSS in the `.astro` section (sticky track, `transform` and a little `filter`). Do not add GSAP for this parallax |
-| Carousel | Not used by v7. Do not add one unless a later screen needs it. Remove `embla-carousel-react` when the v3 beyond-basics section is deleted |
+| UI animation | CSS transitions/keyframes + native scripts in `.astro` sections. Shared helpers live in `src/lib/parallaxRise.ts` and `src/lib/reveal.ts` |
+| Scroll animation | Sticky tracks, `transform`/`filter`, `ResizeObserver`, and `requestAnimationFrame` via `src/lib/parallaxRise.ts`. Do not add GSAP for this parallax |
+| Carousel | Native pointer/scroll carousel in `SellCarousel.astro`. No external carousel library |
 | Accordion / tabs | Radix UI primitives (or native `<details>` where no animation is needed) |
 | Fonts | Self-hosted **Outfit** via **Fontsource**, `font-display: swap`, preloaded critical weights only |
 | Images | `astro:assets` (AVIF/WebP, `srcset`, explicit width/height) |
@@ -61,8 +61,8 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 
 - **S3**: private, block all public access, versioning on. Access only through CloudFront OAC.
 - **CloudFront**: HTTP/2 + HTTP/3, Brotli/gzip on, `redirect-to-https`, custom error response → `/404.html`.
-- **URL rewrite function**: `/en/` → `/en/index.html`, `/en/page` → `/en/page/index.html` (Astro `build.format: 'directory'`).
-- **Root `/`**: both locales render on this URL. Language is chosen in the page (header, footer, `localStorage`) and the other tree is hidden. `/en/` and `/hr/` still build, then the page replaces the address with `/`. Do not redirect `/` to `/en/` or `/hr/`.
+- **URL rewrite function**: `/` serves English directly (no redirect); `/hr/` → `/hr/index.html`, `/product/sell` → `/product/sell/index.html`, `/hr/product/sell` → `/hr/product/sell/index.html` (Astro `build.format: 'directory'`). Legacy `/en/*` paths 301-redirect to unprefixed `/*`.
+- **Static pages per locale**: Astro uses `i18n.routing: { prefixDefaultLocale: false }`. EN builds unprefixed (`/`, `/product/sell/`, `/product/features/`), HR builds under `/hr/` (`/hr/`, `/hr/product/sell/`, `/hr/product/features/`). Each HTML file contains one locale tree only.
 - **Cache policy**:
   - `/_astro/*` (hashed assets): `Cache-Control: public, max-age=31536000, immutable`
   - `*.html`, `sitemap*.xml`, `robots.txt`: `Cache-Control: public, max-age=0, must-revalidate`
@@ -84,37 +84,41 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 ├─ src/
 │  ├─ assets/                   # images, svg (processed by astro:assets)
 │  ├─ components/
-│  │  ├─ ui/                    # Button, Container, SectionHeading, Badge, Card… (.astro, no logic)
-│  │  └─ layout/                # Header, Footer, LanguageSwitcher, StickyCta
+│  │  ├─ hero/                  # HeroTop shared across hero sections
+│  │  ├─ ui/                    # Button, Container, SectionHeading, Card… (.astro, no logic)
+│  │  └─ layout/                # Header, HeaderLanguage, MobileMenu, Footer, ScrollCta
 │  ├─ sections/                 # <Name>.astro + islands/*.tsx only if interactive
-│  │  ├─ hero/
-│  │  ├─ sound-familiar/        # "They're already here"
+│  │  ├─ hero/                  # Scroll-triggered hero-channels video + poster
+│  │  ├─ sound-familiar/        # HTML/CSS notification cards with inline icons
 │  │  ├─ owner-intro/
 │  │  ├─ owner-app/
 │  │  ├─ create-once/
-│  │  ├─ channels/
+│  │  ├─ channels/              # Hub-and-spoke WebP collage
 │  │  ├─ effect/
 │  │  ├─ solutions/
 │  │  ├─ getting-started/
-│  │  ├─ ecosystem/
+│  │  ├─ ecosystem/             # Tabs + demoVideos.ts (1:1 MP4/WebM loops)
 │  │  ├─ pricing/
-│  │  └─ faq/
-│  ├─ islands/                  # shared React islands (CookieSettings, etc.)
+│  │  ├─ faq/                   # Shared FAQ section (default + compact variants)
+│  │  ├─ product-sell/          # /product/sell sections
+│  │  └─ product-features/      # /product/features sections
+│  ├─ islands/                  # shared React islands (CookieSettings)
 │  ├─ i18n/
 │  │  ├─ config.ts              # locales, default locale
-│  │  ├─ utils.ts               # getLangFromUrl, useTranslations, localized paths
+│  │  ├─ utils.ts               # getLangFromUrl, useTranslations, stripLocalePrefix, localizedPath
 │  │  └─ dictionaries/en.json, hr.json
 │  ├─ config/
 │  │  └─ site.ts                # nav, social links, APP_URL, legal links — no hardcoding elsewhere
 │  ├─ lib/
-│  │  ├─ motion.ts              # shared animation presets (durations, easings, variants)
+│  │  ├─ parallaxRise.ts        # shared scroll-linked rise + blur (ResizeObserver + rAF)
+│  │  ├─ reveal.ts              # shared [data-reveal] IntersectionObserver controller
 │  │  ├─ consent.ts             # consent state + analytics loader
-│  │  └─ seo.ts                 # meta / JSON-LD builders
-│  ├─ layouts/BaseLayout.astro  # <html lang>, head, SEO, fonts, consent, Header/Footer slots
-│  ├─ views/HomePage.astro      # composes the landing in design order
+│  │  └─ seo.ts                 # canonical, per-route hreflang, JSON-LD builders
+│  ├─ layouts/BaseLayout.astro  # <html lang>, head, SEO, preload, Header/Footer, CookieSettings
+│  ├─ views/                    # HomePage, ProductSellPage, ProductFeaturesPage
 │  ├─ pages/
-│  │  ├─ index.astro            # renders HomePage at /
-│  │  ├─ [lang]/index.astro     # same HomePage; the URL is rewritten to /
+│  │  ├─ index.astro, product/{sell,features}.astro
+│  │  ├─ [lang]/index.astro, [lang]/product/{sell,features}.astro
 │  │  └─ 404.astro
 │  └─ styles/global.css         # @import "tailwindcss"; @theme tokens; base styles
 ├─ tests/e2e/                   # Playwright specs
@@ -155,7 +159,9 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 
 **Footer.** Follow row ("Follow product updates and Owner stories", Instagram, Facebook), then the docked CTA row, then Product, Solutions (the same six labels), Resources, Company and legal. Utility row: language, "Cookie settings".
 
-**Hero media.** The planner and phone are a bitmap, the LCP image, not a live bookings island. "Watch how it works" opens a dialog only after a video file is added; until then the control is present and does nothing. Store badges and "Start free" use URLs from `site.ts` (`PUBLIC_APP_URL` and store links). Do not invent those URLs.
+**Hero media.** The hero renders an LCP WebP poster (`hero-channels-poster.webp`) preloaded in `<head>` with `fetchpriority="high"`, and plays `hero-channels.mp4` automatically on scroll (no React island). Store badges and "Start free" use URLs from `site.ts` (`PUBLIC_APP_URL` and store links). Do not invent those URLs.
+
+**Ecosystem demo videos.** Shared `1080×1080` loops live in `src/assets/ecosystem/` and are mapped in `src/sections/ecosystem/demoVideos.ts` with smallest-codec-first `<source>` order and cue timestamps shared between `#ecosystem` (`TabStage.tsx`) and `/product/features` (`FeaturesZones.astro`).
 
 **Copy.** Visible strings come from the dictionaries. Collapsed FAQ answers that are not in the export stay unwritten.
 
@@ -163,20 +169,18 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 
 | Piece | How |
 |---|---|
-| Hero, sound familiar, owner intro, owner app, create once, channels, effect, solutions, getting started, pricing, scroll CTA | Static `.astro`. Scroll and reveal scripts stay in the section |
-| "Watch how it works" dialog | Island, and only once the video asset exists. `client:visible` |
+| Header, Mobile menu, Footer, Hero, sound familiar, owner intro, owner app, create once, channels, effect, solutions, getting started, pricing, scroll CTA | Static `.astro` (zero React on first paint). Scroll and reveal scripts stay in the section or `src/lib/` |
 | Ecosystem tabs | Radix tabs island. `client:visible` |
 | FAQ | Radix accordion island. `client:visible`. One panel open |
-| Mobile menu | `client:load` |
 | Cookie settings | `client:idle` |
 
-**Not mounted.** `src/sections/` still contains `what-changes`, `beyond-basics`, `testimonials`, and `final-cta`. They are not on the page. Do not mount them again. `sound-familiar` is the live "already here" block; do not rename it for its own sake.
+**Routes.** `/` (`HomePage`), `/product/sell` (`ProductSellPage`), `/product/features` (`ProductFeaturesPage`), plus `/hr/` equivalents for Croatian. Legacy unused v3 sections (`what-changes`, `beyond-basics`, `testimonials`, `final-cta`) have been removed.
 
 ## 6. Rules
 
 ### 6.1 Astro vs React
 1. Default to `.astro`. A React island is allowed **only** when the component needs client state or events. Scroll parallax and one-shot reveals stay in the section script.
-2. Hydration directive is mandatory and deliberate: `client:load` only for the mobile menu, `client:visible` for below-the-fold islands, `client:idle` for cookie settings. The hero visual is a static image. Never use `client:only` unless a library cannot SSR; justify in a comment.
+2. Hydration directive is mandatory and deliberate: `client:visible` for below-the-fold interactive islands (`EcosystemTabs`, `FaqAccordion`), `client:idle` for `CookieSettings`. No `client:load` React islands on first paint; the mobile menu is static `.astro`. Never use `client:only` unless a library cannot SSR; justify in a comment.
 3. Islands receive plain serializable props (strings, numbers, arrays). Pass translated strings from the `.astro` parent; do not import dictionaries inside islands.
 4. Each island must render a meaningful static HTML shell (no empty placeholders, no layout shift on hydration).
 5. No global state libraries. Local `useState` / `useReducer` only.
@@ -185,7 +189,7 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 1. **No user-facing string is hardcoded** in components. Everything comes from `src/i18n/dictionaries/*.json` via `useTranslations(lang)`.
 2. Dictionary keys are namespaced by section: `hero.title`, `faq.items.0.q`. The `en.json` shape is the type; `hr.json` must satisfy it (typecheck fails otherwise).
 3. Untranslated HR strings are copied from EN and marked in `docs/todo-translations.md`, never left empty.
-4. Internal links stay on `/`. `localizedPath` does not prefix `/en` or `/hr`. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
+4. Default locale (`en`) links stay unprefixed (`/`, `/product/sell`, `/product/features`); non-default locales (`hr`) are prefixed (`/hr/`, `/hr/product/sell`, `/hr/product/features`) via `localizedPath(lang, path)`. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
 5. Every page has `<html lang>`, canonical, and `hreflang` alternates including `x-default`.
 
 ### 6.3 Styling
@@ -209,7 +213,7 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 Parallax and the getting-started reveal are CSS plus a script in the `.astro` file. Do not move them into a Motion island or GSAP.
 
 1. Animate only `transform` and `opacity` (and `filter` sparingly). Never animate `width/height/top/left/margin`.
-2. All presets (durations, easings, stagger, spring settings) come from `src/lib/motion.ts`. No magic numbers in components.
+2. Keep shared scroll/reveal timing and easing constants centralized in `src/lib/parallaxRise.ts` and `src/lib/reveal.ts`. Avoid magic numbers duplicated across components.
 3. Respect `prefers-reduced-motion`: disable parallax/float/looping motion, keep instant state changes.
 4. Entry animations trigger on viewport entry (`whileInView`, `once: true`); nothing animates off-screen.
 5. Looping animations (floating cards, planner demo) pause when out of view and when the tab is hidden.

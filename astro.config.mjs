@@ -17,9 +17,9 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'hr'],
-    // Pages render both locales on one unprefixed URL. Automatic prefix
-    // routing would mark every address except "/" as 404.
-    routing: 'manual',
+    routing: {
+      prefixDefaultLocale: false,
+    },
   },
   integrations: [
     react(),
@@ -30,10 +30,6 @@ export default defineConfig({
           en: 'en',
           hr: 'hr',
         },
-      },
-      filter: (page) => {
-        const path = new URL(page).pathname.replace(/\/$/, '') || '/';
-        return path !== '/en' && path !== '/hr';
       },
     }),
   ],

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import * as CookieConsent from 'vanilla-cookieconsent';
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
+import type { Locale } from '@/i18n/config';
 import { loadAnalytics } from '@/lib/consent';
 
-interface ConsentCopy {
+export interface ConsentCopy {
   title: string;
   description: string;
   acceptAll: string;
@@ -15,7 +15,8 @@ interface ConsentCopy {
 }
 
 interface Props {
-  copies: Record<string, ConsentCopy>;
+  lang: Locale;
+  copy: ConsentCopy;
 }
 
 function consentTranslation(copy: ConsentCopy) {
@@ -47,42 +48,32 @@ function consentTranslation(copy: ConsentCopy) {
   };
 }
 
-export default function CookieSettings(props: Props) {
+export default function CookieSettings({ lang, copy }: Props) {
   useEffect(() => {
-    const initial = document.documentElement.dataset.lang === 'hr' ? 'hr' : 'en';
-    const translations: Record<string, ReturnType<typeof consentTranslation>> = {};
-    for (const [code, copy] of Object.entries(props.copies)) {
-      translations[code] = consentTranslation(copy);
-    }
-
-    void CookieConsent.run({
-      categories: {
-        necessary: {
-          enabled: true,
-          readOnly: true,
+    // Load dynamically because vanilla-cookieconsent ships UMD for Node main and named ESM for Vite.
+    void import('vanilla-cookieconsent').then(({ acceptedCategory, run }) => {
+      void run({
+        categories: {
+          necessary: {
+            enabled: true,
+            readOnly: true,
+          },
+          analytics: {},
         },
-        analytics: {},
-      },
-      language: {
-        default: initial,
-        translations,
-      },
-      onConsent: () => {
-        if (CookieConsent.acceptedCategory('analytics')) {
-          loadAnalytics();
-        }
-      },
+        language: {
+          default: lang,
+          translations: {
+            [lang]: consentTranslation(copy),
+          },
+        },
+        onConsent: () => {
+          if (acceptedCategory('analytics')) {
+            loadAnalytics();
+          }
+        },
+      });
     });
-
-    const onLang = (event: Event) => {
-      const next = (event as CustomEvent<string>).detail;
-      if (next) {
-        void CookieConsent.setLanguage(next, true);
-      }
-    };
-    window.addEventListener('hg:lang', onLang);
-    return () => window.removeEventListener('hg:lang', onLang);
-  }, [props.copies]);
+  }, [lang, copy]);
 
   return null;
 }

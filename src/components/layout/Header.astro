@@ -1,16 +1,17 @@
 ---
 import HeaderLanguage from '@/components/layout/HeaderLanguage.astro';
+import MobileMenu from '@/components/layout/MobileMenu.astro';
 import { appUrl, footerHrefs, navItems, productMenu, siteName } from '@/config/site';
 import { locales, type Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
-import MobileMenu from '@/islands/MobileMenu';
 import logoUrl from '@/assets/logo.svg?url';
 
 interface Props {
   lang: Locale;
+  currentPath: string;
 }
 
-const { lang } = Astro.props;
+const { lang, currentPath } = Astro.props;
 const t = useTranslations(lang);
 const nav = t('nav');
 const common = t('common');
@@ -55,7 +56,6 @@ const productLinks = productMenu.map((id) => ({
       />
     </a>
     <MobileMenu
-      client:load
       logoSrc={logoUrl}
       logoAlt={siteName}
       openLabel={nav.openMenu}
@@ -74,6 +74,7 @@ const productLinks = productMenu.map((id) => ({
       languages={locales.map((locale) => ({
         code: locale,
         label: languageLabels[locale],
+        href: localizedPath(locale, currentPath),
         current: locale === lang,
       }))}
     />
@@ -154,7 +155,7 @@ const productLinks = productMenu.map((id) => ({
       >
         {nav.forTravelers}
       </a>
-      <HeaderLanguage lang={lang} />
+      <HeaderLanguage lang={lang} currentPath={currentPath} />
     </div>
   </div>
 </header>
@@ -183,9 +184,7 @@ const productLinks = productMenu.map((id) => ({
         return;
       }
       const current = Math.max(0, window.scrollY);
-      const intro = [...document.querySelectorAll<HTMLElement>('[data-intro]')].find(
-        (element) => element.offsetHeight > 0,
-      );
+      const intro = document.querySelector<HTMLElement>('[data-intro]');
       const hold = Number(intro?.dataset.headerHold) || 0;
       const menuOpen = Boolean(header.querySelector('details[open]'));
       if (current <= hold + header.offsetHeight || menuOpen) {
@@ -198,12 +197,41 @@ const productLinks = productMenu.map((id) => ({
       last = current;
     };
 
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('hg:lang', () => {
-      header.classList.remove('is-hidden');
-      last = Math.max(0, window.scrollY);
-      update();
+    const closeAllMenus = (restoreFocus = false) => {
+      const openMenus = [...header.querySelectorAll<HTMLDetailsElement>('details[open]')];
+      openMenus.forEach((menu) => {
+        menu.open = false;
+      });
+      if (restoreFocus) {
+        openMenus[0]?.querySelector<HTMLElement>('summary')?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (header.querySelector('details[open]')) {
+        closeAllMenus(true);
+      }
     });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      header.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((menu) => {
+        if (menu.hasAttribute('data-mobile-menu')) return;
+        if (!menu.contains(target)) {
+          menu.open = false;
+        }
+      });
+      if (target instanceof Element) {
+        const link = target.closest('a[href]');
+        if (link && header.contains(link)) {
+          closeAllMenus(false);
+        }
+      }
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
     update();
   }
 

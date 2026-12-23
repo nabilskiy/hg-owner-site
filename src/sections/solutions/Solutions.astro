@@ -1,14 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import fiveHundredUrl from '@/assets/solutions/five-hundred.png?url';
 import sunriseUrl from '@/assets/solutions/sunrise.mp4?url';
-import toursUrl from '@/assets/solutions/tours.png?url';
-import eventsUrl from '@/assets/solutions/events.png?url';
-import boatRentalUrl from '@/assets/solutions/boat-rental.png?url';
-import equipmentUrl from '@/assets/solutions/equipment.png?url';
-import transfersUrl from '@/assets/solutions/transfers.png?url';
-import restaurantsUrl from '@/assets/solutions/restaurants.png?url';
+import toursImg from '@/assets/solutions/tours.png';
+import eventsImg from '@/assets/solutions/events.png';
+import boatRentalImg from '@/assets/solutions/boat-rental.png';
+import equipmentImg from '@/assets/solutions/equipment.png';
+import transfersImg from '@/assets/solutions/transfers.png';
+import restaurantsImg from '@/assets/solutions/restaurants.png';
 
 interface Props {
   lang: Locale;
@@ -16,7 +17,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const section = useTranslations(lang)('solutions');
-const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, restaurantsUrl];
+const icons = [toursImg, eventsImg, boatRentalImg, equipmentImg, transfersImg, restaurantsImg];
 ---
 
 <section id="solutions" class="bg-canvas py-16 lg:py-24">
@@ -51,13 +52,12 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
           mask={`url(#five-mask-${lang})`}
         >
           <video
-            xmlns="http://www.w3.org/1999/xhtml"
             data-five-hundred
             src={sunriseUrl}
             poster={fiveHundredUrl}
             width="373"
             height="157"
-            autoplay
+            preload="none"
             muted
             loop
             playsinline
@@ -68,8 +68,17 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
     <ul class="solutions-list">
       {section.items.map((item, index) => (
         <li>
-          <button type="button" class:list={['solutions-row', { 'is-default': item.featured }]}>
-            <img src={icons[index]} alt="" width="90" height="90" class="icon" />
+          <div class:list={['solutions-row', { 'is-default': item.featured }]}>
+            <Image
+              src={icons[index]!}
+              alt=""
+              width={90}
+              height={90}
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="icon"
+            />
             <span class="min-w-0 flex-1 text-left">
               <span class="block text-xl font-semibold tracking-[-0.02em] text-ink">
                 {item.title}
@@ -87,7 +96,7 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
                 <path d="M4 10h12M12 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </button>
+          </div>
         </li>
       ))}
     </ul>
@@ -115,18 +124,8 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
     width: 100%;
     align-items: center;
     gap: 1.25rem;
-    border: 0;
     border-bottom: 1px solid rgb(59 52 46 / 0.12);
     padding: 0.85rem 0.25rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-  }
-
-  .solutions-row:focus-visible {
-    border-radius: 0.75rem;
   }
 
   .icon {
@@ -146,12 +145,12 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
       transition: translate 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .solutions-row:is(:hover, :focus-visible) .arrow {
+    .solutions-row:hover .arrow {
       translate: 0.25rem 0;
     }
   }
 
-  .solutions-row:is(:hover, :focus-visible) .icon {
+  .solutions-row:hover .icon {
     scale: 1.08;
   }
 
@@ -163,47 +162,64 @@ const icons = [toursUrl, eventsUrl, boatRentalUrl, equipmentUrl, transfersUrl, r
     place-items: center;
     border-radius: 62.4375rem;
     border: 1px solid rgb(59 52 46 / 0.25);
-    color: #3b342e;
+    color: var(--color-ink);
   }
 
   .solutions-row.is-default .arrow,
-  .solutions-list:hover .solutions-row:hover .arrow,
-  .solutions-list:focus-within .solutions-row:focus .arrow {
+  .solutions-list:hover .solutions-row:hover .arrow {
     border-color: transparent;
-    background: #c74231;
+    background: var(--color-primary);
     color: white;
   }
 
-  .solutions-list:hover .arrow,
-  .solutions-list:focus-within .arrow {
+  .solutions-list:hover .arrow {
     border-color: rgb(59 52 46 / 0.25);
     background: transparent;
-    color: #3b342e;
+    color: var(--color-ink);
   }
 
-  .solutions-list:hover .solutions-row:hover .arrow,
-  .solutions-list:focus-within .solutions-row:focus .arrow {
+  .solutions-list:hover .solutions-row:hover .arrow {
     border-color: transparent;
-    background: #c74231;
+    background: var(--color-primary);
     color: white;
   }
 </style>
 
 <script>
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-five-hundred]')];
+  const visibleMap = new WeakMap<HTMLVideoElement, boolean>();
 
-  function syncVideos() {
-    document.querySelectorAll<HTMLVideoElement>('[data-five-hundred]').forEach((video) => {
-      if (reduceMotion.matches) {
-        video.pause();
-        return;
-      }
+  function syncVideo(video: HTMLVideoElement) {
+    const shouldPlay = !reduceMotion.matches && !document.hidden && Boolean(visibleMap.get(video));
+    if (shouldPlay) {
+      if (video.readyState === 0) video.load();
       video.play().catch(() => {
-        /* autoplay can be blocked until the tab is visible */
+        /* autoplay can be blocked until user interaction */
       });
-    });
+    } else {
+      video.pause();
+    }
   }
 
-  syncVideos();
-  reduceMotion.addEventListener('change', syncVideos);
+  function syncAll() {
+    videos.forEach(syncVideo);
+  }
+
+  if (videos.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          visibleMap.set(video, entry.isIntersecting);
+          syncVideo(video);
+        });
+      },
+      { threshold: 0.1 },
+    );
+    videos.forEach((video) => observer.observe(video));
+  }
+
+  document.addEventListener('visibilitychange', syncAll);
+  reduceMotion.addEventListener('change', syncAll);
 </script>

@@ -31,14 +31,14 @@ const copy = useTranslations(lang)('productFeatures');
                   demo && 'data-[dim=true]:opacity-65',
                 ]}
               >
-                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-[#d9f3f5] text-[0.6875rem] leading-none font-semibold text-[#0f5a63] transition-all duration-300 group-data-[active=true]:scale-110 group-data-[active=true]:bg-[#1ab5c1] group-data-[active=true]:text-white group-data-[active=true]:shadow-[0_0_0_4px_rgba(26,181,193,0.18)]">
+                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-teal-soft text-[0.6875rem] leading-none font-semibold text-teal-dark transition-all duration-300 group-data-[active=true]:scale-110 group-data-[active=true]:bg-teal group-data-[active=true]:text-white group-data-[active=true]:shadow-[0_0_0_4px_rgba(26,181,193,0.18)]">
                   ✓
                 </span>
                 <span class="min-w-0">
                   <span class="block text-[1.125rem] leading-snug font-semibold text-ink">
                     {feature.title}
                   </span>
-                  <span class="mt-1 block text-base leading-snug text-[#6a6158]">
+                  <span class="mt-1 block text-base leading-snug text-ink-muted">
                     {feature.body}
                   </span>
                 </span>
@@ -47,7 +47,7 @@ const copy = useTranslations(lang)('productFeatures');
           </ul>
           <a
             href={localizedPath(lang, zone.href)}
-            class="mt-6 inline-flex text-base font-medium text-[#dc5034]"
+            class="mt-6 inline-flex text-base font-medium text-brand"
           >
             {copy.learnMore} <span aria-hidden="true">→</span>
           </a>
@@ -67,8 +67,9 @@ const copy = useTranslations(lang)('productFeatures');
                 preload="metadata"
                 class="block h-full w-full object-contain"
               >
-                <source src={demo.webm} type="video/webm" />
-                <source src={demo.mp4} type="video/mp4" />
+                {demo.sources.map((source) => (
+                  <source src={source.src} type={source.type} />
+                ))}
               </video>
             </div>
           </div>
@@ -80,6 +81,8 @@ const copy = useTranslations(lang)('productFeatures');
                 alt=""
                 width="554"
                 height="554"
+                loading="lazy"
+                decoding="async"
                 class="absolute inset-0 h-full w-full object-contain"
               />
             </div>
@@ -91,10 +94,14 @@ const copy = useTranslations(lang)('productFeatures');
 })}
 
 <script>
+  import { getCueIndex } from '@/sections/ecosystem/demoVideos';
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const zones = document.querySelectorAll<HTMLElement>('[data-feature-zone]');
+  const zones = [...document.querySelectorAll<HTMLElement>('[data-feature-zone]')];
 
   if (!reduced && zones.length > 0) {
+    const controllers: Array<() => void> = [];
+
     zones.forEach((zone) => {
       const video = zone.querySelector<HTMLVideoElement>('[data-demo-video]');
       if (!video) return;
@@ -105,12 +112,11 @@ const copy = useTranslations(lang)('productFeatures');
         .filter((n) => Number.isFinite(n));
 
       let lastActive = -1;
+      let isVisible = false;
+
       const syncCue = () => {
         if (cues.length === 0) return;
-        let active = 0;
-        for (let i = 0; i < cues.length; i += 1) {
-          if (video.currentTime >= cues[i]!) active = i;
-        }
+        const active = getCueIndex(video.currentTime, cues);
         if (active === lastActive) return;
         lastActive = active;
         items.forEach((item, idx) => {
@@ -119,22 +125,32 @@ const copy = useTranslations(lang)('productFeatures');
         });
       };
 
+      const syncPlayback = () => {
+        if (isVisible && !document.hidden) {
+          syncCue();
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      };
+
+      controllers.push(syncPlayback);
       video.addEventListener('timeupdate', syncCue);
 
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
-              syncCue();
-              void video.play().catch(() => {});
-            } else {
-              video.pause();
-            }
+            isVisible = entry.isIntersecting;
+            syncPlayback();
           }
         },
         { threshold: 0.25 },
       );
       observer.observe(video);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      controllers.forEach((sync) => sync());
     });
   }
 </script>

@@ -1,9 +1,9 @@
 ---
-import { isLocale, locales } from '@/i18n/config';
+import { defaultLocale, isLocale, locales } from '@/i18n/config';
 import HomePage from '@/views/HomePage.astro';
 
 export function getStaticPaths() {
-  return locales.map((lang) => ({ params: { lang } }));
+  return locales.filter((lang) => lang !== defaultLocale).map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang;
@@ -12,4 +12,4 @@ if (!isLocale(lang)) {
 }
 ---
 
-<HomePage />
+<HomePage lang={lang} />

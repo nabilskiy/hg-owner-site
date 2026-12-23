@@ -1,9 +1,10 @@
 @import 'tailwindcss';
 
 @theme {
-  /* TODO: confirm with designer — sampled from design/Home - v3.pdf */
-  /* Sampled fill is #f06434. Darkened so orange type clears WCAG AA on white and on the surface tint. */
+  /* Primary & brand palette */
   --color-primary: #c74231;
+  --color-brand: #dc5034;
+  --color-brand-bright: #f36434;
   --color-navy: #182c50;
   --color-navy-deep: #00183c;
   --color-surface: #f5f7fa;
@@ -18,9 +19,18 @@
   --color-info-soft: #e5f6fb;
   --color-neutral-soft: #eef1f6;
   --color-accent: #0090b0;
+  --color-teal: #1ab5c1;
+  --color-teal-bright: #0cb8cb;
+  --color-teal-soft: #d9f3f5;
+  --color-teal-dark: #0f5a63;
 
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --color-ink: #3b342e;
+  --color-ink-muted: #6a6158;
+  --color-ghost: #b9c9cb;
+  --color-danger: #cc0000;
+  --color-border-soft: #ddd8d3;
+  --color-border-subtle: #e7e5e2;
   --color-canvas: #f6f6f4;
 
   --radius-md: 0.75rem;
@@ -69,6 +79,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html[data-reveal-ready] [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+  }
+
+  html[data-reveal-ready] [data-reveal].is-revealed {
+    animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) backwards;
+  }
+
+  html[data-reveal-ready] [data-reveal='fade'].is-revealed {
+    animation-name: reveal-fade;
+  }
+
   button:active,
   a[class*='rounded-full']:active,
   a[class*='rounded-pill']:active {
@@ -90,6 +112,19 @@
 
   .is-armed .faq-panel[data-state='open'] {
     animation: faq-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
   }
 }
 

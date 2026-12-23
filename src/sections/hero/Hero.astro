@@ -3,7 +3,6 @@ import HeroTop from '@/components/hero/HeroTop.astro';
 import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import videoMp4Url from '@/assets/hero/hero-channels.mp4?url';
-import videoWebmUrl from '@/assets/hero/hero-channels.webm?url';
 import posterUrl from '@/assets/hero/hero-channels-poster.webp?url';
 
 interface Props {
@@ -14,7 +13,7 @@ const { lang } = Astro.props;
 const hero = useTranslations(lang)('hero');
 ---
 
-<section id="hero" data-hero-reveal-root data-intro>
+<section id="hero" data-intro>
   <div class="mx-auto w-full max-w-[90rem] px-5 pt-8 lg:px-20 lg:pt-20">
     <HeroTop
       reveal
@@ -38,7 +37,6 @@ const hero = useTranslations(lang)('hero');
         class="absolute inset-0 h-full w-full object-cover"
       >
         <source src={videoMp4Url} type="video/mp4" />
-        <source src={videoWebmUrl} type="video/webm" />
       </video>
 
       <div class="hero-poster-overlay" data-hero-poster>
@@ -304,28 +302,10 @@ const hero = useTranslations(lang)('hero');
     window.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('scroll', scheduleEvaluate, { passive: true });
     window.addEventListener('resize', scheduleEvaluate, { passive: true });
-    window.addEventListener('hg:lang', scheduleEvaluate);
     reducedMotion.addEventListener('change', scheduleEvaluate);
     syncHeaderHold();
     scheduleEvaluate();
   }
 
-  function revealHero() {
-    const STEP = 90;
-    document.documentElement.dataset.heroRevealStarted = '1';
-    document.querySelectorAll<HTMLElement>('[data-hero-reveal-root]').forEach((section) => {
-      section.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element, index) => {
-        element.style.setProperty('--reveal-delay', `${index * STEP}ms`);
-        element.classList.add('is-revealed');
-      });
-    });
-  }
-
-  function armAll() {
-    revealHero();
-    document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(armScrollStage);
-  }
-
-  armAll();
-  window.addEventListener('hg:lang', armAll);
+  document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach(armScrollStage);
 </script>

@@ -30,6 +30,8 @@ export default function TabStage({
     }
 
     let lastCue = -1;
+    let isVisible = false;
+
     const syncCue = () => {
       const next = getCueIndex(el.currentTime, video.cues);
       if (next !== lastCue) {
@@ -38,22 +40,21 @@ export default function TabStage({
       }
     };
 
-    const startPlayback = () => {
-      if (el.readyState === 0) {
-        el.load();
+    const syncPlayback = () => {
+      if (isVisible && !document.hidden) {
+        if (el.readyState === 0) el.load();
+        syncCue();
+        void el.play().catch(() => {});
+      } else {
+        el.pause();
       }
-      syncCue();
-      void el.play().catch(() => {});
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            startPlayback();
-          } else {
-            el.pause();
-          }
+          isVisible = entry.isIntersecting;
+          syncPlayback();
         }
       },
       { threshold: 0.25 },
@@ -61,15 +62,18 @@ export default function TabStage({
 
     observer.observe(el);
     el.addEventListener('timeupdate', syncCue);
+    document.addEventListener('visibilitychange', syncPlayback);
 
     const rect = el.getBoundingClientRect();
     if (rect.bottom > 0 && rect.top < window.innerHeight) {
-      startPlayback();
+      isVisible = true;
+      syncPlayback();
     }
 
     return () => {
       observer.disconnect();
       el.removeEventListener('timeupdate', syncCue);
+      document.removeEventListener('visibilitychange', syncPlayback);
       el.pause();
     };
   }, [video, onCueChange]);
@@ -88,8 +92,9 @@ export default function TabStage({
           height={1080}
           className="block h-full w-full object-contain"
         >
-          <source src={video.webm} type="video/webm" />
-          <source src={video.mp4} type="video/mp4" />
+          {video.sources.map((source) => (
+            <source key={source.src} src={source.src} type={source.type} />
+          ))}
         </video>
       </div>
     );

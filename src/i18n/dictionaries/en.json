@@ -2,6 +2,7 @@
   "common": {
     "metaDescription": "One ecosystem to run your experience business.",
     "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
     "previous": "Previous",
     "next": "Next",
     "notFoundTitle": "Page not found",
@@ -172,7 +173,35 @@
       "widget / Advertising / QR codes /",
       "Agents & partners / HolidayGet",
       "Marketplace"
-    ]
+    ],
+    "hubAlt": "HolidayGet Owner App home screen",
+    "hubBadge": "Owner App · Create once",
+    "nodes": {
+      "storefront": {
+        "label": "Storefront",
+        "alt": "Owner storefront experience page"
+      },
+      "widget": {
+        "label": "Widget",
+        "alt": "Embedded booking widget on an operator website"
+      },
+      "marketplace": {
+        "label": "Marketplace",
+        "alt": "HolidayGet Marketplace tours and activities catalog"
+      },
+      "qr": {
+        "label": "QR",
+        "alt": "On-location kayak rental QR code sign"
+      },
+      "advertising": {
+        "label": "Advertising",
+        "alt": "Social and print advertising campaign creator"
+      },
+      "agents": {
+        "label": "Agents & Partners",
+        "alt": "Hotel partners and travel agencies booking counter display"
+      }
+    }
   },
   "effect": {
     "lead": "The ",

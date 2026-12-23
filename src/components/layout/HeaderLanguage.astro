@@ -1,12 +1,13 @@
 ---
 import { locales, type Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
+import { localizedPath, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Locale;
+  currentPath: string;
 }
 
-const { lang } = Astro.props;
+const { lang, currentPath } = Astro.props;
 const t = useTranslations(lang);
 const common = t('common');
 const nav = t('nav');
@@ -47,17 +48,17 @@ const labels: Record<Locale, string> = {
   <ul class="absolute right-0 z-50 mt-1 min-w-24 rounded-xl bg-white p-1 shadow-card ring-1 ring-line">
     {locales.map((locale) => (
       <li>
-        <button
-          type="button"
-          data-set-lang={locale}
-          aria-current={locale === lang ? 'true' : undefined}
+        <a
+          href={localizedPath(locale, currentPath)}
+          hreflang={locale}
+          aria-current={locale === lang ? 'page' : undefined}
           class:list={[
-            'flex min-h-11 w-full cursor-pointer items-center rounded-lg border-0 bg-transparent px-3 text-left text-[0.9375rem] font-medium',
+            'flex min-h-11 w-full items-center rounded-lg px-3 text-[0.9375rem] font-medium hover:bg-canvas',
             locale === lang ? 'text-ink' : 'text-muted',
           ]}
         >
           {labels[locale]}
-        </button>
+        </a>
       </li>
     ))}
   </ul>

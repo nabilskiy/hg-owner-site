@@ -3,16 +3,22 @@ function handler(event) {
   var uri = request.uri;
   /*__AUTH__*/
 
-  if (uri === '/') {
-    var header = request.headers['accept-language'];
-    var value = header ? header.value : '';
-    var first = value.split(',')[0].split(';')[0].trim().toLowerCase();
-    var lang = first.indexOf('hr') === 0 ? 'hr' : 'en';
+  if (uri === '/en' || uri === '/en/') {
     return {
-      statusCode: 302,
-      statusDescription: 'Found',
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
       headers: {
-        location: { value: '/' + lang + '/' },
+        location: { value: '/' },
+      },
+    };
+  }
+
+  if (uri.indexOf('/en/') === 0) {
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: {
+        location: { value: uri.slice(3) },
       },
     };
   }

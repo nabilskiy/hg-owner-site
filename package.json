@@ -32,8 +32,6 @@
     "@radix-ui/react-tabs": "^1.1.22",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
-    "embla-carousel-react": "^8.6.0",
-    "motion": "^14.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "sharp": "0.35.5",

@@ -368,10 +368,6 @@ const copy = useTranslations(lang)('productSell');
     schedule();
     watchDiagrams();
   });
-  window.addEventListener('hg:lang', () => {
-    renderParallax();
-    watchDiagrams();
-  });
   reduceMotion.addEventListener('change', () => {
     renderParallax();
     watchDiagrams();

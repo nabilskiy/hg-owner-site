@@ -19,9 +19,9 @@ const section = useTranslations(lang)('channels');
 const nodes = [
   {
     id: 'storefront',
-    label: 'Storefront',
+    label: section.nodes.storefront.label,
     src: storefrontUrl,
-    alt: 'Owner storefront experience page',
+    alt: section.nodes.storefront.alt,
     width: 960,
     height: 737,
     aspect: 'aspect-[960/737]',
@@ -34,9 +34,9 @@ const nodes = [
   },
   {
     id: 'widget',
-    label: 'Widget',
+    label: section.nodes.widget.label,
     src: widgetUrl,
-    alt: 'Embedded booking widget on an operator website',
+    alt: section.nodes.widget.alt,
     width: 960,
     height: 747,
     aspect: 'aspect-[960/747]',
@@ -49,9 +49,9 @@ const nodes = [
   },
   {
     id: 'marketplace',
-    label: 'Marketplace',
+    label: section.nodes.marketplace.label,
     src: marketplaceUrl,
-    alt: 'HolidayGet Marketplace tours and activities catalog',
+    alt: section.nodes.marketplace.alt,
     width: 1024,
     height: 685,
     aspect: 'aspect-[1024/685]',
@@ -64,9 +64,9 @@ const nodes = [
   },
   {
     id: 'qr',
-    label: 'QR',
+    label: section.nodes.qr.label,
     src: qrUrl,
-    alt: 'On-location kayak rental QR code sign',
+    alt: section.nodes.qr.alt,
     width: 750,
     height: 989,
     aspect: 'aspect-[750/989]',
@@ -79,9 +79,9 @@ const nodes = [
   },
   {
     id: 'advertising',
-    label: 'Advertising',
+    label: section.nodes.advertising.label,
     src: advertisingUrl,
-    alt: 'Social and print advertising campaign creator',
+    alt: section.nodes.advertising.alt,
     width: 750,
     height: 989,
     aspect: 'aspect-[750/989]',
@@ -94,9 +94,9 @@ const nodes = [
   },
   {
     id: 'agents',
-    label: 'Agents & Partners',
+    label: section.nodes.agents.label,
     src: agentsUrl,
-    alt: 'Hotel partners and travel agencies booking counter display',
+    alt: section.nodes.agents.alt,
     width: 750,
     height: 989,
     aspect: 'aspect-[750/989]',
@@ -127,7 +127,7 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
             .filter((part) => part !== '')
             .map((part) =>
               part.includes('/') ? (
-                <span class="text-[#dc5034]">{part}</span>
+                <span class="text-brand">{part}</span>
               ) : (
                 <span data-fill>{part}</span>
               ),
@@ -192,7 +192,7 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
             <div class="hub-phone-island" aria-hidden="true"></div>
             <img
               src={ownerHubUrl}
-              alt="HolidayGet Owner App home screen"
+              alt={section.hubAlt}
               width="480"
               height="1039"
               loading="lazy"
@@ -205,7 +205,7 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
 
       <div class="hub-badge pointer-events-none absolute top-[84.5%] left-1/2 z-20 -translate-x-1/2">
         <span class="hub-badge-dot" aria-hidden="true"></span>
-        <span>Owner App · Create once</span>
+        <span>{section.hubBadge}</span>
       </div>
 
       <!-- 6 Channel Cards (Native Aspect Ratios) -->
@@ -248,7 +248,7 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
           <div class="hub-phone-island hub-phone-island-sm" aria-hidden="true"></div>
           <img
             src={ownerHubUrl}
-            alt="HolidayGet Owner App home screen"
+            alt={section.hubAlt}
             width="480"
             height="1039"
             loading="lazy"
@@ -260,7 +260,7 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
 
       <div class="hub-badge mt-4">
         <span class="hub-badge-dot" aria-hidden="true"></span>
-        <span>Owner App · Create once</span>
+        <span>{section.hubBadge}</span>
       </div>
 
       <svg
@@ -814,24 +814,11 @@ const tallNodes = [nodes[3], nodes[4], nodes[5]];
       renderHub();
     };
 
-    (section as HTMLElement & { __refreshChannels?: () => void }).__refreshChannels = refresh;
-
     refresh();
     window.addEventListener('scroll', scheduleRender, { passive: true });
     window.addEventListener('resize', refresh, { passive: true });
     reduceMotion.addEventListener('change', refresh);
   }
 
-  function arm() {
-    document.querySelectorAll<HTMLElement>('#channels').forEach(bind);
-  }
-
-  arm();
-  window.addEventListener('hg:lang', () => {
-    document.querySelectorAll<HTMLElement>('#channels').forEach((section) => {
-      const refresh = (section as HTMLElement & { __refreshChannels?: () => void })
-        .__refreshChannels;
-      if (refresh) refresh();
-    });
-  });
+  document.querySelectorAll<HTMLElement>('#channels').forEach(bind);
 </script>

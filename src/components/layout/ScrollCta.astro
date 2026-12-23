@@ -34,7 +34,7 @@ const hero = useTranslations(lang)('hero');
   }
 
   [data-cta-dock].is-docked [data-scroll-cta] a:last-child {
-    border: 1px solid #ddd8d3;
+    border: 1px solid var(--color-border-soft);
   }
 
   [data-scroll-cta].is-floating {
@@ -149,11 +149,6 @@ const hero = useTranslations(lang)('hero');
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     window.addEventListener('hg:hero-ended', update);
-    window.addEventListener('hg:lang', () => {
-      animating = false;
-      if (!visible()) return;
-      place(shouldDock());
-    });
   }
 
   document.querySelectorAll<HTMLElement>('[data-scroll-cta]').forEach(setup);

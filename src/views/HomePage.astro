@@ -1,8 +1,6 @@
 ---
-import Footer from '@/components/layout/Footer.astro';
-import Header from '@/components/layout/Header.astro';
-import { siteName } from '@/config/site';
-import { locales } from '@/i18n/config';
+import posterUrl from '@/assets/hero/hero-channels-poster.webp?url';
+import type { Locale } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Channels from '@/sections/channels/Channels.astro';
@@ -18,103 +16,36 @@ import Pricing from '@/sections/pricing/Pricing.astro';
 import Solutions from '@/sections/solutions/Solutions.astro';
 import SoundFamiliar from '@/sections/sound-familiar/SoundFamiliar.astro';
 
-const pages = locales.map((lang) => {
-  const t = useTranslations(lang);
-  return {
-    lang,
-    title: t('hero').title,
-    description: t('common').metaDescription,
-    faqItems: t('faq').items.map((item) => ({
-      q: item.q,
-      a: 'a' in item ? item.a : undefined,
-    })),
-  };
-});
-
-const english = pages.find((page) => page.lang === 'en');
-if (!english) {
-  throw new Error('Missing English homepage copy');
+interface Props {
+  lang: Locale;
 }
-const localeTitles = Object.fromEntries(
-  pages.map((page) => [page.lang, `${page.title} · ${siteName}`]),
-);
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const faqItems = t('faq').items.map((item) => ({
+  q: item.q,
+  a: 'a' in item ? item.a : undefined,
+}));
 ---
 
-<style is:global>
-  @media (prefers-reduced-motion: no-preference) {
-    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal]:not(.is-revealed) {
-      opacity: 0;
-    }
-
-    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal].is-revealed {
-      animation: hero-reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s)
-        backwards;
-    }
-
-    html[data-hero-reveal] [data-hero-reveal-root] [data-reveal='fade'].is-revealed {
-      animation-name: hero-reveal-fade;
-    }
-  }
-
-  @keyframes hero-reveal-up {
-    from {
-      opacity: 0;
-      translate: 0 2.5rem;
-    }
-  }
-
-  @keyframes hero-reveal-fade {
-    from {
-      opacity: 0;
-    }
-  }
-</style>
-
 <BaseLayout
-  lang="en"
-  title={english.title}
-  description={english.description}
-  faqItems={english.faqItems}
+  lang={lang}
+  title={t('hero').title}
+  description={t('common').metaDescription}
+  faqItems={faqItems}
   canonicalPath="/"
-  localeTitles={localeTitles}
+  preloadImage={{ href: posterUrl, type: 'image/webp' }}
 >
-  <Fragment slot="header">
-    {pages.map((page) => (
-      <div data-locale={page.lang}>
-        <Header lang={page.lang} />
-        <div class="h-20" aria-hidden="true"></div>
-      </div>
-    ))}
-  </Fragment>
-  <script is:inline>
-    document.documentElement.dataset.heroReveal = '1';
-    window.setTimeout(function () {
-      if (document.documentElement.dataset.heroRevealStarted !== '1') {
-        delete document.documentElement.dataset.heroReveal;
-      }
-    }, 3000);
-  </script>
-  {pages.map((page) => (
-    <div data-locale={page.lang}>
-      <Hero lang={page.lang} />
-      <SoundFamiliar lang={page.lang} />
-      <OwnerIntro lang={page.lang} />
-      <OwnerApp lang={page.lang} />
-      <CreateOnce lang={page.lang} />
-      <Channels lang={page.lang} />
-      <Effect lang={page.lang} />
-      <Solutions lang={page.lang} />
-      <GettingStarted lang={page.lang} />
-      <Ecosystem lang={page.lang} />
-      <Pricing lang={page.lang} />
-      <Faq lang={page.lang} />
-    </div>
-  ))}
-  <Fragment slot="footer">
-    {pages.map((page) => (
-      <div data-locale={page.lang}>
-        <Footer lang={page.lang} />
-      </div>
-    ))}
-  </Fragment>
+  <Hero lang={lang} />
+  <SoundFamiliar lang={lang} />
+  <OwnerIntro lang={lang} />
+  <OwnerApp lang={lang} />
+  <CreateOnce lang={lang} />
+  <Channels lang={lang} />
+  <Effect lang={lang} />
+  <Solutions lang={lang} />
+  <GettingStarted lang={lang} />
+  <Ecosystem lang={lang} />
+  <Pricing lang={lang} />
+  <Faq lang={lang} />
 </BaseLayout>

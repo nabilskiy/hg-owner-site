@@ -19,7 +19,15 @@ export function useTranslations(lang: Locale) {
   };
 }
 
-export function localizedPath(_lang: Locale, path: string): string {
+export function stripLocalePrefix(pathname: string): string {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length > 0 && locales.some((locale) => locale === parts[0])) {
+    parts.shift();
+  }
+  return parts.length === 0 ? '/' : `/${parts.join('/')}`;
+}
+
+export function localizedPath(lang: Locale, path: string): string {
   if (/^https?:\/\//.test(path)) {
     return path;
   }
@@ -27,16 +35,11 @@ export function localizedPath(_lang: Locale, path: string): string {
   const hashIndex = path.indexOf('#');
   const hash = hashIndex >= 0 ? path.slice(hashIndex) : '';
   const pathname = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
-  const normalized =
-    pathname === '' || pathname === '/'
-      ? '/'
-      : pathname.startsWith('/')
-        ? pathname
-        : `/${pathname}`;
+  const base = stripLocalePrefix(pathname);
 
-  if (normalized === '/') {
-    return hash ? `/${hash}` : '/';
+  if (lang === defaultLocale) {
+    return base === '/' ? (hash ? `/${hash}` : '/') : `${base}${hash}`;
   }
 
-  return `${normalized}${hash}`;
+  return base === '/' ? (hash ? `/${lang}/${hash}` : `/${lang}/`) : `/${lang}${base}${hash}`;
 }

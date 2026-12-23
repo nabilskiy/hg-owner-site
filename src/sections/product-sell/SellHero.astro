@@ -9,13 +9,19 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const copy = useTranslations(lang)('productSell');
-const hero = useTranslations(lang)('hero');
+const t = useTranslations(lang);
+const copy = t('productSell');
+const common = t('common');
+const hero = t('hero');
 ---
 
 <div class="sell-intro" data-intro>
   <div class="sell-intro-top bg-white" data-intro-top>
-    <nav aria-label="Breadcrumb" class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-20" data-reveal>
+    <nav
+      aria-label={common.breadcrumb}
+      class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-20"
+      data-reveal
+    >
       <ol class="flex items-center gap-2 text-sm text-ink">
         <li>
           <a href={localizedPath(lang, '/')} class="link-draw">
@@ -50,6 +56,9 @@ const hero = useTranslations(lang)('hero');
       src={bannerUrl}
       width="1600"
       height="1080"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
       alt={copy.bannerAlt}
       draggable="false"
     />
@@ -219,14 +228,11 @@ const hero = useTranslations(lang)('hero');
     visible: number;
   };
 
-  const measures: Array<() => void> = [];
-
   function bind(intro: HTMLElement) {
-    const locale = intro.closest('[data-locale]');
     const top = intro.querySelector<HTMLElement>('[data-intro-top]');
     const photo = intro.querySelector<HTMLElement>('[data-intro-photo]');
     const slogan = intro.querySelector<HTMLElement>('[data-intro-slogan]');
-    const panel = locale?.querySelector<HTMLElement>('[data-intro-panel]');
+    const panel = document.querySelector<HTMLElement>('[data-intro-panel]');
     const title = panel?.querySelector<HTMLElement>('[data-intro-title]');
     if (!top || !photo || !slogan || !panel || !title) return;
 
@@ -323,7 +329,6 @@ const hero = useTranslations(lang)('hero');
       render();
     };
 
-    measures.push(measure);
     measure();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
@@ -337,5 +342,4 @@ const hero = useTranslations(lang)('hero');
   }
 
   document.querySelectorAll<HTMLElement>('[data-intro]').forEach(bind);
-  window.addEventListener('hg:lang', () => measures.forEach((measure) => measure()));
 </script>
