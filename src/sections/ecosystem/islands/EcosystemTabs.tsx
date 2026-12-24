@@ -30,8 +30,17 @@ export default function EcosystemTabs({
   const first = tabs[0]?.id ?? 'sell';
   const [value, setValue] = useState(first);
   const [activeCue, setActiveCue] = useState<number | null>(DEMO_VIDEOS[first] ? 0 : null);
+  const [isDesktop, setIsDesktop] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
 
   useEffect(() => {
     setActiveCue(DEMO_VIDEOS[value] ? 0 : null);
@@ -97,20 +106,30 @@ export default function EcosystemTabs({
             <Tabs.Content
               key={tab.id}
               value={tab.id}
-              className="grid items-start gap-8 outline-none motion-safe:data-[state=active]:animate-[ecosystem-in_480ms_cubic-bezier(0.22,1,0.36,1)_both] lg:grid-cols-2 lg:items-center lg:gap-16"
+              className="grid grid-cols-1 gap-6 outline-none motion-safe:data-[state=active]:animate-[ecosystem-in_480ms_cubic-bezier(0.22,1,0.36,1)_both] lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0"
             >
-              <div className="min-h-0">
+              <div className="min-w-0 lg:col-start-1 lg:row-start-1 lg:self-end">
                 {tab.title ? (
                   <h3 className="text-ink text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] whitespace-pre-line lg:text-[3.125rem] lg:leading-[3.25rem] lg:tracking-[-0.0625rem]">
                     {tab.title}
                   </h3>
                 ) : null}
-                <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6">
+              </div>
+
+              <div
+                className="min-h-[17.5rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0 lg:self-center"
+                aria-hidden="true"
+              >
+                <TabStage id={tab.id} onCueChange={tab.id === value ? setActiveCue : undefined} />
+              </div>
+
+              <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start lg:pt-6">
+                <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 sm:gap-y-6">
                   {(tab.features.length > 0
                     ? tab.features
                     : tab.points.map((point) => ({ title: point, body: '' }))
                   ).map((feature, idx) => {
-                    const hasSync = tab.id === value && activeCue !== null;
+                    const hasSync = isDesktop && tab.id === value && activeCue !== null;
                     const isActive = hasSync && activeCue === idx;
                     return (
                       <li
@@ -150,9 +169,6 @@ export default function EcosystemTabs({
                     {tab.learnMore} <span aria-hidden="true">→</span>
                   </a>
                 ) : null}
-              </div>
-              <div className="min-h-[17.5rem] lg:min-h-0 lg:self-center" aria-hidden="true">
-                <TabStage id={tab.id} onCueChange={tab.id === value ? setActiveCue : undefined} />
               </div>
             </Tabs.Content>
           ))}

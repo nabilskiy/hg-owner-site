@@ -25,8 +25,7 @@ export const externalLinks = {
   appStore: 'https://example.com/app-store',
 } as const;
 
-export const productMenu = [
-  'allFeatures',
+export const productZoneIds = [
   'sell',
   'manage',
   'customers',
@@ -35,10 +34,14 @@ export const productMenu = [
   'marketplace',
 ] as const;
 
+export const resourceMenuIds = ['helpCenter', 'guides', 'faq', 'blog', 'contact'] as const;
+
+export const productMenu = ['allFeatures', ...productZoneIds] as const;
+
 export const navItems = [
-  { key: 'product', href: '/#ecosystem', disclosure: true },
+  { key: 'product', href: '/product/features', disclosure: true },
   { key: 'solutions', href: '/#solutions', disclosure: true },
-  { key: 'marketplace', href: '/#ecosystem', disclosure: false },
+  { key: 'marketplace', href: '/product/features#marketplace', disclosure: false },
   { key: 'pricing', href: '/#pricing', disclosure: false },
   { key: 'resources', href: '/#faq', disclosure: true },
 ] as const;
@@ -46,12 +49,12 @@ export const navItems = [
 export const footerHrefs: Record<string, string> = {
   allFeatures: '/product/features',
   sell: '/product/sell',
-  manage: '/#ecosystem',
-  customers: '/#ecosystem',
-  payments: '/#ecosystem',
-  insights: '/#ecosystem',
-  marketplace: '/#ecosystem',
-  aiAssistant: '/#ecosystem',
+  manage: '/product/features#manage',
+  customers: '/product/features#customers',
+  payments: '/product/features#payments',
+  insights: '/product/features#insights',
+  marketplace: '/product/features#marketplace',
+  aiAssistant: '/product/features#ai',
   tours: '/#solutions',
   events: '/#solutions',
   transport: '/#solutions',

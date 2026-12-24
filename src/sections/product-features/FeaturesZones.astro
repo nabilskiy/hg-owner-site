@@ -14,24 +14,66 @@ const copy = useTranslations(lang)('productFeatures');
 
 {copy.zones.map((zone) => {
   const demo = DEMO_VIDEOS[zone.id];
+  const textCol = zone.visual === 'start' ? 'lg:col-start-2' : 'lg:col-start-1';
+  const visualCol = zone.visual === 'start' ? 'lg:col-start-1' : 'lg:col-start-2';
   return (
-    <section class="bg-canvas" data-feature-zone={demo ? zone.id : undefined}>
-      <div class="mx-auto grid max-w-[90rem] items-center gap-8 px-5 py-8 lg:grid-cols-2 lg:gap-16 lg:px-[5rem] lg:py-10">
-        <div class:list={[zone.visual === 'start' && 'lg:order-2']}>
+    <section
+      id={zone.id}
+      class="scroll-mt-24 bg-canvas"
+      data-feature-zone={demo ? zone.id : undefined}
+    >
+      <div class="mx-auto grid max-w-[90rem] grid-cols-1 gap-6 px-5 py-8 lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-16 lg:gap-y-0 lg:px-[5rem] lg:py-10">
+        <div class:list={['min-w-0 lg:row-start-1 lg:self-end', textCol]}>
           <p class="text-sm font-semibold tracking-[0.04em] text-ink">{zone.eyebrow}</p>
           <h2 class="mt-3 max-w-[16ch] text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem] lg:leading-[1.1]">
             {zone.title}
           </h2>
-          <ul class="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+        </div>
+
+        <div class:list={['min-w-0 lg:row-span-2 lg:row-start-1 lg:self-center', visualCol]}>
+          <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
+            {demo ? (
+              <video
+                data-demo-video
+                data-cues={demo.cues.join(',')}
+                poster={demo.poster}
+                width="1080"
+                height="1080"
+                muted
+                loop
+                playsinline
+                preload="none"
+                class="block h-full w-full object-contain"
+              >
+                {demo.sources.map((source) => (
+                  <source src={source.src} type={source.type} />
+                ))}
+              </video>
+            ) : (
+              <img
+                src={placeholderUrl}
+                alt=""
+                width="554"
+                height="554"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-contain"
+              />
+            )}
+          </div>
+        </div>
+
+        <div class:list={['min-w-0 lg:row-start-2 lg:self-start lg:pt-6', textCol]}>
+          <ul class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
             {zone.features.map((feature, idx) => (
               <li
                 data-feature-item={demo ? idx : undefined}
                 class:list={[
                   'group flex items-start gap-3 transition-opacity duration-300',
-                  demo && 'data-[dim=true]:opacity-65',
+                  demo && 'lg:data-[dim=true]:opacity-65',
                 ]}
               >
-                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-teal-soft text-[0.6875rem] leading-none font-semibold text-teal-dark transition-all duration-300 group-data-[active=true]:scale-110 group-data-[active=true]:bg-teal group-data-[active=true]:text-white group-data-[active=true]:shadow-[0_0_0_4px_rgba(26,181,193,0.18)]">
+                <span class="grid size-[1.375rem] shrink-0 place-items-center rounded-full bg-teal-soft text-[0.6875rem] leading-none font-semibold text-teal-dark transition-all duration-300 lg:group-data-[active=true]:scale-110 lg:group-data-[active=true]:bg-teal lg:group-data-[active=true]:text-white lg:group-data-[active=true]:shadow-[0_0_0_4px_rgba(26,181,193,0.18)]">
                   ✓
                 </span>
                 <span class="min-w-0">
@@ -52,42 +94,6 @@ const copy = useTranslations(lang)('productFeatures');
             {copy.learnMore} <span aria-hidden="true">→</span>
           </a>
         </div>
-        {demo ? (
-          <div class:list={['min-w-0', zone.visual === 'start' && 'lg:order-1']}>
-            <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
-              <video
-                data-demo-video
-                data-cues={demo.cues.join(',')}
-                poster={demo.poster}
-                width="1080"
-                height="1080"
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                class="block h-full w-full object-contain"
-              >
-                {demo.sources.map((source) => (
-                  <source src={source.src} type={source.type} />
-                ))}
-              </video>
-            </div>
-          </div>
-        ) : (
-          <div class:list={['min-w-0', zone.visual === 'start' && 'lg:order-1']}>
-            <div class="relative mx-auto aspect-square w-full max-w-[36rem]">
-              <img
-                src={placeholderUrl}
-                alt=""
-                width="554"
-                height="554"
-                loading="lazy"
-                decoding="async"
-                class="absolute inset-0 h-full w-full object-contain"
-              />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -96,61 +102,178 @@ const copy = useTranslations(lang)('productFeatures');
 <script>
   import { getCueIndex } from '@/sections/ecosystem/demoVideos';
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  interface ZoneState {
+    zone: HTMLElement;
+    video: HTMLVideoElement;
+    items: HTMLElement[];
+    cues: number[];
+    loaded: boolean;
+    started: boolean;
+    ratio: number;
+    lastActive: number;
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
   const zones = [...document.querySelectorAll<HTMLElement>('[data-feature-zone]')];
 
-  if (!reduced && zones.length > 0) {
-    const controllers: Array<() => void> = [];
-
-    zones.forEach((zone) => {
-      const video = zone.querySelector<HTMLVideoElement>('[data-demo-video]');
-      if (!video) return;
-      const items = [...zone.querySelectorAll<HTMLElement>('[data-feature-item]')];
-      const cues = (video.dataset.cues ?? '')
+  const states: ZoneState[] = [];
+  for (const zone of zones) {
+    const video = zone.querySelector<HTMLVideoElement>('[data-demo-video]');
+    if (!video) continue;
+    states.push({
+      zone,
+      video,
+      items: [...zone.querySelectorAll<HTMLElement>('[data-feature-item]')],
+      cues: (video.dataset.cues ?? '')
         .split(',')
         .map((n) => Number(n))
-        .filter((n) => Number.isFinite(n));
+        .filter((n) => Number.isFinite(n)),
+      loaded: false,
+      started: false,
+      ratio: 0,
+      lastActive: -1,
+    });
+  }
 
-      let lastActive = -1;
-      let isVisible = false;
+  if (states.length > 0) {
+    const byVideo = new Map<Element, ZoneState>(states.map((s) => [s.video, s]));
 
-      const syncCue = () => {
-        if (cues.length === 0) return;
-        const active = getCueIndex(video.currentTime, cues);
-        if (active === lastActive) return;
-        lastActive = active;
-        items.forEach((item, idx) => {
-          item.dataset.active = idx === active ? 'true' : 'false';
-          item.dataset.dim = idx === active ? 'false' : 'true';
+    const ensureLoaded = (state: ZoneState) => {
+      if (state.loaded) return;
+      state.loaded = true;
+      state.video.load();
+    };
+
+    const clearHighlights = (state: ZoneState) => {
+      state.lastActive = -1;
+      state.items.forEach((item) => {
+        delete item.dataset.active;
+        delete item.dataset.dim;
+      });
+    };
+
+    const syncCue = (state: ZoneState) => {
+      if (!desktopQuery.matches) {
+        clearHighlights(state);
+        return;
+      }
+      if (state.cues.length === 0) return;
+      const active = getCueIndex(state.video.currentTime, state.cues);
+      if (active === state.lastActive) return;
+      state.lastActive = active;
+      state.items.forEach((item, idx) => {
+        item.dataset.active = idx === active ? 'true' : 'false';
+        item.dataset.dim = idx === active ? 'false' : 'true';
+      });
+    };
+
+    const resetState = (state: ZoneState) => {
+      state.video.currentTime = 0;
+      state.started = false;
+      clearHighlights(state);
+    };
+
+    const pickActive = () => {
+      if (reduceMotion.matches || document.hidden) {
+        states.forEach((state) => {
+          state.video.pause();
+          if (reduceMotion.matches) resetState(state);
         });
-      };
+        return;
+      }
 
-      const syncPlayback = () => {
-        if (isVisible && !document.hidden) {
-          syncCue();
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
+      const minRatio = desktopQuery.matches ? 0.55 : 0.45;
+      const viewportCenter = window.innerHeight / 2;
+      let winner: ZoneState | null = null;
+      let bestDistance = Number.POSITIVE_INFINITY;
+
+      for (const state of states) {
+        if (state.ratio < minRatio) continue;
+        const rect = state.video.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - viewportCenter);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          winner = state;
         }
-      };
+      }
 
-      controllers.push(syncPlayback);
-      video.addEventListener('timeupdate', syncCue);
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            isVisible = entry.isIntersecting;
-            syncPlayback();
+      for (const state of states) {
+        if (state === winner) {
+          ensureLoaded(state);
+          if (!state.started) {
+            state.video.currentTime = 0;
+            state.started = true;
+            state.lastActive = -1;
           }
-        },
-        { threshold: 0.25 },
-      );
-      observer.observe(video);
+          syncCue(state);
+          void state.video.play().catch(() => {});
+        } else {
+          state.video.pause();
+          if (state.ratio === 0 && state.started) {
+            resetState(state);
+          }
+        }
+      }
+    };
+
+    states.forEach((state) => {
+      state.video.addEventListener('timeupdate', () => {
+        if (state.started) syncCue(state);
+      });
     });
 
-    document.addEventListener('visibilitychange', () => {
-      controllers.forEach((sync) => sync());
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (reduceMotion.matches) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const state = byVideo.get(entry.target);
+          if (state) ensureLoaded(state);
+          preloadObserver.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '350px 0px', threshold: 0 },
+    );
+
+    const focusObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const state = byVideo.get(entry.target);
+          if (state) state.ratio = entry.intersectionRatio;
+        }
+        pickActive();
+      },
+      { threshold: [0, 0.15, 0.3, 0.45, 0.55, 0.75, 1] },
+    );
+
+    states.forEach((state) => {
+      preloadObserver.observe(state.video);
+      focusObserver.observe(state.video);
     });
+
+    let rafId = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (rafId) return;
+        const visibleCount = states.reduce((acc, s) => acc + (s.ratio > 0 ? 1 : 0), 0);
+        if (visibleCount < 2) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          pickActive();
+        });
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('visibilitychange', pickActive);
+    desktopQuery.addEventListener('change', () => {
+      if (!desktopQuery.matches) {
+        states.forEach(clearHighlights);
+      }
+      pickActive();
+    });
+    reduceMotion.addEventListener('change', pickActive);
   }
 </script>

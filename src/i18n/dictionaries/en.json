@@ -29,7 +29,35 @@
     "resources": "Resources",
     "forTravelers": "For travelers",
     "startSelling": "Start selling",
-    "allFeatures": "All Features"
+    "allFeatures": "All Features",
+    "mega": {
+      "productDescriptions": {
+        "sell": "Storefront, widget, QR & partners",
+        "manage": "Calendar, slots, team & check-in",
+        "customers": "Inbox, promos & guest history",
+        "payments": "Online, on-site, invoices & refunds",
+        "insights": "Revenue, sources & reports",
+        "marketplace": "Extra channel, shared capacity"
+      },
+      "productEyebrow": "Connected system",
+      "productHighlightTitle": "All Features",
+      "productHighlightBody": "One booking updates availability, calendar, guest profile, payments and analytics.",
+      "productHighlightCta": "Explore full platform",
+      "productAiTitle": "Create with AI",
+      "productAiBody": "Draft Experiences from your notes & photos",
+      "solutionsBadge": "150+",
+      "solutionsCta": "See all features",
+      "resourceDescriptions": {
+        "helpCenter": "Setup guides and troubleshooting",
+        "guides": "Playbooks for direct bookings",
+        "faq": "Quick answers before you start",
+        "blog": "Product updates and Owner stories",
+        "contact": "Talk with the HolidayGet team"
+      },
+      "resourcesStartTitle": "Start in 4 steps",
+      "resourcesStartBody": "Register, create once, publish everywhere and receive bookings.",
+      "resourcesStartCta": "See how it works"
+    }
   },
   "hero": {
     "title": "One phone. A whole lot of business.",
