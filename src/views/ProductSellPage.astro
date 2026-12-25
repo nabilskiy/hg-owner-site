@@ -1,52 +1,12 @@
 ---
-import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
 import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Faq from '@/sections/faq/Faq.astro';
-import SellBanner from '@/sections/product-sell/SellBanner.astro';
-import SellCarousel from '@/sections/product-sell/SellCarousel.astro';
-import SellExplore from '@/sections/product-sell/SellExplore.astro';
-import SellHero from '@/sections/product-sell/SellHero.astro';
-import SellSource from '@/sections/product-sell/SellSource.astro';
-import SellSteps from '@/sections/product-sell/SellSteps.astro';
+import ProductPage from '@/views/ProductPage.astro';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const copy = useTranslations(lang)('productSell');
-const faqItems = copy.faq.flatMap((item) =>
-  'a' in item && item.a ? [{ q: item.q, a: item.a }] : [],
-);
-const displayFaqItems = copy.faq.map((item) => ({
-  q: item.q,
-  a: 'a' in item && item.a ? item.a : copy.answerPending,
-}));
 ---
 
-<BaseLayout
-  lang={lang}
-  title={copy.title}
-  description={copy.description}
-  faqItems={faqItems}
-  canonicalPath="/product/sell"
-  preloadImage={{ href: bannerUrl, type: 'image/webp' }}
->
-  <SellHero lang={lang} />
-  <SellSource lang={lang} />
-  <SellCarousel lang={lang} />
-  <SellExplore lang={lang} />
-  <SellSteps lang={lang} />
-  <SellBanner lang={lang} />
-  <Faq
-    lang={lang}
-    title={copy.faqTitle}
-    description={copy.faqIntro}
-    items={displayFaqItems}
-    openFirst={false}
-    variant="compact"
-    reveal
-  />
-</BaseLayout>
+<ProductPage lang={lang} page="sell" />

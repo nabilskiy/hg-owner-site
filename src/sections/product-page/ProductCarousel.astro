@@ -1,6 +1,4 @@
 ---
-import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
 import storefrontUrl from '@/assets/product-sell/screens/storefront.webp?url';
 import widgetUrl from '@/assets/product-sell/screens/booking-widget.webp?url';
 import linksUrl from '@/assets/product-sell/screens/links-qr.webp?url';
@@ -8,14 +6,23 @@ import marketplaceUrl from '@/assets/product-sell/screens/marketplace.webp?url';
 import agentsUrl from '@/assets/product-sell/screens/agents.webp?url';
 import advertisingUrl from '@/assets/product-sell/screens/advertising.webp?url';
 
-interface Props {
-  lang: Locale;
+interface Slide {
+  eyebrow: string;
+  title: string;
+  alt: string;
+  tab: string;
 }
 
-const { lang } = Astro.props;
-const copy = useTranslations(lang)('productSell');
+interface Props {
+  carouselLabel: string;
+  previous: string;
+  next: string;
+  slides: readonly Slide[];
+}
+
+const { carouselLabel, previous, next, slides: slideCopy } = Astro.props;
 const screens = [storefrontUrl, widgetUrl, linksUrl, marketplaceUrl, agentsUrl, advertisingUrl];
-const slides = copy.slides.map((slide, index) => ({
+const slides = slideCopy.map((slide, index) => ({
   ...slide,
   src: screens[index] ?? storefrontUrl,
   active: index === 1,
@@ -24,31 +31,31 @@ const slides = copy.slides.map((slide, index) => ({
 
 <section
   class="overflow-clip bg-white pt-12 pb-12 lg:py-20"
-  data-sell-carousel
-  data-sell-autoplay="3000"
+  data-product-carousel
+  data-product-autoplay="3000"
   aria-roledescription="carousel"
-  aria-label={copy.carouselLabel}
+  aria-label={carouselLabel}
 >
   <div
     class="relative mx-auto h-[28.125rem] touch-pan-y lg:h-[34.5625rem]"
-    data-sell-stage
+    data-product-stage
     data-reveal
   >
     <ul class="relative h-full">
       {slides.map((slide, index) => (
         <li
-          data-sell-slide
-          class:list={['sell-slide', { 'is-active': slide.active }]}
+          data-product-slide
+          class:list={['product-slide', { 'is-active': slide.active }]}
           style={`--offset:${index - 1}`}
         >
-          <div class="sell-card">
-            <div class="sell-phone">
+          <div class="product-card">
+            <div class="product-phone">
               <img
                 src={slide.src}
                 width="375"
                 height="812"
                 alt={slide.alt}
-                class="sell-phone-screen"
+                class="product-phone-screen"
                 draggable="false"
                 loading="lazy"
               />
@@ -62,9 +69,9 @@ const slides = copy.slides.map((slide, index) => ({
   <div class="relative mx-auto mt-6 grid max-w-[40rem] px-5 text-center lg:px-0" aria-live="polite">
     {slides.map((slide) => (
       <div
-        data-sell-caption
-        data-sell-hold
-        class:list={['sell-caption', { 'is-active': slide.active }]}
+        data-product-caption
+        data-product-hold
+        class:list={['product-caption', { 'is-active': slide.active }]}
       >
         <p class="text-sm font-medium text-[#02183d]">{slide.eyebrow}</p>
         <h3 class="text-lg font-semibold tracking-[-0.01em] text-[#02183d] lg:text-2xl">
@@ -77,10 +84,10 @@ const slides = copy.slides.map((slide, index) => ({
   <div class="mx-auto mt-6 flex max-w-[90rem] items-center justify-center gap-2 px-5 lg:mt-10 lg:gap-6 lg:px-[3.75rem]">
     <button
       type="button"
-      data-sell-prev
-      data-sell-hold
+      data-product-prev
+      data-product-hold
       class="grid size-10 shrink-0 place-items-center rounded-full border-0 bg-[#efefec] text-[#a3a38f] hover:text-ink lg:size-[3.25rem]"
-      aria-label={copy.previous}
+      aria-label={previous}
     >
       <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true">
         <path
@@ -93,14 +100,14 @@ const slides = copy.slides.map((slide, index) => ({
         ></path>
       </svg>
     </button>
-    <ul class="sell-tabs flex min-w-0 gap-2" data-sell-tabs data-sell-hold>
+    <ul class="product-tabs flex min-w-0 gap-2" data-product-tabs data-product-hold>
       {slides.map((slide) => (
         <li>
           <button
             type="button"
-            data-sell-tab
+            data-product-tab
             data-label={slide.tab}
-            class:list={['sell-tab', { 'is-active': slide.active }]}
+            class:list={['product-tab', { 'is-active': slide.active }]}
             aria-current={slide.active ? 'true' : undefined}
           >
             {slide.tab}
@@ -110,10 +117,10 @@ const slides = copy.slides.map((slide, index) => ({
     </ul>
     <button
       type="button"
-      data-sell-next
-      data-sell-hold
+      data-product-next
+      data-product-hold
       class="grid size-10 shrink-0 place-items-center rounded-full border-0 bg-[#efefec] text-[#a3a38f] hover:text-ink lg:size-[3.25rem]"
-      aria-label={copy.next}
+      aria-label={next}
     >
       <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true">
         <path
@@ -130,7 +137,7 @@ const slides = copy.slides.map((slide, index) => ({
 </section>
 
 <style>
-  .sell-slide {
+  .product-slide {
     position: absolute;
     top: 0;
     left: calc(50% - 7.75rem);
@@ -141,7 +148,7 @@ const slides = copy.slides.map((slide, index) => ({
     cursor: pointer;
   }
 
-  .sell-card {
+  .product-card {
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -153,7 +160,7 @@ const slides = copy.slides.map((slide, index) => ({
     transition: background-color 400ms ease;
   }
 
-  .sell-phone {
+  .product-phone {
     flex-shrink: 0;
     width: 12.5rem;
     padding: 0.625rem;
@@ -162,7 +169,7 @@ const slides = copy.slides.map((slide, index) => ({
     box-shadow: 0 0.8125rem 2rem rgb(0 0 0 / 16%);
   }
 
-  .sell-phone-screen {
+  .product-phone-screen {
     width: 100%;
     aspect-ratio: 375 / 812;
     object-fit: cover;
@@ -170,15 +177,15 @@ const slides = copy.slides.map((slide, index) => ({
     border-radius: 1.5rem;
   }
 
-  .sell-slide.is-active {
+  .product-slide.is-active {
     cursor: default;
   }
 
-  .sell-slide.is-active .sell-card {
+  .product-slide.is-active .product-card {
     background: #ece4d5;
   }
 
-  .sell-caption {
+  .product-caption {
     display: flex;
     visibility: hidden;
     flex-direction: column;
@@ -192,7 +199,7 @@ const slides = copy.slides.map((slide, index) => ({
       transform 0s linear 600ms;
   }
 
-  .sell-caption.is-active {
+  .product-caption.is-active {
     visibility: visible;
     opacity: 1;
     transform: translateY(0);
@@ -202,7 +209,7 @@ const slides = copy.slides.map((slide, index) => ({
       transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 600ms;
   }
 
-  .sell-tabs {
+  .product-tabs {
     position: relative;
     flex: 1 1 0;
     overflow-x: auto;
@@ -210,11 +217,11 @@ const slides = copy.slides.map((slide, index) => ({
     scrollbar-width: none;
   }
 
-  .sell-tabs::-webkit-scrollbar {
+  .product-tabs::-webkit-scrollbar {
     display: none;
   }
 
-  .sell-tab {
+  .product-tab {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -228,7 +235,7 @@ const slides = copy.slides.map((slide, index) => ({
     border-radius: 1rem;
   }
 
-  .sell-tab::after {
+  .product-tab::after {
     visibility: hidden;
     height: 0;
     overflow: hidden;
@@ -236,7 +243,7 @@ const slides = copy.slides.map((slide, index) => ({
     content: attr(data-label);
   }
 
-  .sell-tab.is-active {
+  .product-tab.is-active {
     padding-inline: 1.5625rem;
     font-weight: 600;
     color: #3b342e;
@@ -245,31 +252,31 @@ const slides = copy.slides.map((slide, index) => ({
   }
 
   @media (min-width: 1024px) {
-    .sell-slide {
+    .product-slide {
       left: calc(50% - 12.5rem);
       width: 25rem;
       height: 34.5625rem;
       transform-origin: 50% calc(34.5625rem / 2 + 326.875rem);
     }
 
-    .sell-card {
+    .product-card {
       padding-top: 1.5rem;
     }
 
-    .sell-phone {
+    .product-phone {
       width: 15.25rem;
       border-radius: 2rem;
     }
 
-    .sell-tabs {
+    .product-tabs {
       flex: none;
       overflow: visible;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sell-caption,
-    .sell-caption.is-active {
+    .product-caption,
+    .product-caption.is-active {
       transition: none;
     }
   }
@@ -289,18 +296,18 @@ const slides = copy.slides.map((slide, index) => ({
 
   function init(carousel: HTMLElement) {
     if (carousel.dataset.armed || carousel.offsetHeight === 0) return;
-    const stage = carousel.querySelector<HTMLElement>('[data-sell-stage]');
-    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-sell-slide]')];
+    const stage = carousel.querySelector<HTMLElement>('[data-product-stage]');
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-product-slide]')];
     if (!stage || slides.length < 2) return;
     carousel.dataset.armed = '1';
 
-    const captions = [...carousel.querySelectorAll<HTMLElement>('[data-sell-caption]')];
-    const tabs = [...carousel.querySelectorAll<HTMLElement>('[data-sell-tab]')];
-    const holders = [...carousel.querySelectorAll<HTMLElement>('[data-sell-hold]')];
-    const tabList = carousel.querySelector<HTMLElement>('[data-sell-tabs]');
+    const captions = [...carousel.querySelectorAll<HTMLElement>('[data-product-caption]')];
+    const tabs = [...carousel.querySelectorAll<HTMLElement>('[data-product-tab]')];
+    const holders = [...carousel.querySelectorAll<HTMLElement>('[data-product-hold]')];
+    const tabList = carousel.querySelector<HTMLElement>('[data-product-tabs]');
     const live = captions[0]?.parentElement ?? null;
-    const autoplay = carousel.dataset.sellAutoplay !== undefined;
-    const delay = Number(carousel.dataset.sellAutoplay) || AUTOPLAY_DELAY;
+    const autoplay = carousel.dataset.productAutoplay !== undefined;
+    const delay = Number(carousel.dataset.productAutoplay) || AUTOPLAY_DELAY;
     const count = slides.length;
     const half = count / 2;
     let timer = 0;
@@ -412,10 +419,10 @@ const slides = copy.slides.map((slide, index) => ({
     };
 
     carousel
-      .querySelector('[data-sell-prev]')
+      .querySelector('[data-product-prev]')
       ?.addEventListener('click', () => animateTo(target - 1));
     carousel
-      .querySelector('[data-sell-next]')
+      .querySelector('[data-product-next]')
       ?.addEventListener('click', () => animateTo(target + 1));
     tabs.forEach((tab, index) => tab.addEventListener('click', () => goTo(index)));
     slides.forEach((slide, index) =>
@@ -506,7 +513,7 @@ const slides = copy.slides.map((slide, index) => ({
   }
 
   function arm() {
-    document.querySelectorAll<HTMLElement>('[data-sell-carousel]').forEach(init);
+    document.querySelectorAll<HTMLElement>('[data-product-carousel]').forEach(init);
   }
 
   arm();

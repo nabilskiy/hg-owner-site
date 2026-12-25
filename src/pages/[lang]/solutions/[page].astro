@@ -1,0 +1,19 @@
+---
+import { isSolutionPageId, solutionPageIds } from '@/config/site';
+import { defaultLocale, isLocale, locales } from '@/i18n/config';
+import SolutionPage from '@/views/SolutionPage.astro';
+
+export function getStaticPaths() {
+  return locales
+    .filter((lang) => lang !== defaultLocale)
+    .flatMap((lang) => solutionPageIds.map((page) => ({ params: { lang, page } })));
+}
+
+const lang = Astro.params.lang;
+const page = Astro.params.page;
+if (!isLocale(lang) || !isSolutionPageId(page)) {
+  throw new Error('Unsupported locale or solution page');
+}
+---
+
+<SolutionPage lang={lang} page={page} />

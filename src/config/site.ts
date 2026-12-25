@@ -34,6 +34,80 @@ export const productZoneIds = [
   'marketplace',
 ] as const;
 
+export const productPageIds = [
+  'sell',
+  'manage',
+  'customers',
+  'payments',
+  'insights',
+  'ai',
+] as const;
+
+export type ProductPageId = (typeof productPageIds)[number];
+
+export const extraProductPageIds = ['manage', 'customers', 'payments', 'insights', 'ai'] as const;
+
+export type ExtraProductPageId = (typeof extraProductPageIds)[number];
+
+export const productPagePaths: Record<ProductPageId, string> = {
+  sell: '/product/sell',
+  manage: '/product/manage',
+  customers: '/product/customers',
+  payments: '/product/payments',
+  insights: '/product/insights',
+  ai: '/product/ai',
+};
+
+export const productPageBands: Record<ProductPageId, { band: string; bandFill: string }> = {
+  sell: { band: '#cae7c6', bandFill: '#efe6b8' },
+  manage: { band: '#F8D9D3', bandFill: '#fbecea' },
+  customers: { band: '#D4EDED', bandFill: '#eaf6f6' },
+  payments: { band: '#EED3E7', bandFill: '#f7eaf3' },
+  insights: { band: '#ECE2AC', bandFill: '#f6f1d6' },
+  ai: { band: '#D3D7EE', bandFill: '#eceef7' },
+};
+
+export function isProductPageId(value: string | undefined): value is ProductPageId {
+  return productPageIds.some((id) => id === value);
+}
+
+export function isExtraProductPageId(value: string | undefined): value is ExtraProductPageId {
+  return extraProductPageIds.some((id) => id === value);
+}
+
+export const solutionPageIds = [
+  'tours',
+  'events',
+  'boats',
+  'equipment',
+  'transfers',
+  'restaurants',
+] as const;
+
+export type SolutionPageId = (typeof solutionPageIds)[number];
+
+export const solutionPagePaths: Record<SolutionPageId, string> = {
+  tours: '/solutions/tours',
+  events: '/solutions/events',
+  boats: '/solutions/boats',
+  equipment: '/solutions/equipment',
+  transfers: '/solutions/transfers',
+  restaurants: '/solutions/restaurants',
+};
+
+export const solutionPageBands: Record<SolutionPageId, { band: string; bandFill: string }> = {
+  tours: { band: '#F8D9D3', bandFill: '#fbecea' },
+  events: { band: '#cae7c6', bandFill: '#efe6b8' },
+  boats: { band: '#ECE2AC', bandFill: '#f6f1d6' },
+  equipment: { band: '#D3D7EE', bandFill: '#eceef7' },
+  transfers: { band: '#D4EDED', bandFill: '#eaf6f6' },
+  restaurants: { band: '#EED3E7', bandFill: '#f7eaf3' },
+};
+
+export function isSolutionPageId(value: string | undefined): value is SolutionPageId {
+  return solutionPageIds.some((id) => id === value);
+}
+
 export const resourceMenuIds = ['helpCenter', 'guides', 'faq', 'blog', 'contact'] as const;
 
 export const productMenu = ['allFeatures', ...productZoneIds] as const;
@@ -49,18 +123,18 @@ export const navItems = [
 export const footerHrefs: Record<string, string> = {
   allFeatures: '/product/features',
   sell: '/product/sell',
-  manage: '/product/features#manage',
-  customers: '/product/features#customers',
-  payments: '/product/features#payments',
-  insights: '/product/features#insights',
+  manage: '/product/manage',
+  customers: '/product/customers',
+  payments: '/product/payments',
+  insights: '/product/insights',
   marketplace: '/product/features#marketplace',
-  aiAssistant: '/product/features#ai',
-  tours: '/#solutions',
-  events: '/#solutions',
-  transport: '/#solutions',
-  rentGear: '/#solutions',
-  boatRental: '/#solutions',
-  restaurant: '/#solutions',
+  aiAssistant: '/product/ai',
+  tours: '/solutions/tours',
+  events: '/solutions/events',
+  transport: '/solutions/transfers',
+  rentGear: '/solutions/equipment',
+  boatRental: '/solutions/boats',
+  restaurant: '/solutions/restaurants',
   helpCenter: externalLinks.helpCenter,
   guides: externalLinks.guides,
   faq: '/#faq',

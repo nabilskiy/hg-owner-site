@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { footerHrefs, productZoneIds, resourceMenuIds } from '@/config/site';
+import {
+  footerHrefs,
+  productZoneIds,
+  resourceMenuIds,
+  solutionPageIds,
+  solutionPagePaths,
+} from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
 import toursImg from '@/assets/solutions/tours.png';
@@ -64,8 +70,9 @@ const solutionIcons = [
           {productZoneIds.map((id) => {
             const href = hrefFor(id);
             const isCurrent =
-              (id === 'sell' && currentPath === '/product/sell') ||
-              (id !== 'sell' && currentPath === '/product/features');
+              id === 'marketplace'
+                ? currentPath === '/product/features'
+                : currentPath === `/product/${id}`;
             return (
               <a
                 href={href}
@@ -211,7 +218,7 @@ const solutionIcons = [
           </div>
 
           <a
-            href={localizedPath(lang, '/product/features#ai')}
+            href={localizedPath(lang, '/product/ai')}
             class="group mt-5 flex items-start gap-2.5 border-t border-border-soft/80 pt-4"
           >
             <span class="grid size-8 shrink-0 place-items-center rounded-xl bg-white text-teal-dark ring-1 ring-ink/8">
@@ -246,31 +253,38 @@ const solutionIcons = [
     <!-- Solutions Panel -->
     <div id="mega-panel-solutions" data-mega-panel="solutions" hidden>
       <div class="grid grid-cols-2 gap-1.5 p-5">
-        {solutions.items.map((item, index) => (
-          <a
-            href={localizedPath(lang, '/#solutions')}
-            class="group flex items-center gap-3.5 rounded-2xl p-3 transition-colors hover:bg-canvas"
-          >
-            <Image
-              src={solutionIcons[index]!}
-              alt=""
-              width={72}
-              height={72}
-              format="webp"
-              loading="lazy"
-              decoding="async"
-              class="size-10 shrink-0 object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-110"
-            />
-            <span class="min-w-0 flex-1">
-              <span class="block text-[0.9375rem] leading-snug font-semibold text-ink">
-                {item.title}
+        {solutions.items.map((item, index) => {
+          const href = localizedPath(lang, solutionPagePaths[solutionPageIds[index]!]);
+          const isCurrent = currentPath === solutionPagePaths[solutionPageIds[index]!];
+          return (
+            <a
+              href={href}
+              class="group flex items-center gap-3.5 rounded-2xl p-3 transition-colors hover:bg-canvas"
+            >
+              <Image
+                src={solutionIcons[index]!}
+                alt=""
+                width={72}
+                height={72}
+                format="webp"
+                loading="lazy"
+                decoding="async"
+                class="size-10 shrink-0 object-contain motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-110"
+              />
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 text-[0.9375rem] leading-snug font-semibold text-ink">
+                  <span>{item.title}</span>
+                  {isCurrent && (
+                    <span class="size-1.5 rounded-full bg-teal" aria-hidden="true"></span>
+                  )}
+                </span>
+                <span class="mt-0.5 line-clamp-1 block text-xs leading-snug text-ink-muted">
+                  {item.body}
+                </span>
               </span>
-              <span class="mt-0.5 line-clamp-1 block text-xs leading-snug text-ink-muted">
-                {item.body}
-              </span>
-            </span>
-          </a>
-        ))}
+            </a>
+          );
+        })}
       </div>
       <div class="flex items-center justify-between gap-4 border-t border-border-subtle/80 bg-canvas/85 px-6 py-3.5">
         <div class="flex items-center gap-2.5">

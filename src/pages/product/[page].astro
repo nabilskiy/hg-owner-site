@@ -1,0 +1,15 @@
+---
+import { extraProductPageIds, isExtraProductPageId } from '@/config/site';
+import ProductPage from '@/views/ProductPage.astro';
+
+export function getStaticPaths() {
+  return extraProductPageIds.map((page) => ({ params: { page } }));
+}
+
+const page = Astro.params.page;
+if (!isExtraProductPageId(page)) {
+  throw new Error('Unsupported product page');
+}
+---
+
+<ProductPage lang="en" page={page} />

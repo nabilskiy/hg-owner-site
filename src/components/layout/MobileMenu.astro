@@ -1,6 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { appUrl, footerHrefs, productZoneIds, resourceMenuIds, siteName } from '@/config/site';
+import {
+  appUrl,
+  footerHrefs,
+  productZoneIds,
+  resourceMenuIds,
+  siteName,
+  solutionPageIds,
+  solutionPagePaths,
+} from '@/config/site';
 import { locales, type Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
 import logoUrl from '@/assets/logo.svg?url';
@@ -242,7 +250,7 @@ function hrefFor(id: string): string {
                   <span aria-hidden="true">→</span>
                 </a>
                 <a
-                  href={localizedPath(lang, '/product/features#ai')}
+                  href={localizedPath(lang, '/product/ai')}
                   class="flex items-center gap-1.5 rounded-2xl bg-[#d9f3f5]/65 px-3.5 py-2.5 text-sm font-semibold text-teal-dark"
                 >
                   <svg
@@ -291,7 +299,7 @@ function hrefFor(id: string): string {
               {solutions.items.map((item, index) => (
                 <li>
                   <a
-                    href={localizedPath(lang, '/#solutions')}
+                    href={localizedPath(lang, solutionPagePaths[solutionPageIds[index]!])}
                     class="flex min-h-11 items-center gap-3 rounded-xl px-1 text-[0.9375rem] font-medium text-ink"
                   >
                     <Image

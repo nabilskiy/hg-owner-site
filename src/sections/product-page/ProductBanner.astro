@@ -1,31 +1,30 @@
 ---
-import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
-import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
-
 interface Props {
-  lang: Locale;
+  bannerUrl: string;
+  bannerAlt: string;
+  bannerTitle: string;
+  bannerWidth: number;
+  bannerHeight: number;
 }
 
-const { lang } = Astro.props;
-const copy = useTranslations(lang)('productSell');
+const { bannerUrl, bannerAlt, bannerTitle, bannerWidth, bannerHeight } = Astro.props;
 ---
 
 <section
   class="relative flex h-[30rem] items-center overflow-clip lg:h-[45rem]"
-  data-sell-zoom
+  data-product-zoom
   data-zoom="0.2"
 >
   <div
-    data-sell-parallax="0.2"
-    class="sell-banner absolute inset-x-0 -top-20 -bottom-20 lg:-top-[11.25rem] lg:-bottom-[11.25rem]"
+    data-product-parallax="0.2"
+    class="product-banner absolute inset-x-0 -top-20 -bottom-20 lg:-top-[11.25rem] lg:-bottom-[11.25rem]"
   >
     <img
       src={bannerUrl}
-      width="1600"
-      height="1080"
-      alt={copy.bannerAlt}
-      class="sell-banner-image h-full w-full object-cover"
+      width={bannerWidth}
+      height={bannerHeight}
+      alt={bannerAlt}
+      class="product-banner-image h-full w-full object-cover"
       data-zoom-target
       data-reveal="fade"
       loading="lazy"
@@ -36,17 +35,17 @@ const copy = useTranslations(lang)('productSell');
       class="max-w-[12ch] text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-white lg:text-[5rem]"
       data-reveal
     >
-      {copy.bannerTitle}
+      {bannerTitle}
     </h2>
   </div>
 </section>
 
 <style>
-  .sell-banner {
+  .product-banner {
     translate: 0 var(--parallax-shift, 0px);
   }
 
-  .sell-banner-image {
+  .product-banner-image {
     scale: var(--zoom-scale, 1);
     transform-origin: center center;
   }
@@ -56,8 +55,8 @@ const copy = useTranslations(lang)('productSell');
   const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const render = () => {
-    document.querySelectorAll<HTMLElement>('[data-sell-zoom]').forEach((block) => {
+  const renderZoom = () => {
+    document.querySelectorAll<HTMLElement>('[data-product-zoom]').forEach((block) => {
       const target = block.querySelector<HTMLElement>('[data-zoom-target]');
       if (!target || block.offsetHeight === 0) return;
       if (reduced.matches) {
@@ -76,18 +75,40 @@ const copy = useTranslations(lang)('productSell');
     });
   };
 
+  const renderParallax = () => {
+    document.querySelectorAll<HTMLElement>('[data-product-parallax]').forEach((element) => {
+      const area = element.closest('section') ?? element.parentElement;
+      if (!area || area.offsetHeight === 0) return;
+      if (reduced.matches) {
+        element.style.removeProperty('--parallax-shift');
+        return;
+      }
+      const speed = Number(element.dataset.productParallax) || 0;
+      const rect = area.getBoundingClientRect();
+      const distance = window.innerHeight / 2 - (rect.top + rect.height / 2);
+      const max = Math.max(0, (element.offsetHeight - area.offsetHeight) / 2);
+      const shift = Math.min(Math.max(distance * speed, -max), max);
+      element.style.setProperty('--parallax-shift', `${shift.toFixed(1)}px`);
+    });
+  };
+
   let frame = 0;
   const schedule = () => {
     if (!frame) {
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        render();
+        renderZoom();
+        renderParallax();
       });
     }
   };
 
-  render();
+  renderZoom();
+  renderParallax();
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
-  reduced.addEventListener('change', render);
+  reduced.addEventListener('change', () => {
+    renderZoom();
+    renderParallax();
+  });
 </script>

@@ -1,0 +1,19 @@
+---
+import { extraProductPageIds, isExtraProductPageId } from '@/config/site';
+import { defaultLocale, isLocale, locales } from '@/i18n/config';
+import ProductPage from '@/views/ProductPage.astro';
+
+export function getStaticPaths() {
+  return locales
+    .filter((lang) => lang !== defaultLocale)
+    .flatMap((lang) => extraProductPageIds.map((page) => ({ params: { lang, page } })));
+}
+
+const lang = Astro.params.lang;
+const page = Astro.params.page;
+if (!isLocale(lang) || !isExtraProductPageId(page)) {
+  throw new Error('Unsupported locale or product page');
+}
+---
+
+<ProductPage lang={lang} page={page} />

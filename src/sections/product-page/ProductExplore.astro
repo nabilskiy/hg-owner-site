@@ -1,16 +1,23 @@
 ---
 import type { Locale } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
+import { localizedPath } from '@/i18n/utils';
 import dailyPlanUrl from '@/assets/product-sell/screens/daily-plan.webp?url';
 import analyticsUrl from '@/assets/product-sell/screens/analytics.webp?url';
 import marketplaceUrl from '@/assets/product-sell/screens/marketplace.webp?url';
 
-interface Props {
-  lang: Locale;
+interface ExploreItem {
+  title: string;
+  href: string;
 }
 
-const { lang } = Astro.props;
-const copy = useTranslations(lang)('productSell');
+interface Props {
+  lang: Locale;
+  title: string;
+  learnMore: string;
+  items: readonly ExploreItem[];
+}
+
+const { lang, title, learnMore, items } = Astro.props;
 const cards = [
   { src: dailyPlanUrl, tone: 'bg-[#ece4d5]' },
   { src: analyticsUrl, tone: 'bg-[#efe6b8]' },
@@ -24,15 +31,13 @@ const cards = [
       class="text-center text-[2rem] leading-[1.04] font-semibold tracking-[-0.02em] text-balance text-ink lg:text-[3.125rem] lg:text-wrap"
       data-reveal
     >
-      {copy.exploreTitle}
+      {title}
     </h2>
-    <ul class="sell-explore -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
-      {copy.explore.map((item, index) => (
+    <ul class="product-explore -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0">
+      {items.map((item, index) => (
         <li class="w-[78%] shrink-0 snap-center lg:w-auto" data-reveal>
-          {/* Pages for these cards do not exist yet. */}
-          {/* eslint-disable-next-line astro/jsx-a11y/anchor-is-valid */}
           <a
-            href="#"
+            href={localizedPath(lang, item.href)}
             class:list={[
               'teaser group relative block h-[20.375rem] overflow-hidden rounded-3xl pt-6',
               cards[index]?.tone,
@@ -42,7 +47,7 @@ const cards = [
               {item.title}
             </span>
             <span class="teaser-more mt-1 block px-8 font-medium text-[#dc5034]">
-              {copy.learnMore} <span aria-hidden="true">→</span>
+              {learnMore} <span aria-hidden="true">→</span>
             </span>
             <span class="teaser-screen absolute top-[6.0625rem] left-1/2 w-[12.5rem]">
               <img
@@ -62,11 +67,11 @@ const cards = [
 </section>
 
 <style>
-  .sell-explore {
+  .product-explore {
     scrollbar-width: none;
   }
 
-  .sell-explore::-webkit-scrollbar {
+  .product-explore::-webkit-scrollbar {
     display: none;
   }
 

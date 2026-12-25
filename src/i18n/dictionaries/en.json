@@ -139,10 +139,22 @@
   "soundFamiliar": {
     "title": "Still juggling bookings, calendars and messages?",
     "cards": [
-      { "title": "Unread", "detail": "Messages" },
-      { "title": "Missed plans", "detail": "3 calendars + a notebook" },
-      { "title": "Guide has not confirmed", "detail": "Calling for the 6th time" },
-      { "title": "Overbooked: 14/12", "detail": "Sunset Boat Tour · 18:30" }
+      {
+        "title": "Unread",
+        "detail": "Messages"
+      },
+      {
+        "title": "Missed plans",
+        "detail": "3 calendars + a notebook"
+      },
+      {
+        "title": "Guide has not confirmed",
+        "detail": "Calling for the 6th time"
+      },
+      {
+        "title": "Overbooked: 14/12",
+        "detail": "Sunset Boat Tour · 18:30"
+      }
     ]
   },
   "ownerIntro": {
@@ -237,9 +249,21 @@
     "tail": " effect",
     "ghostLines": ["Trust your gut.", "Make it show its", "work."],
     "stats": [
-      { "value": "+25%", "label": "More booking opportunities", "tone": "blue" },
-      { "value": "+40%", "label": "Higher direct-sales potential", "tone": "pink" },
-      { "value": "3×", "label": "More chances to get noticed", "tone": "cream" }
+      {
+        "value": "+25%",
+        "label": "More booking opportunities",
+        "tone": "blue"
+      },
+      {
+        "value": "+40%",
+        "label": "Higher direct-sales potential",
+        "tone": "pink"
+      },
+      {
+        "value": "3×",
+        "label": "More chances to get noticed",
+        "tone": "cream"
+      }
     ]
   },
   "ecosystem": {
@@ -255,12 +279,30 @@
         "body": "",
         "points": [],
         "features": [
-          { "title": "Owner storefront", "body": "Your own branded booking page." },
-          { "title": "Booking widget", "body": "Booking on your own website." },
-          { "title": "Booking links and QR codes", "body": "One link or QR code per Experience." },
-          { "title": "Agents and partners", "body": "Each with their own booking source." },
-          { "title": "Marketplace", "body": "An extra channel, your choice" },
-          { "title": "Advertising", "body": "Posters and posts without a designer" }
+          {
+            "title": "Owner storefront",
+            "body": "Your own branded booking page."
+          },
+          {
+            "title": "Booking widget",
+            "body": "Booking on your own website."
+          },
+          {
+            "title": "Booking links and QR codes",
+            "body": "One link or QR code per Experience."
+          },
+          {
+            "title": "Agents and partners",
+            "body": "Each with their own booking source."
+          },
+          {
+            "title": "Marketplace",
+            "body": "An extra channel, your choice"
+          },
+          {
+            "title": "Advertising",
+            "body": "Posters and posts without a designer"
+          }
         ],
         "learnMore": "Learn more"
       },
@@ -271,13 +313,22 @@
         "body": "",
         "points": [],
         "features": [
-          { "title": "Experiences", "body": "Six categories, one guided setup." },
-          { "title": "Bookings", "body": "Create, edit and cancel in a few taps." },
+          {
+            "title": "Experiences",
+            "body": "Six categories, one guided setup."
+          },
+          {
+            "title": "Bookings",
+            "body": "Create, edit and cancel in a few taps."
+          },
           {
             "title": "Planner and availability",
             "body": "Time slots, recurring schedules and capacity."
           },
-          { "title": "Team and check-in", "body": "Roles for your team and QR check-in." }
+          {
+            "title": "Team and check-in",
+            "body": "Roles for your team and QR check-in."
+          }
         ]
       },
       {
@@ -287,13 +338,22 @@
         "body": "",
         "points": [],
         "features": [
-          { "title": "Message Center", "body": "Booking requests and chats in one inbox." },
-          { "title": "Confirmations and reminders", "body": "Sent on autopilot." },
+          {
+            "title": "Message Center",
+            "body": "Booking requests and chats in one inbox."
+          },
+          {
+            "title": "Confirmations and reminders",
+            "body": "Sent on autopilot."
+          },
           {
             "title": "Pricing and promotions",
             "body": "Set prices and promotions for chosen periods."
           },
-          { "title": "Guest history", "body": "See who booked what, and who comes back." }
+          {
+            "title": "Guest history",
+            "body": "See who booked what, and who comes back."
+          }
         ]
       },
       {
@@ -307,9 +367,18 @@
             "title": "Online payments",
             "body": "Guests pay online; the status is linked to the booking."
           },
-          { "title": "Invoices", "body": "Create an invoice from any booking." },
-          { "title": "Refunds and payouts", "body": "Tied to the booking and the payment." },
-          { "title": "On-site payments", "body": "Offline payment or payment via terminal." }
+          {
+            "title": "Invoices",
+            "body": "Create an invoice from any booking."
+          },
+          {
+            "title": "Refunds and payouts",
+            "body": "Tied to the booking and the payment."
+          },
+          {
+            "title": "On-site payments",
+            "body": "Offline payment or payment via terminal."
+          }
         ]
       },
       {
@@ -323,8 +392,14 @@
             "title": "Revenue and bookings",
             "body": "Revenue, orders, average order and active agents."
           },
-          { "title": "Booking sources", "body": "See which link or QR code pays off." },
-          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Booking sources",
+            "body": "See which link or QR code pays off."
+          },
+          {
+            "title": "Reports",
+            "body": "Booking, revenue and customer reports."
+          },
           {
             "title": "Ask your data",
             "body": "The AI assistant answers questions about your business."
@@ -346,7 +421,10 @@
             "title": "Source in every booking",
             "body": "Compare the Marketplace with your own channels."
           },
-          { "title": "Traveler app and web", "body": "Guests find and book you from their phone." },
+          {
+            "title": "Traveler app and web",
+            "body": "Guests find and book you from their phone."
+          },
           {
             "title": "Direct sales stay yours",
             "body": "The Marketplace is an extra channel, not a replacement."
@@ -529,11 +607,21 @@
         "q": "What is HolidayGet and who is it for?",
         "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
       },
-      { "q": "How do guests book and pay?" },
-      { "q": "How quickly can I get started?" },
-      { "q": "How do payments and payouts work?" },
-      { "q": "Can I sell on the spot and check in guests without internet?" },
-      { "q": "How much does it cost?" }
+      {
+        "q": "How do guests book and pay?"
+      },
+      {
+        "q": "How quickly can I get started?"
+      },
+      {
+        "q": "How do payments and payouts work?"
+      },
+      {
+        "q": "Can I sell on the spot and check in guests without internet?"
+      },
+      {
+        "q": "How much does it cost?"
+      }
     ]
   },
   "finalCta": {
@@ -554,133 +642,115 @@
       {
         "title": "Product",
         "links": [
-          { "id": "sell", "label": "Sell" },
-          { "id": "manage", "label": "Manage" },
-          { "id": "customers", "label": "Customers" },
-          { "id": "payments", "label": "Payments" },
-          { "id": "insights", "label": "Insights" },
-          { "id": "marketplace", "label": "Marketplace" }
+          {
+            "id": "sell",
+            "label": "Sell"
+          },
+          {
+            "id": "manage",
+            "label": "Manage"
+          },
+          {
+            "id": "customers",
+            "label": "Customers"
+          },
+          {
+            "id": "payments",
+            "label": "Payments"
+          },
+          {
+            "id": "insights",
+            "label": "Insights"
+          },
+          {
+            "id": "marketplace",
+            "label": "Marketplace"
+          }
         ]
       },
       {
         "title": "Solutions",
         "links": [
-          { "id": "tours", "label": "Tours & Activities" },
-          { "id": "events", "label": "Events & Tickets" },
-          { "id": "boatRental", "label": "Boat rental" },
-          { "id": "rentGear", "label": "Equipment Rental" },
-          { "id": "transport", "label": "Transfers & Transport" },
-          { "id": "restaurant", "label": "Restaurants" }
+          {
+            "id": "tours",
+            "label": "Tours & Activities"
+          },
+          {
+            "id": "events",
+            "label": "Events & Tickets"
+          },
+          {
+            "id": "boatRental",
+            "label": "Boat rental"
+          },
+          {
+            "id": "rentGear",
+            "label": "Equipment Rental"
+          },
+          {
+            "id": "transport",
+            "label": "Transfers & Transport"
+          },
+          {
+            "id": "restaurant",
+            "label": "Restaurants"
+          }
         ]
       },
       {
         "title": "Resources",
         "links": [
-          { "id": "helpCenter", "label": "Help center" },
-          { "id": "guides", "label": "Guides" },
-          { "id": "faq", "label": "FAQ" },
-          { "id": "blog", "label": "Blog" },
-          { "id": "pricing", "label": "Pricing" }
+          {
+            "id": "helpCenter",
+            "label": "Help center"
+          },
+          {
+            "id": "guides",
+            "label": "Guides"
+          },
+          {
+            "id": "faq",
+            "label": "FAQ"
+          },
+          {
+            "id": "blog",
+            "label": "Blog"
+          },
+          {
+            "id": "pricing",
+            "label": "Pricing"
+          }
         ]
       },
       {
         "title": "Company and legal",
         "links": [
-          { "id": "contact", "label": "Contact" },
-          { "id": "terms", "label": "Terms and Conditions" },
-          { "id": "privacy", "label": "Privacy Policy" },
-          { "id": "cookies", "label": "Cookies Policy" },
-          { "id": "accessibility", "label": "Accessibility" },
-          { "id": "legalNotice", "label": "Legal notice" }
+          {
+            "id": "contact",
+            "label": "Contact"
+          },
+          {
+            "id": "terms",
+            "label": "Terms and Conditions"
+          },
+          {
+            "id": "privacy",
+            "label": "Privacy Policy"
+          },
+          {
+            "id": "cookies",
+            "label": "Cookies Policy"
+          },
+          {
+            "id": "accessibility",
+            "label": "Accessibility"
+          },
+          {
+            "id": "legalNotice",
+            "label": "Legal notice"
+          }
         ]
       }
-    ]
-  },
-  "productSell": {
-    "title": "Sell through every channel",
-    "description": "Create an Experience once and offer it through every channel. Every booking keeps its source.",
-    "product": "Product",
-    "sell": "Sell",
-    "eyebrow": "Sell",
-    "lead": "Bookings. Customers. Payments.",
-    "operation": "Your entire operation.",
-    "pocket": "All in your pocket.",
-    "display": "Every booking keeps its source",
-    "bandTitle": "One Experience, every channel",
-    "tourist": "Tourist",
-    "ownerApp": "Owner App",
-    "channelsLabel": "Sales channels",
-    "channelNames": [
-      "Storefront",
-      "Widget",
-      "Marketplace",
-      "QR",
-      "Advertising",
-      "Link",
-      "Agents & partners"
-    ],
-    "listAlt": "One booking list with the source of each booking. Example data: bookings that came from the widget, storefront, marketplace, QR, advertising, a link and agents.",
-    "carouselLabel": "Booking channels",
-    "previous": "Previous channel",
-    "next": "Next channel",
-    "slides": [
-      {
-        "eyebrow": "Owner storefront",
-        "title": "Your own page, your own brand",
-        "alt": "App screen: an experience page",
-        "tab": "Storefront"
-      },
-      {
-        "eyebrow": "Booking widget",
-        "title": "Take bookings on your own website.",
-        "alt": "App screen: experience preview with price and description",
-        "tab": "Booking widget"
-      },
-      {
-        "eyebrow": "Links & QR codes",
-        "title": "A link and a QR code for every Experience",
-        "alt": "App screen: share options and booking link",
-        "tab": "Links & QR"
-      },
-      {
-        "eyebrow": "Marketplace",
-        "title": "An extra channel, your choice",
-        "alt": "App screen: marketplace home with experiences",
-        "tab": "Marketplace"
-      },
-      {
-        "eyebrow": "Agents & partners",
-        "title": "Hotels and agents sell for you",
-        "alt": "App screen: agent profile",
-        "tab": "Agents & partners"
-      },
-      {
-        "eyebrow": "Advertising tools",
-        "title": "Caption for advertising tools will be added",
-        "alt": "App screen: advertising poster builder",
-        "tab": "Advertising"
-      }
-    ],
-    "exploreTitle": "Keep exploring",
-    "learnMore": "Learn more",
-    "explore": [{ "title": "Manage" }, { "title": "Insights" }, { "title": "Marketplace" }],
-    "stepsTitle": "Start selling in four steps",
-    "steps": ["Registration", "Create Experience", "Publish", "Get bookings"],
-    "bannerTitle": "One Experience, every channel",
-    "bannerAlt": "A kayak paddle in front of old town walls by the sea",
-    "faqTitle": "Questions before you start",
-    "faqIntro": "Short answers to what Owners ask most often. More detail lives in the Help center.",
-    "answerPending": "The answer will be added.",
-    "faq": [
-      {
-        "q": "What is HolidayGet and who is it for?",
-        "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
-      },
-      { "q": "How do guests book and pay?" },
-      { "q": "How quickly can I get started?" },
-      { "q": "How do payments and payouts work?" },
-      { "q": "Can I sell on the spot and check in guests without internet?" },
-      { "q": "How much does it cost?" }
     ]
   },
   "productFeatures": {
@@ -690,12 +760,30 @@
     "learnMore": "Learn more",
     "chainTitle": "One booking, everything updates",
     "chain": [
-      { "title": "Booking", "body": "A guest books through any channel." },
-      { "title": "Availability", "body": "Capacity updates in every channel." },
-      { "title": "Planner", "body": "The slot gets its new load." },
-      { "title": "Customer", "body": "The guest profile is created or updated." },
-      { "title": "Payment", "body": "The payment status is linked to the booking." },
-      { "title": "Analytics", "body": "Revenue and source are updated." }
+      {
+        "title": "Booking",
+        "body": "A guest books through any channel."
+      },
+      {
+        "title": "Availability",
+        "body": "Capacity updates in every channel."
+      },
+      {
+        "title": "Planner",
+        "body": "The slot gets its new load."
+      },
+      {
+        "title": "Customer",
+        "body": "The guest profile is created or updated."
+      },
+      {
+        "title": "Payment",
+        "body": "The payment status is linked to the booking."
+      },
+      {
+        "title": "Analytics",
+        "body": "Revenue and source are updated."
+      }
     ],
     "zones": [
       {
@@ -705,75 +793,126 @@
         "href": "/product/sell",
         "visual": "end",
         "features": [
-          { "title": "Owner storefront", "body": "Your own branded booking page." },
-          { "title": "Booking widget", "body": "Booking on your own website." },
-          { "title": "Booking links and QR codes", "body": "One link or QR code per Experience." },
-          { "title": "Agents and partners", "body": "Each with their own booking source." },
-          { "title": "Marketplace", "body": "An extra channel, your choice" },
-          { "title": "Advertising", "body": "Posters and posts without a designer" }
+          {
+            "title": "Owner storefront",
+            "body": "Your own branded booking page."
+          },
+          {
+            "title": "Booking widget",
+            "body": "Booking on your own website."
+          },
+          {
+            "title": "Booking links and QR codes",
+            "body": "One link or QR code per Experience."
+          },
+          {
+            "title": "Agents and partners",
+            "body": "Each with their own booking source."
+          },
+          {
+            "title": "Marketplace",
+            "body": "An extra channel, your choice"
+          },
+          {
+            "title": "Advertising",
+            "body": "Posters and posts without a designer"
+          }
         ]
       },
       {
         "id": "manage",
         "eyebrow": "MANAGE",
         "title": "Run the whole day from one calendar",
-        "href": "/#ecosystem",
+        "href": "/product/manage",
         "visual": "start",
         "features": [
-          { "title": "Experiences", "body": "Six categories, one guided setup." },
-          { "title": "Bookings", "body": "Create, edit and cancel in a few taps." },
+          {
+            "title": "Experiences",
+            "body": "Six categories, one guided setup."
+          },
+          {
+            "title": "Bookings",
+            "body": "Create, edit and cancel in a few taps."
+          },
           {
             "title": "Planner and availability",
             "body": "Time slots, recurring schedules and capacity."
           },
-          { "title": "Team and check-in", "body": "Roles for your team and QR check-in." }
+          {
+            "title": "Team and check-in",
+            "body": "Roles for your team and QR check-in."
+          }
         ]
       },
       {
         "id": "customers",
         "eyebrow": "CUSTOMERS",
         "title": "Keep every guest conversation in one place",
-        "href": "/#ecosystem",
+        "href": "/product/customers",
         "visual": "end",
         "features": [
-          { "title": "Message Center", "body": "Booking requests and chats in one inbox." },
-          { "title": "Confirmations and reminders", "body": "Sent on autopilot." },
+          {
+            "title": "Message Center",
+            "body": "Booking requests and chats in one inbox."
+          },
+          {
+            "title": "Confirmations and reminders",
+            "body": "Sent on autopilot."
+          },
           {
             "title": "Pricing and promotions",
             "body": "Set prices and promotions for chosen periods."
           },
-          { "title": "Guest history", "body": "See who booked what, and who comes back." }
+          {
+            "title": "Guest history",
+            "body": "See who booked what, and who comes back."
+          }
         ]
       },
       {
         "id": "payments",
         "eyebrow": "PAYMENTS",
         "title": "Get paid and keep the paperwork in order",
-        "href": "/#ecosystem",
+        "href": "/product/payments",
         "visual": "start",
         "features": [
           {
             "title": "Online payments",
             "body": "Guests pay online; the status is linked to the booking."
           },
-          { "title": "Invoices", "body": "Create an invoice from any booking." },
-          { "title": "Refunds and payouts", "body": "Tied to the booking and the payment." },
-          { "title": "On-site payments", "body": "Offline payment or payment via terminal." }
+          {
+            "title": "Invoices",
+            "body": "Create an invoice from any booking."
+          },
+          {
+            "title": "Refunds and payouts",
+            "body": "Tied to the booking and the payment."
+          },
+          {
+            "title": "On-site payments",
+            "body": "Offline payment or payment via terminal."
+          }
         ]
       },
       {
         "id": "insights",
         "eyebrow": "INSIGHTS",
         "title": "See what sells and where it comes from",
-        "href": "/#ecosystem",
+        "href": "/product/insights",
         "visual": "end",
         "features": [
           {
             "title": "Revenue and bookings",
             "body": "Revenue, orders, average order and active agents."
           },
-          { "title": "Booking sources", "body": "See which link or QR code pays off." },
-          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Booking sources",
+            "body": "See which link or QR code pays off."
+          },
+          {
+            "title": "Reports",
+            "body": "Booking, revenue and customer reports."
+          },
           {
             "title": "Ask your data",
             "body": "The AI assistant answers questions about your business."
@@ -795,7 +934,10 @@
             "title": "Source in every booking",
             "body": "Compare the Marketplace with your own channels."
           },
-          { "title": "Traveler app and web", "body": "Guests find and book you from their phone." },
+          {
+            "title": "Traveler app and web",
+            "body": "Guests find and book you from their phone."
+          },
           {
             "title": "Direct sales stay yours",
             "body": "The Marketplace is an extra channel, not a replacement."
@@ -806,15 +948,21 @@
         "id": "assistant",
         "eyebrow": "AI assistant",
         "title": "AI assistant",
-        "href": "/#ecosystem",
+        "href": "/product/ai",
         "visual": "end",
         "features": [
           {
             "title": "Revenue and bookings",
             "body": "Revenue, orders, average order and active agents."
           },
-          { "title": "Booking sources", "body": "See which link or QR code pays off." },
-          { "title": "Reports", "body": "Booking, revenue and customer reports." },
+          {
+            "title": "Booking sources",
+            "body": "See which link or QR code pays off."
+          },
+          {
+            "title": "Reports",
+            "body": "Booking, revenue and customer reports."
+          },
           {
             "title": "Ask your data",
             "body": "The AI assistant answers questions about your business."
@@ -830,6 +978,1176 @@
         "Photo check for faces, quality and relevance",
         "You approve everything before publishing"
       ]
+    }
+  },
+  "productPages": {
+    "product": "Product",
+    "previous": "Previous",
+    "next": "Next",
+    "exploreTitle": "Keep exploring",
+    "learnMore": "Learn more",
+    "faqTitle": "Questions before you start",
+    "faqIntro": "Short answers to what Owners ask most often. More detail lives in the Help center.",
+    "answerPending": "The answer will be added.",
+    "bandPlaceholderAlt": "Diagram placeholder",
+    "pages": {
+      "sell": {
+        "title": "Sell through every channel",
+        "description": "Create an Experience once and offer it through every channel. Every booking keeps its source.",
+        "crumb": "Sell",
+        "eyebrow": "Sell",
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "display": "Every booking keeps its source",
+        "bandTitle": "One Experience, every channel",
+        "tourist": "Tourist",
+        "ownerApp": "Owner App",
+        "channelsLabel": "Sales channels",
+        "channelNames": [
+          "Storefront",
+          "Widget",
+          "Marketplace",
+          "QR",
+          "Advertising",
+          "Link",
+          "Agents & partners"
+        ],
+        "listAlt": "One booking list with the source of each booking. Example data: bookings that came from the widget, storefront, marketplace, QR, advertising, a link and agents.",
+        "carouselLabel": "Booking channels",
+        "slides": [
+          {
+            "eyebrow": "Owner storefront",
+            "title": "Your own page, your own brand",
+            "alt": "App screen: an experience page",
+            "tab": "Storefront"
+          },
+          {
+            "eyebrow": "Booking widget",
+            "title": "Take bookings on your own website.",
+            "alt": "App screen: experience preview with price and description",
+            "tab": "Booking widget"
+          },
+          {
+            "eyebrow": "Links & QR codes",
+            "title": "A link and a QR code for every Experience",
+            "alt": "App screen: share options and booking link",
+            "tab": "Links & QR"
+          },
+          {
+            "eyebrow": "Marketplace",
+            "title": "An extra channel, your choice",
+            "alt": "App screen: marketplace home with experiences",
+            "tab": "Marketplace"
+          },
+          {
+            "eyebrow": "Agents & partners",
+            "title": "Hotels and agents sell for you",
+            "alt": "App screen: agent profile",
+            "tab": "Agents & partners"
+          },
+          {
+            "eyebrow": "Advertising tools",
+            "title": "Caption for advertising tools will be added",
+            "alt": "App screen: advertising poster builder",
+            "tab": "Advertising"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Insights",
+            "href": "/product/insights"
+          },
+          {
+            "title": "Marketplace",
+            "href": "/product/features#marketplace"
+          }
+        ],
+        "stepsTitle": "Start selling in four steps",
+        "steps": ["Registration", "Create Experience", "Publish", "Get bookings"],
+        "bannerTitle": "One Experience, every channel",
+        "topBannerAlt": "A kayak paddle in front of old town walls by the sea",
+        "bottomBannerAlt": "Tourists looking at a phone in a sunny old-town street",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ]
+      },
+      "manage": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Run every day from one place",
+        "description": "Run every day from one place. No double bookings. Every channel uses the same availability.",
+        "crumb": "Manage",
+        "eyebrow": "Manage",
+        "display": "No double bookings. Every channel uses the same availability.",
+        "bandTitle": "One booking updates everything",
+        "carouselLabel": "Manage screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Calendar"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Bookings"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Planner"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Check-in"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Team"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Availability"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Customers",
+            "href": "/product/customers"
+          },
+          {
+            "title": "Marketplace",
+            "href": "/product/features#marketplace"
+          }
+        ],
+        "stepsTitle": "From first Experience to first booking",
+        "steps": [
+          "Step will be added",
+          "Step will be added",
+          "Step will be added",
+          "Step will be added"
+        ],
+        "bannerTitle": "One booking updates everything",
+        "topBannerAlt": "A glass of wine and coffee on a terrace overlooking a coastal town",
+        "bottomBannerAlt": "A bicycle with a QR tag parked by the sea"
+      },
+      "customers": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Know every guest, bring them back",
+        "description": "Know every guest, bring them back. Every booking source feeds the same guest record.",
+        "crumb": "Customers",
+        "eyebrow": "Customers",
+        "display": "Every booking source feeds the same guest record.",
+        "bandTitle": "One guest, one history",
+        "carouselLabel": "Customers screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Inbox"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Reminders"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "History"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Promotions"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Guests"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Messages"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Insights",
+            "href": "/product/insights"
+          },
+          {
+            "title": "Payments",
+            "href": "/product/payments"
+          }
+        ],
+        "stepsTitle": "From booking to repeat guest",
+        "steps": [
+          "Step will be added",
+          "Step will be added",
+          "Step will be added",
+          "Step will be added"
+        ],
+        "bannerTitle": "One guest, one history",
+        "topBannerAlt": "A stone house with blue shutters above a coastal town",
+        "bottomBannerAlt": "Boards stacked on a wooden dock by the sea"
+      },
+      "payments": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Get paid the way guests prefer",
+        "description": "Get paid the way guests prefer. Booking and payment status are separate. Each shows its own state.",
+        "crumb": "Payments",
+        "eyebrow": "Payments",
+        "display": "Booking and payment status are separate. Each shows its own state.",
+        "bandTitle": "From booking to payout",
+        "carouselLabel": "Payments screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Online"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "On-site"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Invoices"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Refunds"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Payouts"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Status"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Insights",
+            "href": "/product/insights"
+          },
+          {
+            "title": "Create",
+            "href": "/product/ai"
+          }
+        ],
+        "stepsTitle": "Caption will be added",
+        "steps": [
+          "Step will be added",
+          "Step will be added",
+          "Step will be added",
+          "Step will be added"
+        ],
+        "bannerTitle": "From booking to payout",
+        "topBannerAlt": "A hand resting on a stone wall above old-town steps",
+        "bottomBannerAlt": "An open car trunk on a waterfront road"
+      },
+      "insights": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "See what really drives bookings",
+        "description": "See what really drives bookings. Source is saved on the booking and used in every report.",
+        "crumb": "Insights",
+        "eyebrow": "Insights",
+        "display": "Source is saved on the booking and used in every report.",
+        "bandTitle": "Every booking keeps its source",
+        "carouselLabel": "Insights screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Revenue"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Sources"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Reports"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Bookings"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Guests"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Channels"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "AI assistant",
+            "href": "/product/ai"
+          }
+        ],
+        "stepsTitle": "From data to decision",
+        "steps": [
+          "Step will be added",
+          "Step will be added",
+          "Step will be added",
+          "Step will be added"
+        ],
+        "bannerTitle": "Every booking keeps its source",
+        "topBannerAlt": "A swimmer in the sea beside sunlit coastal rocks",
+        "bottomBannerAlt": "A swimmer in the sea beside sunlit coastal rocks"
+      },
+      "ai": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Create better listings, faster",
+        "description": "Create better listings, faster. Nothing publishes without your approval.",
+        "crumb": "AI assistant",
+        "eyebrow": "AI assistant",
+        "display": "Nothing publishes without your approval.",
+        "bandTitle": "You stay in control",
+        "carouselLabel": "AI assistant screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Draft"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Photos"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Review"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Approve"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Publish"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Listing"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Insights",
+            "href": "/product/insights"
+          },
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          }
+        ],
+        "stepsTitle": "",
+        "steps": [],
+        "bannerTitle": "You stay in control",
+        "topBannerAlt": "A glass of beer on a cafe table in a stone alley",
+        "bottomBannerAlt": "Electric scooters parked by the sea"
+      }
+    }
+  },
+  "solutionPages": {
+    "solutions": "Solutions",
+    "previous": "Previous",
+    "next": "Next",
+    "exploreTitle": "Keep exploring",
+    "learnMore": "Learn more",
+    "faqTitle": "Questions before you start",
+    "faqIntro": "Short answers to what Owners ask most often. More detail lives in the Help center.",
+    "answerPending": "The answer will be added.",
+    "bandPlaceholderAlt": "Diagram placeholder",
+    "pages": {
+      "tours": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Sell more tours, run every departure",
+        "description": "Sell more tours, run every departure. Tour operators, guides, activity providers.",
+        "crumb": "Tours & Activities",
+        "eyebrow": "Tours & Activities",
+        "display": "Tour operators, guides, activity providers.",
+        "bandTitle": "Benefits for Your Business in the Tours & Activities",
+        "bandDescription": "Run every tour and activity from one live schedule instead of chasing bookings across chats, paper lists, and spreadsheets. Sell your departures through your own site, booking links, QR codes, and local partners while every booking updates remaining spots across all channels at once — and assign guides so your team knows who is on each departure.",
+        "carouselLabel": "Tours & Activities screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Traveler books a\ntour",
+          "Seats update\neverywhere",
+          "Guide sees\ntoday's plan",
+          "Check in and get\npaid"
+        ],
+        "bannerTitle": "One schedule for every departure",
+        "topBannerAlt": "A guide talking with guests on a walking tour",
+        "bottomBannerAlt": "A traveler with a backpack holding a paper map in a historic street"
+      },
+      "events": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Sell tickets, check in at the door",
+        "description": "Sell tickets, check in at the door. Organizers, venues, workshop hosts.",
+        "crumb": "Events & Tickets",
+        "eyebrow": "Events & Tickets",
+        "display": "Organizers, venues, workshop hosts.",
+        "bandTitle": "Benefits for Your Business in the Events & Tickets",
+        "carouselLabel": "Events & Tickets screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          },
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Guest buys a\nticket",
+          "Capacity\nupdates live",
+          "QR ticket sent",
+          "Scan at the\nentrance"
+        ],
+        "bannerTitle": "Every ticket tracked to the door",
+        "topBannerAlt": "A violinist performing for an outdoor evening audience",
+        "bottomBannerAlt": "A paper ticket with a QR code on a stone ledge above a stadium"
+      },
+      "boats": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Fill your boats, not your inbox",
+        "description": "Fill your boats, not your inbox. Charter companies, marinas, skippers.",
+        "crumb": "Boat rental",
+        "eyebrow": "Boat rental",
+        "display": "Charter companies, marinas, skippers.",
+        "bandTitle": "Benefits for Your Business in the Boat Rental",
+        "carouselLabel": "Boat rental screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          },
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Guest books a\nvessel",
+          "Boat details\neverywhere",
+          "Crew sees Daily\nPlan",
+          "Payment and deposit\non booking"
+        ],
+        "bannerTitle": "One calendar for every boat",
+        "topBannerAlt": "A wooden boat moored at a stone quay in a sunny harbor",
+        "bottomBannerAlt": "A thick rope tied around a wooden cleat on a dock"
+      },
+      "equipment": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Know what is rented and what is free",
+        "description": "Know what is rented and what is free. Rental shops, outfitters.",
+        "crumb": "Equipment Rental",
+        "eyebrow": "Equipment Rental",
+        "display": "Rental shops, outfitters.",
+        "bandTitle": "Benefits for Your Business in the Equipment Rental",
+        "carouselLabel": "Equipment Rental screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Guest reserves\ngear",
+          "Stock updates\nautomatically",
+          "Pickup/return\nschedule",
+          "Return and\npayment\nrecorded"
+        ],
+        "bannerTitle": "Every item tracked across every rental",
+        "topBannerAlt": "A hand on a scooter handlebar beside a row of parked scooters",
+        "bottomBannerAlt": "Kayaks lined up at the water beside a rocky shore"
+      },
+      "transfers": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Book routes, assign drivers",
+        "description": "Book routes, assign drivers. Transfer companies, shuttle and taxi services.",
+        "crumb": "Transfers & Transport",
+        "eyebrow": "Transfers & Transport",
+        "display": "Transfer companies, shuttle and taxi services.",
+        "bandTitle": "Benefits for Your Business in the Transfers & Transport",
+        "carouselLabel": "Transfers & Transport screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          },
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          },
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Guest books a\ntransfer",
+          "Vehicle and\noperator",
+          "Driver gets the\njob",
+          "Transfer\npayment tracked"
+        ],
+        "bannerTitle": "Every route and driver in sync",
+        "topBannerAlt": "A passenger holding a ticket while looking out a bus window",
+        "bottomBannerAlt": "A coach bus parked beside historic stone walls"
+      },
+      "restaurants": {
+        "lead": "Bookings. Customers. Payments.",
+        "operation": "Your entire operation.",
+        "pocket": "All in your pocket.",
+        "faq": [
+          {
+            "q": "What is HolidayGet and who is it for?",
+            "a": "HolidayGet is an ecosystem for experience businesses: tours, events, transport, gear rental, boat rental and restaurants. Owners create Experiences, sell them through several channels and manage bookings, guests, payments and analytics in one place."
+          },
+          {
+            "q": "How do guests book and pay?"
+          },
+          {
+            "q": "How quickly can I get started?"
+          },
+          {
+            "q": "How do payments and payouts work?"
+          },
+          {
+            "q": "Can I sell on the spot and check in guests without internet?"
+          },
+          {
+            "q": "How much does it cost?"
+          }
+        ],
+        "title": "Take reservations that fill tables",
+        "description": "Take reservations that fill tables. Restaurants, cafes, tasting rooms.",
+        "crumb": "Restaurants",
+        "eyebrow": "Restaurants",
+        "display": "Restaurants, cafes, tasting rooms.",
+        "bandTitle": "Benefits for Your Business in the Restaurants",
+        "carouselLabel": "Restaurants screens",
+        "slides": [
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          },
+          {
+            "eyebrow": "Caption will be added",
+            "title": "Caption will be added",
+            "alt": "Caption will be added",
+            "tab": "Caption will be added"
+          }
+        ],
+        "explore": [
+          {
+            "title": "Manage",
+            "href": "/product/manage"
+          },
+          {
+            "title": "Pricing",
+            "href": "/#pricing"
+          },
+          {
+            "title": "Sell",
+            "href": "/product/sell"
+          }
+        ],
+        "stepsTitle": "A day with HolidayGet",
+        "steps": [
+          "Guest books a\ntable",
+          "Table slots\nupdate live",
+          "Host sees today's\nplan",
+          "Seat guests and\nsettle"
+        ],
+        "bannerTitle": "Fill tables without endless phone calls",
+        "topBannerAlt": "Wine and coffee on a terrace overlooking a coastal town",
+        "bottomBannerAlt": "Wine glasses and disco balls on a bar counter"
+      }
     }
   }
 }

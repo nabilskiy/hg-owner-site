@@ -1,0 +1,289 @@
+---
+import type { Locale } from '@/i18n/config';
+import listUrl from '@/assets/product-sell/booking-list.webp?url';
+
+interface Props {
+  lang: Locale;
+  tourist: string;
+  ownerApp: string;
+  channelsLabel: string;
+  channelNames: readonly string[];
+  listAlt: string;
+}
+
+const { lang, tourist, ownerApp, channelsLabel, channelNames, listAlt } = Astro.props;
+---
+
+<div class="sell-diagram relative mx-auto" data-sell-diagram data-reveal>
+  <svg
+    class="sell-wires-wide absolute inset-0 h-full w-full overflow-visible"
+    viewBox="0 0 1105 302"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <path
+        id={`wire-1-${lang}`}
+        d="M200 151 C270.75 151 270.75 25 341.5 25 L463.5 25 C534.25 25 534.25 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-2-${lang}`}
+        d="M200 151 C276.25 151 276.25 67 352.5 67 L452.5 67 C528.75 67 528.75 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-3-${lang}`}
+        d="M200 151 C267 151 267 109 334 109 L471 109 C538 109 538 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-4-${lang}`}
+        d="M200 151 C283.5 151 283.5 151 367 151 L438 151 C521.5 151 521.5 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-5-${lang}`}
+        d="M200 151 C269 151 269 193 338 193 L467 193 C536 193 536 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-6-${lang}`}
+        d="M200 151 C282 151 282 235 364 235 L441 235 C523 235 523 151 605 151 L885 151"
+      ></path>
+      <path
+        id={`wire-7-${lang}`}
+        d="M200 151 C257 151 257 277 314 277 L491 277 C548 277 548 151 605 151 L885 151"
+      ></path>
+    </defs>
+    <path
+      class="fill-none stroke-[#7fb24d]"
+      stroke-width="1"
+      d="M200 151 C270.75 151 270.75 25 341.5 25 M463.5 25 C534.25 25 534.25 151 605 151 M200 151 C276.25 151 276.25 67 352.5 67 M452.5 67 C528.75 67 528.75 151 605 151 M200 151 C267 151 267 109 334 109 M471 109 C538 109 538 151 605 151 M200 151 C283.5 151 283.5 151 367 151 M438 151 C521.5 151 521.5 151 605 151 M200 151 C269 151 269 193 338 193 M467 193 C536 193 536 151 605 151 M200 151 C282 151 282 235 364 235 M441 235 C523 235 523 151 605 151 M200 151 C257 151 257 277 314 277 M491 277 C548 277 548 151 605 151 M805 151 H885"
+    ></path>
+    {[
+      ['wire-1', '5.6s', '-0.8s'],
+      ['wire-2', '6.8s', '-3.5s'],
+      ['wire-3', '6.4s', '-2.3s'],
+      ['wire-4', '4.7s', '-2.4s'],
+      ['wire-5', '4.6s', '-2.0s'],
+      ['wire-6', '6.0s', '-4.9s'],
+      ['wire-7', '5.2s', '-1.4s'],
+    ].map(([id, dur, begin]) => (
+      <g class="sell-dot">
+        <circle r="8" fill="white" opacity="0.5"></circle>
+        <circle r="4" fill="white"></circle>
+        <animateMotion dur={dur} begin={begin} repeatCount="indefinite">
+          <mpath href={`#${id}-${lang}`}></mpath>
+        </animateMotion>
+        <animate
+          attributeName="opacity"
+          values="0;1;1;0"
+          keyTimes="0;0.08;0.92;1"
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        ></animate>
+      </g>
+    ))}
+  </svg>
+  <svg
+    class="sell-wires-tall absolute inset-0 h-full w-full overflow-visible"
+    viewBox="0 0 343 894"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <path
+        id={`wire-tall-1-${lang}`}
+        d="M71.5 40 C53.5 40 53.5 146 71.5 146 L271.5 146 C355.5 146 355.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-2-${lang}`}
+        d="M71.5 40 C42.5 40 42.5 192 71.5 192 L271.5 192 C344.5 192 344.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-3-${lang}`}
+        d="M71.5 40 C31.5 40 31.5 238 71.5 238 L271.5 238 C333.5 238 333.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-4-${lang}`}
+        d="M71.5 40 C20.5 40 20.5 284 71.5 284 L271.5 284 C322.5 284 322.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-5-${lang}`}
+        d="M71.5 40 C9.5 40 9.5 330 71.5 330 L271.5 330 C311.5 330 311.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-6-${lang}`}
+        d="M71.5 40 C-1.5 40 -1.5 376 71.5 376 L271.5 376 C300.5 376 300.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+      <path
+        id={`wire-tall-7-${lang}`}
+        d="M71.5 40 C-12.5 40 -12.5 422 71.5 422 L271.5 422 C289.5 422 289.5 528 271.5 528 L171.5 528 L171.5 616"
+      ></path>
+    </defs>
+    <path
+      class="fill-none stroke-[#7fb24d]"
+      stroke-width="1"
+      d="M71.5 40 C53.5 40 53.5 146 71.5 146 M271.5 146 C355.5 146 355.5 528 271.5 528 M71.5 40 C42.5 40 42.5 192 71.5 192 M271.5 192 C344.5 192 344.5 528 271.5 528 M71.5 40 C31.5 40 31.5 238 71.5 238 M271.5 238 C333.5 238 333.5 528 271.5 528 M71.5 40 C20.5 40 20.5 284 71.5 284 M271.5 284 C322.5 284 322.5 528 271.5 528 M71.5 40 C9.5 40 9.5 330 71.5 330 M271.5 330 C311.5 330 311.5 528 271.5 528 M71.5 40 C-1.5 40 -1.5 376 71.5 376 M271.5 376 C300.5 376 300.5 528 271.5 528 M71.5 40 C-12.5 40 -12.5 422 71.5 422 M271.5 422 C289.5 422 289.5 528 271.5 528 M171.5 568 V616"
+    ></path>
+    {[
+      ['wire-tall-1', '5.6s', '-0.8s'],
+      ['wire-tall-2', '6.8s', '-3.5s'],
+      ['wire-tall-3', '6.4s', '-2.3s'],
+      ['wire-tall-4', '4.7s', '-2.4s'],
+      ['wire-tall-5', '4.6s', '-2.0s'],
+      ['wire-tall-6', '6.0s', '-4.9s'],
+      ['wire-tall-7', '5.2s', '-1.4s'],
+    ].map(([id, dur, begin]) => (
+      <g class="sell-dot">
+        <circle r="8" fill="white" opacity="0.5"></circle>
+        <circle r="4" fill="white"></circle>
+        <animateMotion dur={dur} begin={begin} repeatCount="indefinite">
+          <mpath href={`#${id}-${lang}`}></mpath>
+        </animateMotion>
+        <animate
+          attributeName="opacity"
+          values="0;1;1;0"
+          keyTimes="0;0.08;0.92;1"
+          dur={dur}
+          begin={begin}
+          repeatCount="indefinite"
+        ></animate>
+      </g>
+    ))}
+  </svg>
+  <p class="sell-node sell-node-tourist absolute grid w-[12.5rem] place-items-center rounded-3xl bg-white text-base font-medium text-[#02183d]">
+    {tourist}
+  </p>
+  <ul aria-label={channelsLabel} class="sell-channels absolute flex flex-col items-center">
+    {channelNames.map((name) => (
+      <li class="sell-channel grid h-9 place-items-center rounded-full bg-[#7fb24d]/70 px-6 text-base font-medium whitespace-nowrap text-white backdrop-blur-[0.125rem]">
+        {name}
+      </li>
+    ))}
+  </ul>
+  <p class="sell-node sell-node-owner absolute grid w-[12.5rem] place-items-center rounded-3xl bg-white text-base font-medium text-[#02183d]">
+    {ownerApp}
+  </p>
+  <img
+    src={listUrl}
+    width="220"
+    height="246"
+    alt={listAlt}
+    class="sell-list absolute w-[13.75rem] rounded-3xl shadow-[0_0_0_1rem_rgb(255_255_255/0.5),0_0_0_2rem_rgb(255_255_255/0.24)]"
+    loading="lazy"
+  />
+</div>
+
+<style>
+  .sell-diagram {
+    width: 21.4375rem;
+    height: 55.875rem;
+  }
+
+  .sell-wires-wide {
+    display: none;
+  }
+
+  .sell-node {
+    left: 4.46875rem;
+    height: 5rem;
+  }
+
+  .sell-node-tourist {
+    top: 0;
+  }
+
+  .sell-node-owner {
+    top: 30.5rem;
+  }
+
+  .sell-channels {
+    top: 8rem;
+    left: 4.46875rem;
+    gap: 0.625rem;
+    width: 12.5rem;
+  }
+
+  .sell-channel {
+    width: 100%;
+  }
+
+  .sell-list {
+    top: 38.5rem;
+    left: 3.84375rem;
+  }
+
+  @media (min-width: 1024px) {
+    .sell-diagram {
+      width: 69.0625rem;
+      height: 18.875rem;
+    }
+
+    .sell-wires-wide {
+      display: block;
+    }
+
+    .sell-wires-tall {
+      display: none;
+    }
+
+    .sell-node {
+      top: 5.3125rem;
+      height: 8.25rem;
+    }
+
+    .sell-node-tourist {
+      left: 0;
+    }
+
+    .sell-node-owner {
+      left: 37.8125rem;
+    }
+
+    .sell-channels {
+      top: 0.4375rem;
+      left: 17.5rem;
+      gap: 0.375rem;
+      width: 15.3125rem;
+    }
+
+    .sell-channel {
+      width: auto;
+    }
+
+    .sell-list {
+      top: 1.75rem;
+      left: 55.3125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sell-dot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function watchDiagrams() {
+    document.querySelectorAll<HTMLElement>('[data-sell-diagram]').forEach((diagram) => {
+      if (diagram.dataset.armed || diagram.offsetHeight === 0) return;
+      diagram.dataset.armed = '1';
+      const svgs = [...diagram.querySelectorAll('svg')];
+      if (svgs.length === 0 || reduceMotion.matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          svgs.forEach((svg) => {
+            if (entry.isIntersecting) svg.unpauseAnimations();
+            else svg.pauseAnimations();
+          });
+        });
+      });
+      observer.observe(diagram);
+    });
+  }
+
+  watchDiagrams();
+  window.addEventListener('resize', watchDiagrams);
+  reduceMotion.addEventListener('change', watchDiagrams);
+</script>

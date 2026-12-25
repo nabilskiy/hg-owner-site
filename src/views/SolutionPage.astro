@@ -1,0 +1,99 @@
+---
+import { solutionPageAssets } from '@/config/solutionPages';
+import type { SolutionPageId } from '@/config/site';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/sections/faq/Faq.astro';
+import ProductBand from '@/sections/product-page/ProductBand.astro';
+import ProductBandStub from '@/sections/product-page/ProductBandStub.astro';
+import ProductBanner from '@/sections/product-page/ProductBanner.astro';
+import ProductCarousel from '@/sections/product-page/ProductCarousel.astro';
+import ProductExplore from '@/sections/product-page/ProductExplore.astro';
+import ProductHero from '@/sections/product-page/ProductHero.astro';
+import ProductSteps from '@/sections/product-page/ProductSteps.astro';
+
+interface Props {
+  lang: Locale;
+  page: SolutionPageId;
+}
+
+const { lang, page } = Astro.props;
+const assets = solutionPageAssets[page];
+const shared = useTranslations(lang)('solutionPages');
+const copy = shared.pages[page];
+const bandDescription =
+  'bandDescription' in copy && typeof copy.bandDescription === 'string'
+    ? copy.bandDescription
+    : undefined;
+const faqItems = copy.faq.flatMap((item) =>
+  'a' in item && item.a ? [{ q: item.q, a: item.a }] : [],
+);
+const displayFaqItems = copy.faq.map((item) => ({
+  q: item.q,
+  a: 'a' in item && item.a ? item.a : shared.answerPending,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  faqItems={faqItems}
+  canonicalPath={assets.path}
+  preloadImage={{ href: assets.topBanner, type: 'image/webp' }}
+>
+  <ProductHero
+    lang={lang}
+    productLabel={shared.solutions}
+    crumbHref="/#solutions"
+    crumb={copy.crumb}
+    eyebrow={copy.eyebrow}
+    title={copy.title}
+    lead={copy.lead}
+    operation={copy.operation}
+    pocket={copy.pocket}
+    display={copy.display}
+    bannerUrl={assets.topBanner}
+    bannerAlt={copy.topBannerAlt}
+    bannerWidth={assets.topWidth}
+    bannerHeight={assets.topHeight}
+  />
+  <ProductBand
+    title={copy.bandTitle}
+    description={bandDescription}
+    band={assets.band}
+    bandFill={assets.bandFill}
+  >
+    <ProductBandStub alt={shared.bandPlaceholderAlt} />
+  </ProductBand>
+  <ProductCarousel
+    carouselLabel={copy.carouselLabel}
+    previous={shared.previous}
+    next={shared.next}
+    slides={copy.slides}
+  />
+  <ProductExplore
+    lang={lang}
+    title={shared.exploreTitle}
+    learnMore={shared.learnMore}
+    items={copy.explore}
+  />
+  <ProductSteps title={copy.stepsTitle} steps={copy.steps} />
+  <ProductBanner
+    bannerUrl={assets.bottomBanner}
+    bannerAlt={copy.bottomBannerAlt}
+    bannerTitle={copy.bannerTitle}
+    bannerWidth={assets.bottomWidth}
+    bannerHeight={assets.bottomHeight}
+  />
+  <Faq
+    lang={lang}
+    title={shared.faqTitle}
+    description={shared.faqIntro}
+    items={displayFaqItems}
+    openFirst={false}
+    variant="compact"
+    reveal
+  />
+</BaseLayout>

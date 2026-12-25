@@ -1,0 +1,61 @@
+---
+interface Props {
+  title: string;
+  steps: readonly string[];
+}
+
+const { title, steps } = Astro.props;
+---
+
+{steps.length > 0 ? (
+  <section class="bg-[#f6f6f4] py-16 lg:py-40">
+    <div class="mx-auto flex max-w-[90rem] flex-col gap-10 px-5 lg:px-[3.75rem]">
+      <h2
+        class="text-[2.5rem] leading-[0.9] font-semibold tracking-[-0.04em] text-ink lg:text-[5rem]"
+        data-reveal
+      >
+        {title}
+      </h2>
+      <ol class="product-steps grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-5">
+        {steps.map((step, index) => (
+          <li class="flex min-w-0 flex-col gap-3" data-reveal>
+            <p class="product-step-number" aria-hidden="true">
+              {index + 1}
+            </p>
+            <h3 class="text-[1.375rem] leading-[1.1] font-normal tracking-[-0.04em] whitespace-pre-line text-pretty text-ink lg:text-[2.25rem]">
+              {step}
+            </h3>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+) : null}
+
+<style>
+  .product-step-number {
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 0.72;
+    color: #f36434;
+    letter-spacing: -0.06em;
+  }
+
+  @media (min-width: 1024px) {
+    .product-step-number {
+      font-size: 4rem;
+    }
+  }
+
+  .product-steps > :nth-child(4n + 2) .product-step-number {
+    color: #f9b953;
+  }
+
+  .product-steps > :nth-child(4n + 3) .product-step-number {
+    color: #1ab5c1;
+  }
+
+  .product-steps > :nth-child(4n + 4) .product-step-number {
+    color: #4595e5;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import { isSolutionPageId, solutionPageIds } from '@/config/site';
+import SolutionPage from '@/views/SolutionPage.astro';
+
+export function getStaticPaths() {
+  return solutionPageIds.map((page) => ({ params: { page } }));
+}
+
+const page = Astro.params.page;
+if (!isSolutionPageId(page)) {
+  throw new Error('Unsupported solution page');
+}
+---
+
+<SolutionPage lang="en" page={page} />

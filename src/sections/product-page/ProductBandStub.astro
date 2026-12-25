@@ -1,0 +1,21 @@
+---
+import placeholderUrl from '@/assets/replace-placeholder.webp?url';
+
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+---
+
+<div class="mx-auto flex max-w-[36rem] justify-center px-5" data-reveal>
+  <img
+    src={placeholderUrl}
+    alt={alt}
+    width="554"
+    height="554"
+    loading="lazy"
+    decoding="async"
+    class="h-auto w-full max-w-[22rem]"
+  />
+</div>

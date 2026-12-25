@@ -2,21 +2,47 @@
 import HeroTop from '@/components/hero/HeroTop.astro';
 import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
-import bannerUrl from '@/assets/product-sell/banner-kayak.webp?url';
 
 interface Props {
   lang: Locale;
+  productLabel: string;
+  crumbHref?: string;
+  crumb: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  operation: string;
+  pocket: string;
+  display: string;
+  bannerUrl: string;
+  bannerAlt: string;
+  bannerWidth: number;
+  bannerHeight: number;
 }
 
-const { lang } = Astro.props;
+const {
+  lang,
+  productLabel,
+  crumbHref = '/',
+  crumb,
+  eyebrow,
+  title,
+  lead,
+  operation,
+  pocket,
+  display,
+  bannerUrl,
+  bannerAlt,
+  bannerWidth,
+  bannerHeight,
+} = Astro.props;
 const t = useTranslations(lang);
-const copy = t('productSell');
 const common = t('common');
 const hero = t('hero');
 ---
 
-<div class="sell-intro" data-intro>
-  <div class="sell-intro-top bg-white" data-intro-top>
+<div class="product-intro" data-intro>
+  <div class="product-intro-top bg-white" data-intro-top>
     <nav
       aria-label={common.breadcrumb}
       class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-20"
@@ -24,23 +50,23 @@ const hero = t('hero');
     >
       <ol class="flex items-center gap-2 text-sm text-ink">
         <li>
-          <a href={localizedPath(lang, '/')} class="link-draw">
-            {copy.product}
+          <a href={localizedPath(lang, crumbHref)} class="link-draw">
+            {productLabel}
           </a>
         </li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page">{copy.sell}</li>
+        <li aria-current="page">{crumb}</li>
       </ol>
     </nav>
     <section class="bg-white">
       <div class="mx-auto max-w-[90rem] px-5 pt-8 pb-10 lg:px-20 lg:pt-10">
         <HeroTop
           reveal
-          eyebrow={copy.eyebrow}
-          title={copy.title}
-          lead={copy.lead}
-          operation={copy.operation}
-          pocket={copy.pocket}
+          eyebrow={eyebrow}
+          title={title}
+          lead={lead}
+          operation={operation}
+          pocket={pocket}
           googlePlayLabel={hero.googlePlay}
           appStoreLabel={hero.appStore}
         />
@@ -48,50 +74,50 @@ const hero = t('hero');
     </section>
   </div>
 
-  <div class="sell-intro-photo" data-intro-photo data-zoom="0.2">
+  <div class="product-intro-photo" data-intro-photo data-zoom="0.2">
     <img
-      class="sell-intro-image"
+      class="product-intro-image"
       data-zoom-target
       data-reveal="fade"
       src={bannerUrl}
-      width="1600"
-      height="1080"
+      width={bannerWidth}
+      height={bannerHeight}
       loading="eager"
       fetchpriority="high"
       decoding="async"
-      alt={copy.bannerAlt}
+      alt={bannerAlt}
       draggable="false"
     />
   </div>
 
-  <div class="sell-intro-overlay">
-    <p class="sell-intro-slogan mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]" data-reveal>
-      <span class="sell-intro-slogan-text" data-intro-slogan>
-        {copy.display}
+  <div class="product-intro-overlay">
+    <p class="product-intro-slogan mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]" data-reveal>
+      <span class="product-intro-slogan-text" data-intro-slogan>
+        {display}
       </span>
     </p>
   </div>
 </div>
 
 <style>
-  .sell-intro {
+  .product-intro {
     position: relative;
   }
 
-  .sell-intro.is-pinned {
+  .product-intro.is-pinned {
     --intro-photo: calc(100svh - 5rem - var(--intro-top, 0px));
 
     display: flex;
     flex-direction: column;
   }
 
-  .sell-intro.is-pinned::after {
+  .product-intro.is-pinned::after {
     flex-shrink: 0;
     height: var(--intro-travel, 0px);
     content: '';
   }
 
-  .sell-intro.is-pinned .sell-intro-top {
+  .product-intro.is-pinned .product-intro-top {
     position: sticky;
     top: 5rem;
     z-index: 3;
@@ -100,7 +126,7 @@ const hero = t('hero');
     background: #fff;
   }
 
-  .sell-intro.is-pinned .sell-intro-top::before {
+  .product-intro.is-pinned .product-intro-top::before {
     position: absolute;
     right: 0;
     bottom: 100%;
@@ -110,14 +136,14 @@ const hero = t('hero');
     background: #fff;
   }
 
-  .sell-intro-photo {
+  .product-intro-photo {
     height: 28.75rem;
     overflow: clip;
     pointer-events: none;
     user-select: none;
   }
 
-  .sell-intro.is-pinned .sell-intro-photo {
+  .product-intro.is-pinned .product-intro-photo {
     position: sticky;
     top: calc(5rem + var(--intro-top, 0px));
     flex-shrink: 0;
@@ -125,7 +151,7 @@ const hero = t('hero');
     margin-top: calc(-1 * var(--intro-photo));
   }
 
-  .sell-intro-image {
+  .product-intro-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -133,7 +159,7 @@ const hero = t('hero');
     transform-origin: center center;
   }
 
-  .sell-intro-overlay {
+  .product-intro-overlay {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -143,7 +169,7 @@ const hero = t('hero');
     user-select: none;
   }
 
-  .sell-intro.is-pinned .sell-intro-overlay {
+  .product-intro.is-pinned .product-intro-overlay {
     position: sticky;
     top: 5rem;
     z-index: 1;
@@ -151,18 +177,18 @@ const hero = t('hero');
     height: 0;
   }
 
-  .sell-intro-slogan {
+  .product-intro-slogan {
     position: absolute;
     top: 2.5rem;
     right: 0;
     left: 0;
   }
 
-  .sell-intro.is-pinned .sell-intro-slogan {
+  .product-intro.is-pinned .product-intro-slogan {
     top: var(--intro-slogan-top, 2.5rem);
   }
 
-  .sell-intro-slogan-text {
+  .product-intro-slogan-text {
     display: block;
     max-width: 68.75rem;
     font-size: 3.5rem;
@@ -174,22 +200,22 @@ const hero = t('hero');
   }
 
   @media (max-width: 1023px) {
-    .sell-intro.is-pinned {
+    .product-intro.is-pinned {
       --intro-photo: max(calc(100svh - 5rem - var(--intro-top, 0px)), 62svh);
     }
   }
 
   @media (min-width: 1024px) {
-    .sell-intro-photo,
-    .sell-intro-overlay {
+    .product-intro-photo,
+    .product-intro-overlay {
       height: 45rem;
     }
 
-    .sell-intro-slogan {
+    .product-intro-slogan {
       top: 5rem;
     }
 
-    .sell-intro-slogan-text {
+    .product-intro-slogan-text {
       font-size: 9rem;
     }
   }
@@ -246,6 +272,18 @@ const hero = t('hero');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let layout: Layout | null = null;
     let frame = 0;
+    let fittingSlogan = false;
+
+    const fitSlogan = (maxHeight: number) => {
+      slogan.style.removeProperty('font-size');
+      let guard = 0;
+      while (slogan.offsetHeight > maxHeight && slogan.offsetHeight > 0 && guard < 8) {
+        const size = parseFloat(getComputedStyle(slogan).fontSize);
+        slogan.style.fontSize = `${((size * maxHeight) / slogan.offsetHeight).toFixed(2)}px`;
+        guard += 1;
+      }
+      return slogan.offsetHeight;
+    };
 
     const setPinned = (pinned: boolean) => {
       intro.classList.toggle('is-pinned', pinned);
@@ -254,6 +292,7 @@ const hero = t('hero');
       layout = null;
       delete intro.dataset.headerHold;
       slogan.style.removeProperty('--slogan-opacity');
+      slogan.style.removeProperty('font-size');
       picture?.style.removeProperty('--zoom-scale');
       for (const name of ['--intro-travel', '--panel-progress', '--panel-slope', '--panel-fill']) {
         panel.style.removeProperty(name);
@@ -297,12 +336,16 @@ const hero = t('hero');
       intro.style.setProperty('--intro-top', `${top.offsetHeight}px`);
       setPinned(true);
       const photoHeight = photo.offsetHeight;
-      const sloganHeight = slogan.offsetHeight;
       const stickyTop = parseFloat(getComputedStyle(top).top);
       const visibleHeight = Math.min(
         photoHeight,
         window.innerHeight - stickyTop - top.offsetHeight,
       );
+      fittingSlogan = true;
+      const sloganHeight = fitSlogan(visibleHeight);
+      window.requestAnimationFrame(() => {
+        fittingSlogan = false;
+      });
       if (visibleHeight < sloganHeight) {
         setPinned(false);
         return;
@@ -334,7 +377,9 @@ const hero = t('hero');
     window.addEventListener('resize', measure);
     reduced.addEventListener('change', measure);
     if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(measure);
+      const observer = new ResizeObserver(() => {
+        if (!fittingSlogan) measure();
+      });
       observer.observe(top);
       observer.observe(slogan);
     }

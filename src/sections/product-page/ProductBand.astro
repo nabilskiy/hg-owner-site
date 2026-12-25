@@ -1,0 +1,79 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  band: string;
+  bandFill: string;
+}
+
+const { title, description, band, bandFill } = Astro.props;
+---
+
+<section
+  class="product-band relative py-12 lg:py-20"
+  data-intro-panel
+  data-intro-angle="5"
+  style={`--band:${band};--band-fill:${bandFill}`}
+>
+  <div class="relative z-[2] mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]">
+    <h2
+      class:list={[
+        'relative text-[2.5rem] leading-none font-semibold tracking-[-0.04em] text-ink lg:text-[5rem]',
+        description ? 'mb-6' : 'mb-10',
+      ]}
+      data-intro-title
+      data-reveal
+    >
+      {title}
+    </h2>
+    {description ? (
+      <p
+        class="relative mb-10 max-w-[46rem] text-base leading-relaxed text-ink lg:text-lg"
+        data-reveal
+      >
+        {description}
+      </p>
+    ) : null}
+  </div>
+  <div class="relative z-[2]">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .product-band {
+    background-color: var(--band);
+  }
+
+  .product-band.is-pinned {
+    min-height: var(--intro-travel, 0px);
+    padding-top: 20.625rem;
+    margin-top: calc(-1 * var(--intro-travel, 0px));
+    background-color: transparent;
+  }
+
+  .product-band.is-pinned::before,
+  .product-band.is-pinned::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    clip-path: polygon(0 0, 100% var(--panel-slope, 0%), 100% 100%, 0 100%);
+  }
+
+  .product-band.is-pinned::before {
+    background-color: var(--band-fill);
+    opacity: var(--panel-fill, 1);
+  }
+
+  .product-band.is-pinned::after {
+    background-color: var(--band);
+    opacity: calc(var(--panel-progress, 0) * var(--panel-fill, 1));
+  }
+
+  @media (min-width: 1024px) {
+    .product-band.is-pinned {
+      padding-top: 27.8125rem;
+    }
+  }
+</style>
