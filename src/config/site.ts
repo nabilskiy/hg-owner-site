@@ -115,8 +115,8 @@ export const productMenu = ['allFeatures', ...productZoneIds] as const;
 export const navItems = [
   { key: 'product', href: '/product/features', disclosure: true },
   { key: 'solutions', href: '/#solutions', disclosure: true },
-  { key: 'marketplace', href: '/product/features#marketplace', disclosure: false },
-  { key: 'pricing', href: '/#pricing', disclosure: false },
+  { key: 'marketplace', href: '/marketplace', disclosure: false },
+  { key: 'pricing', href: '/pricing', disclosure: false },
   { key: 'resources', href: '/#faq', disclosure: true },
 ] as const;
 
@@ -127,7 +127,7 @@ export const footerHrefs: Record<string, string> = {
   customers: '/product/customers',
   payments: '/product/payments',
   insights: '/product/insights',
-  marketplace: '/product/features#marketplace',
+  marketplace: '/marketplace',
   aiAssistant: '/product/ai',
   tours: '/solutions/tours',
   events: '/solutions/events',
@@ -139,7 +139,7 @@ export const footerHrefs: Record<string, string> = {
   guides: externalLinks.guides,
   faq: '/#faq',
   blog: externalLinks.blog,
-  pricing: externalLinks.pricing,
+  pricing: '/pricing',
   support: externalLinks.support,
   about: externalLinks.about,
   accountDeletion: externalLinks.accountDeletion,

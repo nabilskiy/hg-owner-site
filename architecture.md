@@ -62,7 +62,7 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 - **S3**: private, block all public access, versioning on. Access only through CloudFront OAC.
 - **CloudFront**: HTTP/2 + HTTP/3, Brotli/gzip on, `redirect-to-https`, custom error response → `/404.html`.
 - **URL rewrite function**: `/` serves English directly (no redirect); `/hr/` → `/hr/index.html`, `/product/sell` → `/product/sell/index.html`, `/hr/product/sell` → `/hr/product/sell/index.html` (Astro `build.format: 'directory'`). Legacy `/en/*` paths 301-redirect to unprefixed `/*`.
-- **Static pages per locale**: Astro uses `i18n.routing: { prefixDefaultLocale: false }`. EN builds unprefixed (`/`, `/product/sell/`, `/product/manage/`, `/product/customers/`, `/product/payments/`, `/product/insights/`, `/product/ai/`, `/product/features/`, `/solutions/tours/`, `/solutions/events/`, `/solutions/boats/`, `/solutions/equipment/`, `/solutions/transfers/`, `/solutions/restaurants/`), HR builds under `/hr/` with the same paths. Each HTML file contains one locale tree only.
+- **Static pages per locale**: Astro uses `i18n.routing: { prefixDefaultLocale: false }`. EN builds unprefixed (`/`, `/marketplace/`, `/pricing/`, `/for-travelers/`, `/product/sell/`, `/product/manage/`, `/product/customers/`, `/product/payments/`, `/product/insights/`, `/product/ai/`, `/product/features/`, `/solutions/tours/`, `/solutions/events/`, `/solutions/boats/`, `/solutions/equipment/`, `/solutions/transfers/`, `/solutions/restaurants/`), HR builds under `/hr/` with the same paths. Each HTML file contains one locale tree only.
 - **Cache policy**:
   - `/_astro/*` (hashed assets): `Cache-Control: public, max-age=31536000, immutable`
   - `*.html`, `sitemap*.xml`, `robots.txt`: `Cache-Control: public, max-age=0, must-revalidate`
@@ -101,6 +101,7 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 │  │  ├─ pricing/
 │  │  ├─ faq/                   # Shared FAQ section (default + compact variants)
 │  │  ├─ product-page/          # shared /product/* and /solutions/* page sections
+│  │  ├─ inner-page/            # Marketplace, Pricing, For travelers sections
 │  │  └─ product-features/      # /product/features sections
 │  ├─ islands/                  # shared React islands (CookieSettings)
 │  ├─ i18n/
@@ -117,10 +118,10 @@ Browser → Route 53 → CloudFront ──► S3 (private bucket, Origin Access 
 │  │  ├─ consent.ts             # consent state + analytics loader
 │  │  └─ seo.ts                 # canonical, per-route hreflang, JSON-LD builders
 │  ├─ layouts/BaseLayout.astro  # <html lang>, head, SEO, preload, Header/Footer, CookieSettings
-│  ├─ views/                    # HomePage, ProductPage, ProductSellPage, ProductFeaturesPage, SolutionPage
+│  ├─ views/                    # HomePage, ProductPage, ProductSellPage, ProductFeaturesPage, SolutionPage, MarketplacePage, PricingPage, TravelersPage
 │  ├─ pages/
-│  │  ├─ index.astro, product/{sell,features,[page]}.astro, solutions/[page].astro
-│  │  ├─ [lang]/index.astro, [lang]/product/{sell,features,[page]}.astro, [lang]/solutions/[page].astro
+│  │  ├─ index.astro, marketplace.astro, pricing.astro, for-travelers.astro, product/{sell,features,[page]}.astro, solutions/[page].astro
+│  │  ├─ [lang]/index.astro, [lang]/marketplace.astro, [lang]/pricing.astro, [lang]/for-travelers.astro, [lang]/product/{sell,features,[page]}.astro, [lang]/solutions/[page].astro
 │  │  └─ 404.astro
 │  └─ styles/global.css         # @import "tailwindcss"; @theme tokens; base styles
 ├─ tests/e2e/                   # Playwright specs
@@ -157,7 +158,7 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 
 **Scroll CTA.** Fixed at the bottom-right after a short scroll. When the footer line "Follow product updates and Owner stories" enters the viewport, the same two buttons animate into the footer, centered under that line. Scrolling back plays the move in reverse. Instagram and Facebook stay on the follow row. The footer language and cookie row stays clear because the buttons have left the corner.
 
-**Header.** Desktop: Product, Solutions, Marketplace, Pricing, Resources, "For travelers", language. No primary CTA in the bar. Mobile bar: logo, language, menu button. Open menu (`design/Navigation — menu open (375).png`): Product, Solutions, and Resources are disclosures; Marketplace and Pricing are plain links; "For travelers" and the language control sit at the bottom. Submenu items are not in the export — render the triggers only. Pricing scrolls to `#pricing`.
+**Header.** Desktop: Product, Solutions, Marketplace, Pricing, Resources, "For travelers", language. No primary CTA in the bar. Mobile bar: logo, language, menu button. Open menu (`design/Navigation — menu open (375).png`): Product, Solutions, and Resources are disclosures; Marketplace and Pricing are plain links; "For travelers" and the language control sit at the bottom. Submenu items are not in the export — render the triggers only. Marketplace goes to `/marketplace`, Pricing to `/pricing`, For travelers to `/for-travelers`.
 
 **Footer.** Follow row ("Follow product updates and Owner stories", Instagram, Facebook), then the docked CTA row, then Product, Solutions (the same six labels), Resources, Company and legal. Utility row: language, "Cookie settings".
 
@@ -176,7 +177,7 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 | FAQ | Radix accordion island. `client:visible`. One panel open |
 | Cookie settings | `client:idle` |
 
-**Routes.** `/` (`HomePage`), `/product/features` (`ProductFeaturesPage`), the shared product pages `/product/sell`, `/product/manage`, `/product/customers`, `/product/payments`, `/product/insights`, `/product/ai` (`ProductPage`), and the shared solution pages `/solutions/tours`, `/solutions/events`, `/solutions/boats`, `/solutions/equipment`, `/solutions/transfers`, `/solutions/restaurants` (`SolutionPage`), plus `/hr/` equivalents for Croatian. Product and solution pages share one template: hero, coloured band, carousel, explore cards, steps, bottom banner and FAQ. The photo keeps the page slogan; the band pulls up a different subheading, plus a description where the dictionary has one. Page colour, banners and copy come from `productPages.ts` / `solutionPages.ts` and the matching dictionaries. Unique band diagrams besides Sell stay placeholders until the next content pass. Legacy unused v3 sections (`what-changes`, `beyond-basics`, `testimonials`, `final-cta`) have been removed.
+**Routes.** `/` (`HomePage`), `/marketplace` (`MarketplacePage`), `/pricing` (`PricingPage`), `/for-travelers` (`TravelersPage`), `/product/features` (`ProductFeaturesPage`), the shared product pages `/product/sell`, `/product/manage`, `/product/customers`, `/product/payments`, `/product/insights`, `/product/ai` (`ProductPage`), and the shared solution pages `/solutions/tours`, `/solutions/events`, `/solutions/boats`, `/solutions/equipment`, `/solutions/transfers`, `/solutions/restaurants` (`SolutionPage`), plus `/hr/` equivalents for Croatian. Product and solution pages share one template: hero, coloured band, carousel, explore cards, steps, bottom banner and FAQ. The photo keeps the page slogan; the band pulls up a different subheading, plus a description where the dictionary has one. Page colour, banners and copy come from `productPages.ts` / `solutionPages.ts` and the matching dictionaries. Sell keeps its channel diagram. Insights uses a fan-in of booking sources into Owner App. Other product and solution bands use a labelled card chain with traveling dots. Linear band chains glow the first and last cards. Insights glows the first and last source pills and Owner App. Sell glows Tourist and Owner App. Legacy unused v3 sections (`what-changes`, `beyond-basics`, `testimonials`, `final-cta`) have been removed.
 
 ## 6. Rules
 
@@ -191,7 +192,7 @@ Parallax sections (owner intro, create once, effect, pricing) share one behavior
 1. **No user-facing string is hardcoded** in components. Everything comes from `src/i18n/dictionaries/*.json` via `useTranslations(lang)`.
 2. Dictionary keys are namespaced by section: `hero.title`, `faq.items.0.q`. The `en.json` shape is the type; `hr.json` must satisfy it (typecheck fails otherwise).
 3. Untranslated HR strings are copied from EN and marked in `docs/todo-translations.md`, never left empty.
-4. Default locale (`en`) links stay unprefixed (`/`, `/product/sell`, `/product/manage`, `/product/features`); non-default locales (`hr`) are prefixed (`/hr/`, `/hr/product/sell`, `/hr/product/manage`, `/hr/product/features`) via `localizedPath(lang, path)`. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
+4. Default locale (`en`) links stay unprefixed (`/`, `/marketplace`, `/pricing`, `/for-travelers`, `/product/sell`, `/product/manage`, `/product/features`); non-default locales (`hr`) are prefixed (`/hr/`, `/hr/marketplace`, `/hr/pricing`, `/hr/for-travelers`, `/hr/product/sell`, `/hr/product/manage`, `/hr/product/features`) via `localizedPath(lang, path)`. External URLs and the product app URL live in `src/config/site.ts` (`APP_URL` from `PUBLIC_APP_URL`).
 5. Every page has `<html lang>`, canonical, and `hreflang` alternates including `x-default`.
 
 ### 6.3 Styling

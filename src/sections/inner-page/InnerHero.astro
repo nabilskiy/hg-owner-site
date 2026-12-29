@@ -1,0 +1,77 @@
+---
+import HeroTop from '@/components/hero/HeroTop.astro';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Locale;
+  crumb: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  operation?: string;
+  pocket?: string;
+  bannerUrl: string;
+  bannerAlt: string;
+  bannerWidth: number;
+  bannerHeight: number;
+}
+
+const {
+  lang,
+  crumb,
+  eyebrow,
+  title,
+  lead,
+  operation,
+  pocket,
+  bannerUrl,
+  bannerAlt,
+  bannerWidth,
+  bannerHeight,
+} = Astro.props;
+const t = useTranslations(lang);
+const common = t('common');
+const hero = t('hero');
+---
+
+<div>
+  <div class="bg-white">
+    <nav
+      aria-label={common.breadcrumb}
+      class="mx-auto max-w-[90rem] px-5 pt-6 lg:px-20"
+      data-reveal
+    >
+      <ol class="flex items-center gap-2 text-sm text-ink">
+        <li aria-current="page">{crumb}</li>
+      </ol>
+    </nav>
+    <section class="bg-white">
+      <div class="mx-auto max-w-[90rem] px-5 pt-8 pb-10 lg:px-20 lg:pt-10">
+        <HeroTop
+          reveal
+          eyebrow={eyebrow}
+          title={title}
+          lead={lead}
+          operation={operation}
+          pocket={pocket}
+          googlePlayLabel={hero.googlePlay}
+          appStoreLabel={hero.appStore}
+        />
+      </div>
+    </section>
+  </div>
+  <div class="h-[18rem] overflow-clip lg:h-[32rem]">
+    <img
+      class="h-full w-full object-cover"
+      src={bannerUrl}
+      width={bannerWidth}
+      height={bannerHeight}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      alt={bannerAlt}
+      draggable="false"
+    />
+  </div>
+</div>

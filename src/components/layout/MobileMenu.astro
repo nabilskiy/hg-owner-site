@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import {
-  appUrl,
   footerHrefs,
   productZoneIds,
   resourceMenuIds,
@@ -323,7 +322,7 @@ function hrefFor(id: string): string {
         <!-- Direct links -->
         <li class="border-b border-border-subtle">
           <a
-            href={localizedPath(lang, '/product/features#marketplace')}
+            href={localizedPath(lang, '/marketplace')}
             class="text-ink flex min-h-14 items-center text-lg font-medium"
           >
             {nav.marketplace}
@@ -331,7 +330,7 @@ function hrefFor(id: string): string {
         </li>
         <li class="border-b border-border-subtle">
           <a
-            href={localizedPath(lang, '/#pricing')}
+            href={localizedPath(lang, '/pricing')}
             class="text-ink flex min-h-14 items-center text-lg font-medium"
           >
             {nav.pricing}
@@ -387,7 +386,7 @@ function hrefFor(id: string): string {
       <div class="flex items-center gap-3">
         <a
           class="border-ink text-ink inline-flex h-12 flex-1 items-center justify-center rounded-full border text-[0.9375rem] font-medium"
-          href={appUrl()}
+          href={localizedPath(lang, '/for-travelers')}
         >
           {nav.forTravelers}
         </a>

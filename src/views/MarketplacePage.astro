@@ -1,0 +1,138 @@
+---
+import marketplaceTopUrl from '@/assets/marketplace/hero.webp?url';
+import marketplaceBottomUrl from '@/assets/marketplace/banner.webp?url';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/sections/faq/Faq.astro';
+import FeatureSplit from '@/sections/inner-page/FeatureSplit.astro';
+import BandChain from '@/sections/product-page/BandChain.astro';
+import ProductBand from '@/sections/product-page/ProductBand.astro';
+import ProductBanner from '@/sections/product-page/ProductBanner.astro';
+import ProductHero from '@/sections/product-page/ProductHero.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const copy = t('marketplacePage');
+const shared = t('productPages');
+const faqItems = copy.faq.flatMap((item) =>
+  'a' in item && item.a ? [{ q: item.q, a: item.a }] : [],
+);
+const displayFaqItems = copy.faq.map((item) => ({
+  q: item.q,
+  a: 'a' in item && item.a ? item.a : shared.answerPending,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  faqItems={faqItems}
+  canonicalPath="/marketplace"
+  preloadImage={{ href: marketplaceTopUrl, type: 'image/webp' }}
+>
+  <ProductHero
+    lang={lang}
+    crumb={copy.crumb}
+    eyebrow={copy.eyebrow}
+    title={copy.title}
+    lead={copy.lead}
+    display={copy.display}
+    bannerUrl={marketplaceTopUrl}
+    bannerAlt={copy.topBannerAlt}
+    bannerWidth={1440}
+    bannerHeight={720}
+  />
+  <ProductBand
+    title={copy.bandTitle}
+    subtitle={copy.bandSubtitle}
+    description={copy.bandDescription}
+    band="#ECE2AC"
+    bandFill="#f6f1d6"
+  >
+    <BandChain nodes={copy.chain} label={copy.chainLabel} />
+  </ProductBand>
+  <FeatureSplit
+    eyebrow={copy.webApp.eyebrow}
+    title={copy.webApp.title}
+    body={copy.webApp.body}
+    cards={copy.webApp.cards}
+  />
+  <FeatureSplit
+    eyebrow={copy.brand.eyebrow}
+    title={copy.brand.title}
+    body={copy.brand.body}
+    cards={copy.brand.cards}
+    reverse
+  />
+  <section class="bg-canvas py-12 lg:py-20">
+    <div class="mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]">
+      <h2
+        class="max-w-[16ch] text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem]"
+        data-reveal
+      >
+        {copy.visibilityTitle}
+      </h2>
+      <ul class="mt-10 grid gap-8 lg:grid-cols-3">
+        {copy.visibility.map((item) => (
+          <li data-reveal>
+            <h3 class="text-xl font-semibold text-ink lg:text-2xl">{item.title}</h3>
+            <p class="mt-3 text-base leading-relaxed text-ink">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="bg-canvas pb-12 lg:pb-20">
+    <div class="mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]">
+      <h2
+        class="text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem]"
+        data-reveal
+      >
+        {copy.compareTitle}
+      </h2>
+      <div class="mt-8 overflow-x-auto rounded-3xl bg-white" data-reveal>
+        <table class="w-full min-w-[40rem] border-collapse text-left text-sm text-ink lg:text-base">
+          <thead>
+            <tr>
+              <th class="px-5 py-4 font-medium"></th>
+              {copy.compareColumns.map((column) => (
+                <th class="px-5 py-4 font-semibold">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {copy.compareRows.map((row) => (
+              <tr class="border-t border-border-subtle">
+                <th class="px-5 py-4 font-medium">{row.label}</th>
+                <td class="px-5 py-4">{row.marketplace}</td>
+                <td class="px-5 py-4">{row.channels}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <ProductBanner
+    bannerUrl={marketplaceBottomUrl}
+    bannerAlt={copy.bottomBannerAlt}
+    bannerTitle={copy.bannerTitle}
+    bannerWidth={1440}
+    bannerHeight={720}
+  />
+  <Faq
+    lang={lang}
+    title={shared.faqTitle}
+    description={shared.faqIntro}
+    items={displayFaqItems}
+    openFirst={false}
+    variant="compact"
+    reveal
+  />
+</BaseLayout>

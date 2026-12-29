@@ -2,7 +2,7 @@
 import HeaderLanguage from '@/components/layout/HeaderLanguage.astro';
 import HeaderMegaMenu from '@/components/layout/HeaderMegaMenu.astro';
 import MobileMenu from '@/components/layout/MobileMenu.astro';
-import { appUrl, navItems, siteName } from '@/config/site';
+import { navItems, siteName } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { localizedPath, useTranslations } from '@/i18n/utils';
 import logoUrl from '@/assets/logo.svg?url';
@@ -93,7 +93,7 @@ function hrefFor(path: string): string {
 
     <div class="relative z-10 ml-auto hidden shrink-0 items-center gap-2 lg:flex lg:gap-4">
       <a
-        href={appUrl()}
+        href={localizedPath(lang, '/for-travelers')}
         class="inline-flex h-9 items-center rounded-full border border-ink px-2.5 text-[0.8125rem] font-medium whitespace-nowrap text-ink transition-colors hover:bg-canvas lg:h-11 lg:px-5 lg:text-[0.9375rem]"
       >
         {nav.forTravelers}

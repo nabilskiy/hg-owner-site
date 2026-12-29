@@ -5,14 +5,14 @@ import { localizedPath, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Locale;
-  productLabel: string;
+  productLabel?: string;
   crumbHref?: string;
   crumb: string;
   eyebrow: string;
   title: string;
   lead: string;
-  operation: string;
-  pocket: string;
+  operation?: string;
+  pocket?: string;
   display: string;
   bannerUrl: string;
   bannerAlt: string;
@@ -49,12 +49,16 @@ const hero = t('hero');
       data-reveal
     >
       <ol class="flex items-center gap-2 text-sm text-ink">
-        <li>
-          <a href={localizedPath(lang, crumbHref)} class="link-draw">
-            {productLabel}
-          </a>
-        </li>
-        <li aria-hidden="true">/</li>
+        {productLabel ? (
+          <>
+            <li>
+              <a href={localizedPath(lang, crumbHref)} class="link-draw">
+                {productLabel}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+          </>
+        ) : null}
         <li aria-current="page">{crumb}</li>
       </ol>
     </nav>

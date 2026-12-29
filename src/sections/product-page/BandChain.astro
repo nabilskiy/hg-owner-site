@@ -1,0 +1,216 @@
+---
+interface Props {
+  nodes: readonly string[];
+  label: string;
+}
+
+const { nodes, label } = Astro.props;
+const count = nodes.length;
+const uid = `band-chain-${
+  label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') || 'nodes'
+}`;
+const desktopSpan = 840;
+const desktopStart = 80;
+const desktopStep = count > 1 ? desktopSpan / (count - 1) : 0;
+const mobileHeight = Math.max(count * 104, 160);
+const mobileStart = 52;
+const mobileEnd = mobileHeight - 52;
+const mobileStep = count > 1 ? (mobileEnd - mobileStart) / (count - 1) : 0;
+---
+
+<div
+  class="band-chain relative mx-auto px-5"
+  data-band-chain
+  data-reveal
+  style={`--chain-count:${count}`}
+>
+  <svg
+    class="band-chain-wires band-chain-wires-wide pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+    viewBox="0 0 1000 160"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      {nodes.slice(0, -1).map((_, index) => {
+        const start = desktopStart + index * desktopStep;
+        const end = desktopStart + (index + 1) * desktopStep;
+        return <path id={`${uid}-wide-${index}`} d={`M${start} 80 H${end}`}></path>;
+      })}
+    </defs>
+    <path class="band-chain-line" d="M40 80 H960"></path>
+    {nodes.slice(0, -1).map((_, index) => {
+      const id = `${uid}-wide-${index}`;
+      return (
+        <>
+          <g class="band-chain-dot">
+            <circle r="8" fill="white" opacity="0.5"></circle>
+            <circle r="4" fill="white"></circle>
+            <animateMotion dur="3.6s" begin={`${index * -0.7}s`} repeatCount="indefinite">
+              <mpath href={`#${id}`}></mpath>
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.08;0.92;1"
+              dur="3.6s"
+              begin={`${index * -0.7}s`}
+              repeatCount="indefinite"
+            ></animate>
+          </g>
+        </>
+      );
+    })}
+  </svg>
+  <svg
+    class="band-chain-wires band-chain-wires-tall pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+    viewBox={`0 0 200 ${mobileHeight}`}
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      {nodes.slice(0, -1).map((_, index) => {
+        const start = mobileStart + index * mobileStep;
+        const end = mobileStart + (index + 1) * mobileStep;
+        return <path id={`${uid}-tall-${index}`} d={`M100 ${start} V${end}`}></path>;
+      })}
+    </defs>
+    <path class="band-chain-line" d={`M100 16 V${mobileHeight - 16}`}></path>
+    {nodes.slice(0, -1).map((_, index) => {
+      const id = `${uid}-tall-${index}`;
+      return (
+        <>
+          <g class="band-chain-dot">
+            <circle r="8" fill="white" opacity="0.5"></circle>
+            <circle r="4" fill="white"></circle>
+            <animateMotion dur="3.6s" begin={`${index * -0.7}s`} repeatCount="indefinite">
+              <mpath href={`#${id}`}></mpath>
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.08;0.92;1"
+              dur="3.6s"
+              begin={`${index * -0.7}s`}
+              repeatCount="indefinite"
+            ></animate>
+          </g>
+        </>
+      );
+    })}
+  </svg>
+  <ol class="band-chain-list relative z-[1]" aria-label={label}>
+    {nodes.map((node) => (
+      <li class="band-chain-node grid place-items-center rounded-3xl bg-white px-4 text-center text-base font-medium text-[#02183d]">
+        {node}
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .band-chain {
+    width: min(100%, 21.4375rem);
+    min-height: calc(var(--chain-count) * 6.5rem);
+  }
+
+  .band-chain-wires-wide {
+    display: none;
+  }
+
+  .band-chain-wires-tall {
+    display: block;
+  }
+
+  .band-chain-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .band-chain-node {
+    width: 12.5rem;
+    min-height: 5rem;
+  }
+
+  .band-chain-node:first-child,
+  .band-chain-node:last-child {
+    box-shadow:
+      0 0 0 0.7rem rgb(255 255 255 / 0.42),
+      0 0 1.4rem 0.45rem rgb(255 255 255 / 0.28);
+  }
+
+  .band-chain-wires path {
+    fill: none;
+  }
+
+  .band-chain-line {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.9);
+    stroke-width: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .band-chain {
+      width: min(100%, 69.0625rem);
+      min-height: 10rem;
+    }
+
+    .band-chain-wires-wide {
+      display: block;
+    }
+
+    .band-chain-wires-tall {
+      display: none;
+    }
+
+    .band-chain-list {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block: 1.5rem;
+    }
+
+    .band-chain-node {
+      width: min(12.5rem, calc((100% - 4rem) / var(--chain-count)));
+      min-height: 8.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band-chain-dot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function watchChains() {
+    document.querySelectorAll<HTMLElement>('[data-band-chain]').forEach((diagram) => {
+      if (diagram.dataset.armed || diagram.offsetHeight === 0) return;
+      diagram.dataset.armed = '1';
+      const svgs = [...diagram.querySelectorAll('svg')];
+      if (svgs.length === 0 || reduceMotion.matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          svgs.forEach((svg) => {
+            if (entry.isIntersecting) svg.unpauseAnimations();
+            else svg.pauseAnimations();
+          });
+        });
+      });
+      observer.observe(diagram);
+    });
+  }
+
+  watchChains();
+  window.addEventListener('resize', watchChains);
+  reduceMotion.addEventListener('change', watchChains);
+</script>

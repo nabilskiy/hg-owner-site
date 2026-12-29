@@ -1,0 +1,101 @@
+---
+import travelersHeroUrl from '@/assets/travelers/hero.webp?url';
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Faq from '@/sections/faq/Faq.astro';
+import FeatureSplit from '@/sections/inner-page/FeatureSplit.astro';
+import InnerHero from '@/sections/inner-page/InnerHero.astro';
+import ProductSteps from '@/sections/product-page/ProductSteps.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const copy = t('travelersPage');
+const shared = t('productPages');
+const faqItems = copy.faq.flatMap((item) =>
+  'a' in item && item.a ? [{ q: item.q, a: item.a }] : [],
+);
+const displayFaqItems = copy.faq.map((item) => ({
+  q: item.q,
+  a: 'a' in item && item.a ? item.a : shared.answerPending,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  faqItems={faqItems}
+  canonicalPath="/for-travelers"
+  preloadImage={{ href: travelersHeroUrl, type: 'image/webp' }}
+>
+  <InnerHero
+    lang={lang}
+    crumb={copy.crumb}
+    eyebrow={copy.eyebrow}
+    title={copy.title}
+    lead={copy.lead}
+    operation={copy.operation}
+    pocket={copy.pocket}
+    bannerUrl={travelersHeroUrl}
+    bannerAlt={copy.heroAlt}
+    bannerWidth={1440}
+    bannerHeight={720}
+  />
+  <section class="bg-white py-12 lg:py-16">
+    <div class="mx-auto max-w-[90rem] px-5 lg:px-[3.75rem]">
+      <h2
+        class="text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] text-ink lg:text-[3.125rem]"
+        data-reveal
+      >
+        {copy.browseTitle}
+      </h2>
+      <ul class="mt-6 flex flex-wrap items-center gap-2" data-reveal>
+        <li>
+          <span class="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand">
+            {copy.browseAll}
+          </span>
+        </li>
+        {copy.types.map((type, index) => (
+          <li>
+            <span
+              class:list={[
+                'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium',
+                index === 0 ? 'bg-ink text-white' : 'bg-white text-ink ring-1 ring-border-soft',
+              ]}
+            >
+              {type}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <FeatureSplit
+    eyebrow={copy.discover.eyebrow}
+    title={copy.discover.title}
+    body={copy.discover.body}
+    cards={copy.discover.cards}
+  />
+  <FeatureSplit
+    eyebrow={copy.bookPay.eyebrow}
+    title={copy.bookPay.title}
+    body={copy.bookPay.body}
+    cards={copy.bookPay.cards}
+    reverse
+  />
+  <ProductSteps title={copy.howTitle} steps={copy.steps} />
+  <Faq
+    lang={lang}
+    title={shared.faqTitle}
+    description={shared.faqIntro}
+    items={displayFaqItems}
+    openFirst={false}
+    variant="compact"
+    reveal
+  />
+</BaseLayout>

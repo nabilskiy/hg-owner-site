@@ -1,12 +1,13 @@
 ---
 interface Props {
   title: string;
+  subtitle?: string;
   description?: string;
   band: string;
   bandFill: string;
 }
 
-const { title, description, band, bandFill } = Astro.props;
+const { title, subtitle, description, band, bandFill } = Astro.props;
 ---
 
 <section
@@ -26,6 +27,14 @@ const { title, description, band, bandFill } = Astro.props;
     >
       {title}
     </h2>
+    {subtitle ? (
+      <p
+        class="relative mb-4 max-w-[46rem] text-xl font-semibold tracking-[-0.02em] text-ink lg:text-2xl"
+        data-reveal
+      >
+        {subtitle}
+      </p>
+    ) : null}
     {description ? (
       <p
         class="relative mb-10 max-w-[46rem] text-base leading-relaxed text-ink lg:text-lg"

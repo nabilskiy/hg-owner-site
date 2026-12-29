@@ -1,0 +1,222 @@
+---
+interface Props {
+  sources: readonly string[];
+  target: string;
+  label: string;
+}
+
+const { sources, target, label } = Astro.props;
+const uid = 'band-fan-insights';
+---
+
+<div class="band-fan relative mx-auto" data-band-chain data-reveal>
+  <svg
+    class="band-fan-wires band-fan-wires-wide pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+    viewBox="0 0 1100 320"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      {sources.map((_, index) => {
+        const y = 36 + index * 62;
+        return (
+          <path id={`${uid}-wide-${index}`} d={`M280 ${y} C430 ${y} 430 160 560 160 H860`}></path>
+        );
+      })}
+    </defs>
+    {sources.map((_, index) => {
+      const y = 36 + index * 62;
+      const id = `${uid}-wide-${index}`;
+      const d = `M280 ${y} C430 ${y} 430 160 560 160 H860`;
+      return (
+        <>
+          <path class="band-fan-line" d={d}></path>
+          <g class="band-chain-dot">
+            <circle r="8" fill="white" opacity="0.5"></circle>
+            <circle r="4" fill="white"></circle>
+            <animateMotion dur="4.4s" begin={`${index * -0.6}s`} repeatCount="indefinite">
+              <mpath href={`#${id}`}></mpath>
+            </animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;1;1;0"
+              keyTimes="0;0.08;0.92;1"
+              dur="4.4s"
+              begin={`${index * -0.6}s`}
+              repeatCount="indefinite"
+            ></animate>
+          </g>
+        </>
+      );
+    })}
+  </svg>
+  <div class="band-fan-stack relative w-full">
+    <svg
+      class="band-fan-wires band-fan-wires-tall pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+      viewBox="0 0 200 420"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        {sources.map((_, index) => {
+          const start = 36 + index * 52;
+          return <path id={`${uid}-tall-${index}`} d={`M100 ${start} V360`}></path>;
+        })}
+      </defs>
+      <path class="band-fan-line" d="M100 20 V400"></path>
+      {sources.map((_, index) => {
+        const id = `${uid}-tall-${index}`;
+        return (
+          <>
+            <g class="band-chain-dot">
+              <circle r="8" fill="white" opacity="0.5"></circle>
+              <circle r="4" fill="white"></circle>
+              <animateMotion dur="4.4s" begin={`${index * -0.6}s`} repeatCount="indefinite">
+                <mpath href={`#${id}`}></mpath>
+              </animateMotion>
+              <animate
+                attributeName="opacity"
+                values="0;1;1;0"
+                keyTimes="0;0.08;0.92;1"
+                dur="4.4s"
+                begin={`${index * -0.6}s`}
+                repeatCount="indefinite"
+              ></animate>
+            </g>
+          </>
+        );
+      })}
+    </svg>
+    <ul class="band-fan-sources relative z-[1]" aria-label={label}>
+      {sources.map((source) => (
+        <li class="grid h-11 place-items-center rounded-full bg-white px-5 text-base font-medium whitespace-nowrap text-[#02183d]">
+          {source}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="band-fan-target relative z-[1] grid place-items-center rounded-3xl bg-white text-base font-medium text-[#02183d]">
+    {target}
+  </p>
+</div>
+
+<style>
+  .band-fan {
+    display: flex;
+    width: min(100%, 21.4375rem);
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-inline: 1.25rem;
+    min-height: 26rem;
+  }
+
+  .band-fan-wires-wide {
+    display: none;
+  }
+
+  .band-fan-wires-tall {
+    display: block;
+  }
+
+  .band-fan-stack {
+    width: 100%;
+  }
+
+  .band-fan-sources {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+  }
+
+  .band-fan-target {
+    width: 12.5rem;
+    min-height: 5rem;
+  }
+
+  .band-fan-sources li:first-child,
+  .band-fan-sources li:last-child,
+  .band-fan-target {
+    box-shadow:
+      0 0 0 0.7rem rgb(255 255 255 / 0.42),
+      0 0 1.4rem 0.45rem rgb(255 255 255 / 0.28);
+  }
+
+  .band-fan-wires path {
+    fill: none;
+  }
+
+  .band-fan-line {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.9);
+    stroke-width: 1.5;
+  }
+
+  @media (min-width: 1024px) {
+    .band-fan {
+      display: grid;
+      width: min(100%, 69.0625rem);
+      grid-template-columns: 17.5rem 1fr 12.5rem;
+      align-items: center;
+      min-height: 20rem;
+      padding-inline: 0;
+    }
+
+    .band-fan-wires-wide {
+      display: block;
+    }
+
+    .band-fan-wires-tall {
+      display: none;
+    }
+
+    .band-fan-stack {
+      display: contents;
+    }
+
+    .band-fan-sources {
+      align-items: stretch;
+    }
+
+    .band-fan-target {
+      min-height: 8.25rem;
+      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band-chain-dot {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function watchChains() {
+    document.querySelectorAll<HTMLElement>('[data-band-chain]').forEach((diagram) => {
+      if (diagram.dataset.armed || diagram.offsetHeight === 0) return;
+      diagram.dataset.armed = '1';
+      const svgs = [...diagram.querySelectorAll('svg')];
+      if (svgs.length === 0 || reduceMotion.matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          svgs.forEach((svg) => {
+            if (entry.isIntersecting) svg.unpauseAnimations();
+            else svg.pauseAnimations();
+          });
+        });
+      });
+      observer.observe(diagram);
+    });
+  }
+
+  watchChains();
+  window.addEventListener('resize', watchChains);
+  reduceMotion.addEventListener('change', watchChains);
+</script>

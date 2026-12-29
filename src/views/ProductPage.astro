@@ -6,7 +6,8 @@ import { useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Faq from '@/sections/faq/Faq.astro';
 import ProductBand from '@/sections/product-page/ProductBand.astro';
-import ProductBandStub from '@/sections/product-page/ProductBandStub.astro';
+import BandChain from '@/sections/product-page/BandChain.astro';
+import BandFanIn from '@/sections/product-page/BandFanIn.astro';
 import ProductBanner from '@/sections/product-page/ProductBanner.astro';
 import ProductCarousel from '@/sections/product-page/ProductCarousel.astro';
 import ProductExplore from '@/sections/product-page/ProductExplore.astro';
@@ -74,9 +75,11 @@ const displayFaqItems = copy.faq.map((item) => ({
         channelNames={copy.channelNames}
         listAlt={copy.listAlt}
       />
-    ) : (
-      <ProductBandStub alt={shared.bandPlaceholderAlt} />
-    )}
+    ) : page === 'insights' && 'chainSources' in copy && 'chainTarget' in copy ? (
+      <BandFanIn sources={copy.chainSources} target={copy.chainTarget} label={copy.chainLabel} />
+    ) : 'chain' in copy && 'chainLabel' in copy ? (
+      <BandChain nodes={copy.chain} label={copy.chainLabel} />
+    ) : null}
   </ProductBand>
   <ProductCarousel
     carouselLabel={copy.carouselLabel}
