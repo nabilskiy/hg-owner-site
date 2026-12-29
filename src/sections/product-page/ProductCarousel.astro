@@ -9,6 +9,7 @@ import advertisingUrl from '@/assets/product-sell/screens/advertising.webp?url';
 interface Slide {
   eyebrow: string;
   title: string;
+  caption?: string;
   alt: string;
   tab: string;
 }
@@ -77,6 +78,9 @@ const slides = slideCopy.map((slide, index) => ({
         <h3 class="text-lg font-semibold tracking-[-0.01em] text-[#02183d] lg:text-2xl">
           {slide.title}
         </h3>
+        {slide.caption ? (
+          <p class="text-sm leading-snug text-[#5f6366] lg:text-base">{slide.caption}</p>
+        ) : null}
       </div>
     ))}
   </div>

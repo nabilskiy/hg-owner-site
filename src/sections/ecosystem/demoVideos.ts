@@ -36,7 +36,7 @@ export const DEMO_VIDEOS: Readonly<Record<string, DemoVideoAsset>> = {
       { src: manageWebm, type: 'video/webm' },
     ],
     poster: managePoster,
-    cues: [0, 2.5, 5.1, 7.5],
+    cues: [0, 1.5, 3.0, 4.5, 6.0, 7.5],
   },
   customers: {
     // MP4 (824 KB) is smaller than WebM (1.0 MB)

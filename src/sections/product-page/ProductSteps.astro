@@ -10,13 +10,20 @@ const { title, steps } = Astro.props;
 {steps.length > 0 ? (
   <section class="bg-[#f6f6f4] py-16 lg:py-40">
     <div class="mx-auto flex max-w-[90rem] flex-col gap-10 px-5 lg:px-[3.75rem]">
-      <h2
-        class="text-[2.5rem] leading-[0.9] font-semibold tracking-[-0.04em] text-ink lg:text-[5rem]"
-        data-reveal
+      {title ? (
+        <h2
+          class="text-[2.5rem] leading-[0.9] font-semibold tracking-[-0.04em] text-ink lg:text-[5rem]"
+          data-reveal
+        >
+          {title}
+        </h2>
+      ) : null}
+      <ol
+        class:list={[
+          'product-steps grid grid-cols-2 gap-x-4 gap-y-8 lg:gap-5',
+          steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4',
+        ]}
       >
-        {title}
-      </h2>
-      <ol class="product-steps grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-5">
         {steps.map((step, index) => (
           <li class="flex min-w-0 flex-col gap-3" data-reveal>
             <p class="product-step-number" aria-hidden="true">

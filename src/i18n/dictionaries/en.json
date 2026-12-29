@@ -210,7 +210,7 @@
   "channels": {
     "lines": [
       "Owner storefront / Booking",
-      "widget / Advertising / QR codes /",
+      "widget / Social links / QR codes /",
       "Agents & partners / HolidayGet",
       "Marketplace"
     ],
@@ -280,28 +280,28 @@
         "points": [],
         "features": [
           {
-            "title": "Owner storefront",
-            "body": "Your own branded booking page."
+            "title": "Your booking page",
+            "body": "Guests from Instagram, Google or your site land on your page and book there."
           },
           {
             "title": "Booking widget",
-            "body": "Booking on your own website."
+            "body": "Date, time, guests and payment, right where your visitors already are."
           },
           {
-            "title": "Booking links and QR codes",
-            "body": "One link or QR code per Experience."
-          },
-          {
-            "title": "Agents and partners",
-            "body": "Each with their own booking source."
+            "title": "Links & QR",
+            "body": "Share on social media, print for hotels and marinas. The source is saved."
           },
           {
             "title": "Marketplace",
-            "body": "An extra channel, your choice"
+            "body": "Public, Unlisted or Private: you decide who sees each Experience."
+          },
+          {
+            "title": "Agents & partners",
+            "body": "Each partner has their own source, and you control what they can do."
           },
           {
             "title": "Advertising",
-            "body": "Posters and posts without a designer"
+            "body": "Pick a channel and a template, add a photo, check the preview."
           }
         ],
         "learnMore": "Learn more"
@@ -309,107 +309,123 @@
       {
         "id": "manage",
         "label": "Manage",
-        "title": "Run the whole day from one calendar",
+        "title": "Run every day from one place",
         "body": "",
         "points": [],
         "features": [
           {
             "title": "Experiences",
-            "body": "Six categories, one guided setup."
+            "body": "Six categories, one guided setup: details, capacity, schedule, preview."
           },
           {
             "title": "Bookings",
-            "body": "Create, edit and cancel in a few taps."
+            "body": "Create, edit and cancel in a few taps. Booking and payment status are separate."
           },
           {
-            "title": "Planner and availability",
-            "body": "Time slots, recurring schedules and capacity."
+            "title": "Planner",
+            "body": "See slots, load and who is assigned."
           },
           {
-            "title": "Team and check-in",
-            "body": "Roles for your team and QR check-in."
+            "title": "Availability",
+            "body": "Slots, recurring schedules and capacity are shared by every channel."
+          },
+          {
+            "title": "Team",
+            "body": "Roles for your team and guides, with only what they need."
+          },
+          {
+            "title": "Check-in",
+            "body": "Confirm a booking by QR at the door."
           }
         ]
       },
       {
         "id": "customers",
         "label": "Customers",
-        "title": "Keep every guest conversation in one place",
+        "title": "Stay connected with your guests.",
         "body": "",
         "points": [],
         "features": [
           {
-            "title": "Message Center",
-            "body": "Booking requests and chats in one inbox."
+            "title": "Booking history",
+            "body": "Every booking adds to the guest record: who booked what, and who comes back."
           },
           {
-            "title": "Confirmations and reminders",
-            "body": "Sent on autopilot."
+            "title": "Messages",
+            "body": "Booking requests and chats stay tied to the booking."
           },
           {
-            "title": "Pricing and promotions",
-            "body": "Set prices and promotions for chosen periods."
+            "title": "Booking confirmations",
+            "body": "Guests get a message when a booking is paid or changed."
           },
           {
-            "title": "Guest history",
-            "body": "See who booked what, and who comes back."
+            "title": "Special offers",
+            "body": "Set a discount for the period you choose."
           }
         ]
       },
       {
         "id": "payments",
         "label": "Payments",
-        "title": "Get paid and keep the paperwork in order",
+        "title": "Accept payments online and in person.",
         "body": "",
         "points": [],
         "features": [
           {
             "title": "Online payments",
-            "body": "Guests pay online; the status is linked to the booking."
+            "body": "The payment status lives inside the booking."
+          },
+          {
+            "title": "In-person payments",
+            "body": "Offline payment, terminal, or Tap to Pay on iPhone."
           },
           {
             "title": "Invoices",
-            "body": "Create an invoice from any booking."
+            "body": "Create it, check the status, download the PDF."
           },
           {
-            "title": "Refunds and payouts",
-            "body": "Tied to the booking and the payment."
+            "title": "Refunds & payouts",
+            "body": "Refund from the booking and follow its status."
           },
           {
-            "title": "On-site payments",
-            "body": "Offline payment or payment via terminal."
+            "title": "Croatia",
+            "body": "Invoice, fiscalization and receipt follow the booking."
           }
         ]
       },
       {
         "id": "insights",
         "label": "Insights",
-        "title": "See what sells and where it comes from",
+        "title": "Track your bookings and revenue.",
         "body": "",
         "points": [],
         "features": [
           {
-            "title": "Revenue and bookings",
-            "body": "Revenue, orders, average order and active agents."
+            "title": "Overview",
+            "body": "See your revenue, total bookings, average booking value and number of active agents."
           },
           {
             "title": "Booking sources",
-            "body": "See which link or QR code pays off."
+            "body": "Every booking keeps its source, so you can compare channels."
           },
           {
-            "title": "Reports",
-            "body": "Booking, revenue and customer reports."
+            "title": "By category",
+            "body": "Break results down by category, service or agent."
           },
           {
-            "title": "Ask your data",
-            "body": "The AI assistant answers questions about your business."
+            "title": "By agent",
+            "body": "Compare agents and partners by bookings and revenue."
+          },
+          {
+            "title": "Payment history",
+            "body": "Check payments by period."
           }
         ]
       },
       {
         "id": "marketplace",
         "label": "Marketplace",
-        "title": "Add HolidayGet Marketplace as an extra channel",
+        "title": "Help travelers find and book your services.",
         "body": "",
         "points": [],
         "features": [
@@ -665,6 +681,10 @@
           {
             "id": "marketplace",
             "label": "Marketplace"
+          },
+          {
+            "id": "aiAssistant",
+            "label": "AI assistant"
           }
         ]
       },
@@ -794,135 +814,151 @@
         "visual": "end",
         "features": [
           {
-            "title": "Owner storefront",
-            "body": "Your own branded booking page."
+            "title": "Your booking page",
+            "body": "Guests from Instagram, Google or your site land on your page and book there."
           },
           {
             "title": "Booking widget",
-            "body": "Booking on your own website."
+            "body": "Date, time, guests and payment, right where your visitors already are."
           },
           {
-            "title": "Booking links and QR codes",
-            "body": "One link or QR code per Experience."
-          },
-          {
-            "title": "Agents and partners",
-            "body": "Each with their own booking source."
+            "title": "Links & QR",
+            "body": "Share on social media, print for hotels and marinas. The source is saved."
           },
           {
             "title": "Marketplace",
-            "body": "An extra channel, your choice"
+            "body": "Public, Unlisted or Private: you decide who sees each Experience."
+          },
+          {
+            "title": "Agents & partners",
+            "body": "Each partner has their own source, and you control what they can do."
           },
           {
             "title": "Advertising",
-            "body": "Posters and posts without a designer"
+            "body": "Pick a channel and a template, add a photo, check the preview."
           }
         ]
       },
       {
         "id": "manage",
         "eyebrow": "MANAGE",
-        "title": "Run the whole day from one calendar",
+        "title": "Run every day from one place",
         "href": "/product/manage",
         "visual": "start",
         "features": [
           {
             "title": "Experiences",
-            "body": "Six categories, one guided setup."
+            "body": "Six categories, one guided setup: details, capacity, schedule, preview."
           },
           {
             "title": "Bookings",
-            "body": "Create, edit and cancel in a few taps."
+            "body": "Create, edit and cancel in a few taps. Booking and payment status are separate."
           },
           {
-            "title": "Planner and availability",
-            "body": "Time slots, recurring schedules and capacity."
+            "title": "Planner",
+            "body": "See slots, load and who is assigned."
           },
           {
-            "title": "Team and check-in",
-            "body": "Roles for your team and QR check-in."
+            "title": "Availability",
+            "body": "Slots, recurring schedules and capacity are shared by every channel."
+          },
+          {
+            "title": "Team",
+            "body": "Roles for your team and guides, with only what they need."
+          },
+          {
+            "title": "Check-in",
+            "body": "Confirm a booking by QR at the door."
           }
         ]
       },
       {
         "id": "customers",
         "eyebrow": "CUSTOMERS",
-        "title": "Keep every guest conversation in one place",
+        "title": "Stay connected with your guests.",
         "href": "/product/customers",
         "visual": "end",
         "features": [
           {
-            "title": "Message Center",
-            "body": "Booking requests and chats in one inbox."
+            "title": "Booking history",
+            "body": "Every booking adds to the guest record: who booked what, and who comes back."
           },
           {
-            "title": "Confirmations and reminders",
-            "body": "Sent on autopilot."
+            "title": "Messages",
+            "body": "Booking requests and chats stay tied to the booking."
           },
           {
-            "title": "Pricing and promotions",
-            "body": "Set prices and promotions for chosen periods."
+            "title": "Booking confirmations",
+            "body": "Guests get a message when a booking is paid or changed."
           },
           {
-            "title": "Guest history",
-            "body": "See who booked what, and who comes back."
+            "title": "Special offers",
+            "body": "Set a discount for the period you choose."
           }
         ]
       },
       {
         "id": "payments",
         "eyebrow": "PAYMENTS",
-        "title": "Get paid and keep the paperwork in order",
+        "title": "Accept payments online and in person.",
         "href": "/product/payments",
         "visual": "start",
         "features": [
           {
             "title": "Online payments",
-            "body": "Guests pay online; the status is linked to the booking."
+            "body": "The payment status lives inside the booking."
+          },
+          {
+            "title": "In-person payments",
+            "body": "Offline payment, terminal, or Tap to Pay on iPhone."
           },
           {
             "title": "Invoices",
-            "body": "Create an invoice from any booking."
+            "body": "Create it, check the status, download the PDF."
           },
           {
-            "title": "Refunds and payouts",
-            "body": "Tied to the booking and the payment."
+            "title": "Refunds & payouts",
+            "body": "Refund from the booking and follow its status."
           },
           {
-            "title": "On-site payments",
-            "body": "Offline payment or payment via terminal."
+            "title": "Croatia",
+            "body": "Invoice, fiscalization and receipt follow the booking."
           }
         ]
       },
       {
         "id": "insights",
         "eyebrow": "INSIGHTS",
-        "title": "See what sells and where it comes from",
+        "title": "Track your bookings and revenue.",
         "href": "/product/insights",
         "visual": "end",
         "features": [
           {
-            "title": "Revenue and bookings",
-            "body": "Revenue, orders, average order and active agents."
+            "title": "Overview",
+            "body": "See your revenue, total bookings, average booking value and number of active agents."
           },
           {
             "title": "Booking sources",
-            "body": "See which link or QR code pays off."
+            "body": "Every booking keeps its source, so you can compare channels."
           },
           {
-            "title": "Reports",
-            "body": "Booking, revenue and customer reports."
+            "title": "By category",
+            "body": "Break results down by category, service or agent."
           },
           {
-            "title": "Ask your data",
-            "body": "The AI assistant answers questions about your business."
+            "title": "By agent",
+            "body": "Compare agents and partners by bookings and revenue."
+          },
+          {
+            "title": "Payment history",
+            "body": "Check payments by period."
           }
         ]
       },
       {
         "id": "marketplace",
         "eyebrow": "MARKETPLACE",
-        "title": "Add HolidayGet Marketplace as an extra channel",
+        "title": "Help travelers find and book your services.",
         "href": "/#ecosystem",
         "visual": "start",
         "features": [
@@ -946,26 +982,30 @@
       },
       {
         "id": "assistant",
-        "eyebrow": "AI assistant",
-        "title": "AI assistant",
+        "eyebrow": "AI ASSISTANT",
+        "title": "Create better listings, faster",
         "href": "/product/ai",
         "visual": "end",
         "features": [
           {
-            "title": "Revenue and bookings",
-            "body": "Revenue, orders, average order and active agents."
+            "title": "Create with AI",
+            "body": "Choose a category, describe your Experience in your own words."
           },
           {
-            "title": "Booking sources",
-            "body": "See which link or QR code pays off."
+            "title": "Photo check",
+            "body": "The assistant flags faces, quality and relevance; you decide."
           },
           {
-            "title": "Reports",
-            "body": "Booking, revenue and customer reports."
+            "title": "Review and approve",
+            "body": "Edit the draft, check the preview, then publish."
+          },
+          {
+            "title": "Advertising",
+            "body": "Pick a channel and template; the assistant helps with the layout."
           },
           {
             "title": "Ask your data",
-            "body": "The AI assistant answers questions about your business."
+            "body": "Questions in plain words. If data is missing, the assistant says so."
           }
         ]
       }
@@ -993,7 +1033,7 @@
     "pages": {
       "sell": {
         "title": "Sell through every channel",
-        "description": "Create an Experience once and offer it through every channel. Every booking keeps its source.",
+        "description": "Sell through every channel Every booking keeps its source",
         "crumb": "Sell",
         "eyebrow": "Sell",
         "lead": "Bookings. Customers. Payments.",
@@ -1017,38 +1057,44 @@
         "carouselLabel": "Booking channels",
         "slides": [
           {
-            "eyebrow": "Owner storefront",
+            "eyebrow": "Storefront",
             "title": "Your own page, your own brand",
+            "caption": "Guests from Instagram, Google or your site land on your page and book there.",
             "alt": "App screen: an experience page",
             "tab": "Storefront"
           },
           {
             "eyebrow": "Booking widget",
-            "title": "Take bookings on your own website.",
+            "title": "Take bookings on your website",
+            "caption": "Date, time, guests and payment, right where your visitors already are.",
             "alt": "App screen: experience preview with price and description",
             "tab": "Booking widget"
           },
           {
-            "eyebrow": "Links & QR codes",
+            "eyebrow": "Links & QR",
             "title": "A link and a QR code for every Experience",
+            "caption": "Share on social media, print for hotels and marinas. The source is saved.",
             "alt": "App screen: share options and booking link",
             "tab": "Links & QR"
           },
           {
             "eyebrow": "Marketplace",
             "title": "An extra channel, your choice",
+            "caption": "Public, Unlisted or Private: you decide who sees each Experience.",
             "alt": "App screen: marketplace home with experiences",
             "tab": "Marketplace"
           },
           {
             "eyebrow": "Agents & partners",
             "title": "Hotels and agents sell for you",
+            "caption": "Each partner has their own source, and you control what they can do.",
             "alt": "App screen: agent profile",
             "tab": "Agents & partners"
           },
           {
-            "eyebrow": "Advertising tools",
-            "title": "Caption for advertising tools will be added",
+            "eyebrow": "Advertising",
+            "title": "Posters and posts without a designer",
+            "caption": "Pick a channel and a template, add a photo, check the preview.",
             "alt": "App screen: advertising poster builder",
             "tab": "Advertising"
           }
@@ -1092,7 +1138,8 @@
           {
             "q": "How much does it cost?"
           }
-        ]
+        ],
+        "bandDescription": "Create your Experience once and sell it everywhere your guests already look — on your own branded Owner Storefront, through a Booking Widget on your existing website, via short booking links and QR codes, or through hotels, concierges, and local partners. Every channel pulls from the same live capacity and automatically tags each booking with its source, so you expand your reach without losing control of your direct sales."
       },
       "manage": {
         "lead": "Bookings. Customers. Payments.",
@@ -1120,48 +1167,54 @@
           }
         ],
         "title": "Run every day from one place",
-        "description": "Run every day from one place. No double bookings. Every channel uses the same availability.",
+        "description": "Run every day from one place Spots update across all your booking channels.",
         "crumb": "Manage",
         "eyebrow": "Manage",
-        "display": "No double bookings. Every channel uses the same availability.",
-        "bandTitle": "One booking updates everything",
+        "display": "Spots update across all your booking channels.",
+        "bandTitle": "Manage your bookings, schedule and team in one place.",
         "carouselLabel": "Manage screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Calendar"
+            "eyebrow": "Experiences",
+            "title": "Create once, sell everywhere",
+            "caption": "Six categories, one guided setup: details, capacity, schedule, preview.",
+            "alt": "App screen: Experience preview",
+            "tab": "Experiences"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
+            "eyebrow": "Bookings",
+            "title": "Every booking in one place",
+            "caption": "Create, edit and cancel in a few taps. Booking and payment status are separate.",
+            "alt": "App screen: bookings list",
             "tab": "Bookings"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
+            "eyebrow": "Planner",
+            "title": "Your whole day on one screen",
+            "caption": "See slots, load and who is assigned.",
+            "alt": "App screen: daily plan",
             "tab": "Planner"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Check-in"
+            "eyebrow": "Availability",
+            "title": "No double bookings",
+            "caption": "Slots, recurring schedules and capacity are shared by every channel.",
+            "alt": "App screen: weekly availability",
+            "tab": "Availability"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
+            "eyebrow": "Team",
+            "title": "The right access for each person",
+            "caption": "Roles for your team and guides, with only what they need.",
+            "alt": "App screen: team profile",
             "tab": "Team"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Availability"
+            "eyebrow": "Check-in",
+            "title": "Scan the ticket, let guests in",
+            "caption": "Confirm a booking by QR at the door.",
+            "alt": "App screen: ticket QR",
+            "tab": "Check-in"
           }
         ],
         "explore": [
@@ -1180,14 +1233,15 @@
         ],
         "stepsTitle": "From first Experience to first booking",
         "steps": [
-          "Step will be added",
-          "Step will be added",
-          "Step will be added",
-          "Step will be added"
+          "Create your Experience",
+          "Set schedule and capacity",
+          "Publish and share",
+          "Manage bookings here"
         ],
         "bannerTitle": "One booking updates everything",
         "topBannerAlt": "A glass of wine and coffee on a terrace overlooking a coastal town",
-        "bottomBannerAlt": "A bicycle with a QR tag parked by the sea"
+        "bottomBannerAlt": "A bicycle with a QR tag parked by the sea",
+        "bandDescription": "Run your entire operation from one connected calendar instead of juggling spreadsheets, chats, and paper schedules. Experiences, bookings, Daily Plan, capacity, and team assignments stay synced in real time — every new booking updates availability across all channels at once, helping you prevent double bookings and keep your staff aligned on the ground."
       },
       "customers": {
         "lead": "Bookings. Customers. Payments.",
@@ -1214,49 +1268,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Know every guest, bring them back",
-        "description": "Know every guest, bring them back. Every booking source feeds the same guest record.",
+        "title": "Stay connected with your guests.",
+        "description": "Stay connected with your guests. Guest details, bookings, messages in one place.",
         "crumb": "Customers",
         "eyebrow": "Customers",
-        "display": "Every booking source feeds the same guest record.",
-        "bandTitle": "One guest, one history",
+        "display": "Guest details, bookings, messages in one place.",
+        "bandTitle": "See each guest’s booking history.",
         "carouselLabel": "Customers screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Inbox"
+            "eyebrow": "Booking history",
+            "title": "See each guest’s booking history.",
+            "caption": "Every booking adds to the guest record: who booked what, and who comes back.",
+            "alt": "App screen: booking details and customer",
+            "tab": "Booking history"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Reminders"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "History"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Promotions"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Guests"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
+            "eyebrow": "Messages",
+            "title": "All guest messages in one inbox.",
+            "caption": "Booking requests and chats stay tied to the booking.",
+            "alt": "App screen: booking conversation",
             "tab": "Messages"
+          },
+          {
+            "eyebrow": "Booking confirmations",
+            "title": "Automatic booking confirmations",
+            "caption": "Guests get a message when a booking is paid or changed.",
+            "alt": "App screen: bookings list",
+            "tab": "Booking confirmations"
+          },
+          {
+            "eyebrow": "Special offers",
+            "title": "Send special offers to past guests.",
+            "caption": "Set a discount for the period you choose.",
+            "alt": "App screen: discount offer",
+            "tab": "Special offers"
           }
         ],
         "explore": [
@@ -1275,14 +1321,15 @@
         ],
         "stepsTitle": "From booking to repeat guest",
         "steps": [
-          "Step will be added",
-          "Step will be added",
-          "Step will be added",
-          "Step will be added"
+          "A guest makes a booking",
+          "Guest details are saved",
+          "You stay in touch",
+          "You invite the guest to book again"
         ],
-        "bannerTitle": "One guest, one history",
+        "bannerTitle": "Stay in touch after the booking.",
         "topBannerAlt": "A stone house with blue shutters above a coastal town",
-        "bottomBannerAlt": "Boards stacked on a wooden dock by the sea"
+        "bottomBannerAlt": "Boards stacked on a wooden dock by the sea",
+        "bandDescription": "Every booking builds a lasting guest relationship, not a one-off transaction. Guest details, booking requests, Experience-linked chats, confirmations, and seasonal promotions all live in one place, so you can respond faster before the trip and turn first-time visitors into repeat guests next season."
       },
       "payments": {
         "lead": "Bookings. Customers. Payments.",
@@ -1309,49 +1356,48 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Get paid the way guests prefer",
-        "description": "Get paid the way guests prefer. Booking and payment status are separate. Each shows its own state.",
+        "title": "Accept payments online and in person.",
+        "description": "Accept payments online and in person. See who has paid and who still needs to pay.",
         "crumb": "Payments",
         "eyebrow": "Payments",
-        "display": "Booking and payment status are separate. Each shows its own state.",
-        "bandTitle": "From booking to payout",
+        "display": "See who has paid and who still needs to pay.",
+        "bandTitle": "Manage payments for every booking.",
         "carouselLabel": "Payments screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Online"
+            "eyebrow": "Online payments",
+            "title": "Guests pay online",
+            "caption": "The payment status lives inside the booking.",
+            "alt": "App screen: tourist checkout",
+            "tab": "Online payments"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "On-site"
+            "eyebrow": "In-person payments",
+            "title": "Take payment on the spot",
+            "caption": "Offline payment, terminal, or Tap to Pay on iPhone.",
+            "alt": "App screen: bookings list",
+            "tab": "In-person payments"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
+            "eyebrow": "Invoices",
+            "title": "An invoice from any booking",
+            "caption": "Create it, check the status, download the PDF.",
+            "alt": "App screen: invoice history",
             "tab": "Invoices"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Refunds"
+            "eyebrow": "Refunds & payouts",
+            "title": "Refunds tied to the booking",
+            "caption": "Refund from the booking and follow its status.",
+            "alt": "App screen: booking details",
+            "tab": "Refunds & payouts"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Payouts"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Status"
+            "eyebrow": "Croatia",
+            "title": "Fiscal receipts for Croatia",
+            "caption": "Invoice, fiscalization and receipt follow the booking.",
+            "alt": "App screen: payment history",
+            "tab": "Croatia"
           }
         ],
         "explore": [
@@ -1368,16 +1414,12 @@
             "href": "/product/ai"
           }
         ],
-        "stepsTitle": "Caption will be added",
-        "steps": [
-          "Step will be added",
-          "Step will be added",
-          "Step will be added",
-          "Step will be added"
-        ],
-        "bannerTitle": "From booking to payout",
+        "stepsTitle": "",
+        "steps": ["Booking", "Payment", "Invoice", "Fiscalization", "Receipt"],
+        "bannerTitle": "Every payment linked to its booking.",
         "topBannerAlt": "A hand resting on a stone wall above old-town steps",
-        "bottomBannerAlt": "An open car trunk on a waterfront road"
+        "bottomBannerAlt": "An open car trunk on a waterfront road",
+        "bandDescription": "Accept online and in-person payments. Check payment status, create PDF invoices and issue refunds directly from each booking."
       },
       "insights": {
         "lead": "Bookings. Customers. Payments.",
@@ -1404,49 +1446,48 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "See what really drives bookings",
-        "description": "See what really drives bookings. Source is saved on the booking and used in every report.",
+        "title": "Track your bookings and revenue.",
+        "description": "Track your bookings and revenue. See where your bookings come from.",
         "crumb": "Insights",
         "eyebrow": "Insights",
-        "display": "Source is saved on the booking and used in every report.",
-        "bandTitle": "Every booking keeps its source",
+        "display": "See where your bookings come from.",
+        "bandTitle": "Compare your sales channels.",
         "carouselLabel": "Insights screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Revenue"
+            "eyebrow": "Overview",
+            "title": "Your business in numbers",
+            "caption": "See your revenue, total bookings, average booking value and number of active agents.",
+            "alt": "App screen: analytics overview",
+            "tab": "Overview"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Sources"
+            "eyebrow": "Booking sources",
+            "title": "See which link or QR pays off",
+            "caption": "Every booking keeps its source, so you can compare channels.",
+            "alt": "App screen: booking sources",
+            "tab": "Booking sources"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Reports"
+            "eyebrow": "By category",
+            "title": "Where the revenue comes from",
+            "caption": "Break results down by category, service or agent.",
+            "alt": "App screen: analytics by category",
+            "tab": "By category"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Bookings"
+            "eyebrow": "By agent",
+            "title": "Know what each partner sells",
+            "caption": "Compare agents and partners by bookings and revenue.",
+            "alt": "App screen: analytics by agent",
+            "tab": "By agent"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Guests"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Channels"
+            "eyebrow": "Payment history",
+            "title": "Every payment in one list",
+            "caption": "Check payments by period.",
+            "alt": "App screen: payment history",
+            "tab": "Payment history"
           }
         ],
         "explore": [
@@ -1465,14 +1506,15 @@
         ],
         "stepsTitle": "From data to decision",
         "steps": [
-          "Step will be added",
-          "Step will be added",
-          "Step will be added",
-          "Step will be added"
+          "Bookings arrive with a source",
+          "Dashboard groups them",
+          "You compare channels",
+          "You shift effort"
         ],
-        "bannerTitle": "Every booking keeps its source",
+        "bannerTitle": "Compare your sales channels.",
         "topBannerAlt": "A swimmer in the sea beside sunlit coastal rocks",
-        "bottomBannerAlt": "A swimmer in the sea beside sunlit coastal rocks"
+        "bottomBannerAlt": "A swimmer in the sea beside sunlit coastal rocks",
+        "bandDescription": "Compare bookings and revenue from your website, booking links, QR codes, partners and the HolidayGet Marketplace. Use these results to decide where to promote your services."
       },
       "ai": {
         "lead": "Bookings. Customers. Payments.",
@@ -1500,7 +1542,7 @@
           }
         ],
         "title": "Create better listings, faster",
-        "description": "Create better listings, faster. Nothing publishes without your approval.",
+        "description": "Create better listings, faster Nothing publishes without your approval.",
         "crumb": "AI assistant",
         "eyebrow": "AI assistant",
         "display": "Nothing publishes without your approval.",
@@ -1508,40 +1550,39 @@
         "carouselLabel": "AI assistant screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Draft"
+            "eyebrow": "Create with AI",
+            "title": "Start from your notes",
+            "caption": "Choose a category, describe your Experience in your own words.",
+            "alt": "App screen: edit experience",
+            "tab": "Create with AI"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Photos"
+            "eyebrow": "Photo check",
+            "title": "Photos checked, never blocked",
+            "caption": "The assistant flags faces, quality and relevance; you decide.",
+            "alt": "App screen: experience photos",
+            "tab": "Photo check"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Review"
+            "eyebrow": "Review and approve",
+            "title": "You approve everything",
+            "caption": "Edit the draft, check the preview, then publish.",
+            "alt": "App screen: experience preview",
+            "tab": "Review and approve"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Approve"
+            "eyebrow": "Advertising",
+            "title": "Ads drafted for you",
+            "caption": "Pick a channel and template; the assistant helps with the layout.",
+            "alt": "App screen: advertising poster builder",
+            "tab": "Advertising"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Publish"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Listing"
+            "eyebrow": "Ask your data",
+            "title": "Ask about your business",
+            "caption": "Questions in plain words. If data is missing, the assistant says so.",
+            "alt": "App screen: analytics overview",
+            "tab": "Ask your data"
           }
         ],
         "explore": [
@@ -1562,7 +1603,8 @@
         "steps": [],
         "bannerTitle": "You stay in control",
         "topBannerAlt": "A glass of beer on a cafe table in a stone alley",
-        "bottomBannerAlt": "Electric scooters parked by the sea"
+        "bottomBannerAlt": "Electric scooters parked by the sea",
+        "bandDescription": "Move from rough notes to ready-to-publish listings and promos in minutes while staying 100% in control. Draft Experience titles and descriptions from your own words and photos, generate print and social ad layouts without a designer, and ask plain-language questions about your business numbers — nothing goes live until you review and approve it."
       }
     }
   },
@@ -1602,50 +1644,42 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Sell more tours, run every departure",
-        "description": "Sell more tours, run every departure. Tour operators, guides, activity providers.",
+        "title": "Sell and manage your tours from your phone.",
+        "description": "Sell and manage your tours from your phone. See who is coming and how many spots are left.",
         "crumb": "Tours & Activities",
         "eyebrow": "Tours & Activities",
-        "display": "Tour operators, guides, activity providers.",
-        "bandTitle": "Benefits for Your Business in the Tours & Activities",
-        "bandDescription": "Run every tour and activity from one live schedule instead of chasing bookings across chats, paper lists, and spreadsheets. Sell your departures through your own site, booking links, QR codes, and local partners while every booking updates remaining spots across all channels at once — and assign guides so your team knows who is on each departure.",
+        "display": "See who is coming and how many spots are left.",
+        "bandTitle": "All your tours in one schedule.",
+        "bandDescription": "Accept bookings through your website, booking links, QR codes and local partners. See how many guests have booked each tour and how many spots are still available. Assign guides and manage your daily schedule from your phone.",
         "carouselLabel": "Tours & Activities screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Tours",
+            "title": "Create your tour",
+            "caption": "Add photos, prices and tour details. Set the schedule and the maximum number of guests.",
+            "alt": "App screen: experience preview",
+            "tab": "Tours"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Departures",
+            "title": "See every departure",
+            "caption": "Slots, group size and who is assigned.",
+            "alt": "App screen: daily plan",
+            "tab": "Departures"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Bookings",
+            "title": "Bookings with payment status",
+            "caption": "Know who paid and who joins.",
+            "alt": "App screen: bookings list",
+            "tab": "Bookings"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Channels",
+            "title": "Sell it everywhere",
+            "caption": "Link, QR, widget and partners.",
+            "alt": "App screen: booking links and QR",
+            "tab": "Channels"
           }
         ],
         "explore": [
@@ -1666,10 +1700,10 @@
         "steps": [
           "Traveler books a\ntour",
           "Seats update\neverywhere",
-          "Guide sees\ntoday's plan",
+          "Guide sees\ntoday’s plan",
           "Check in and get\npaid"
         ],
-        "bannerTitle": "One schedule for every departure",
+        "bannerTitle": "Manage your tours wherever you are.",
         "topBannerAlt": "A guide talking with guests on a walking tour",
         "bottomBannerAlt": "A traveler with a backpack holding a paper map in a historic street"
       },
@@ -1698,49 +1732,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Sell tickets, check in at the door",
-        "description": "Sell tickets, check in at the door. Organizers, venues, workshop hosts.",
+        "title": "Sell tickets and check in guests.",
+        "description": "Sell tickets and check in guests. See how many tickets are sold and how many are left.",
         "crumb": "Events & Tickets",
         "eyebrow": "Events & Tickets",
-        "display": "Organizers, venues, workshop hosts.",
-        "bandTitle": "Benefits for Your Business in the Events & Tickets",
+        "display": "See how many tickets are sold and how many are left.",
+        "bandTitle": "Manage ticket sales and guest entry.",
         "carouselLabel": "Events & Tickets screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Tickets",
+            "title": "Set ticket prices and availability",
+            "caption": "Zones and prices for each event.",
+            "alt": "App screen: edit experience",
+            "tab": "Tickets"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Event day",
+            "title": "Plan the event day",
+            "caption": "Capacity and schedule in one calendar.",
+            "alt": "App screen: weekly availability",
+            "tab": "Event day"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Entry",
+            "title": "QR tickets at the door",
+            "caption": "Confirm every ticket by scan.",
+            "alt": "App screen: ticket QR",
+            "tab": "Entry"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Sales",
+            "title": "Know where tickets sell",
+            "caption": "Sales by channel.",
+            "alt": "App screen: booking sources",
+            "tab": "Sales"
           }
         ],
         "explore": [
@@ -1760,13 +1786,14 @@
         "stepsTitle": "A day with HolidayGet",
         "steps": [
           "Guest buys a\nticket",
-          "Capacity\nupdates live",
-          "QR ticket sent",
+          "Capacity updates\nlive",
+          "QR ticket\nis sent",
           "Scan at the\nentrance"
         ],
-        "bannerTitle": "Every ticket tracked to the door",
+        "bannerTitle": "Sell tickets and manage entry in one app.",
         "topBannerAlt": "A violinist performing for an outdoor evening audience",
-        "bottomBannerAlt": "A paper ticket with a QR code on a stone ledge above a stadium"
+        "bottomBannerAlt": "A paper ticket with a QR code on a stone ledge above a stadium",
+        "bandDescription": "Sell tickets through your website, booking links and partners. See how many tickets are sold and how many are still available. Scan QR codes at the entrance and track sales by channel."
       },
       "boats": {
         "lead": "Bookings. Customers. Payments.",
@@ -1793,49 +1820,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Fill your boats, not your inbox",
-        "description": "Fill your boats, not your inbox. Charter companies, marinas, skippers.",
+        "title": "Manage your boat rentals from your phone.",
+        "description": "Manage your boat rentals from your phone. See which boats are available and when.",
         "crumb": "Boat rental",
         "eyebrow": "Boat rental",
-        "display": "Charter companies, marinas, skippers.",
-        "bandTitle": "Benefits for Your Business in the Boat Rental",
+        "display": "See which boats are available and when.",
+        "bandTitle": "Manage all your boats in one calendar.",
         "carouselLabel": "Boat rental screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Vessels",
+            "title": "Add your boats",
+            "caption": "Add photos, rental prices and the maximum number of guests for each boat.",
+            "alt": "App screen: zones and prices",
+            "tab": "Vessels"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Calendar",
+            "title": "One calendar, no double bookings",
+            "caption": "Every channel uses the same availability.",
+            "alt": "App screen: day slots",
+            "tab": "Calendar"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Payments",
+            "title": "Deposits and payments",
+            "caption": "Payment status next to each booking.",
+            "alt": "App screen: bookings list",
+            "tab": "Payments"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Channels",
+            "title": "Fill the boat from every side",
+            "caption": "Widget, links, agents, Marketplace.",
+            "alt": "App screen: experience details",
+            "tab": "Channels"
           }
         ],
         "explore": [
@@ -1855,13 +1874,14 @@
         "stepsTitle": "A day with HolidayGet",
         "steps": [
           "Guest books a\nvessel",
-          "Boat details\neverywhere",
+          "Boat slot locks\neverywhere",
           "Crew sees Daily\nPlan",
-          "Payment and deposit\non booking"
+          "Payment stays\non booking"
         ],
-        "bannerTitle": "One calendar for every boat",
+        "bannerTitle": "All your boats in one calendar.",
         "topBannerAlt": "A wooden boat moored at a stone quay in a sunny harbor",
-        "bottomBannerAlt": "A thick rope tied around a wooden cleat on a dock"
+        "bottomBannerAlt": "A thick rope tied around a wooden cleat on a dock",
+        "bandDescription": "Accept bookings through your website, booking links, QR codes and local partners. Check when each boat is available and manage rental prices and payments from your phone."
       },
       "equipment": {
         "lead": "Bookings. Customers. Payments.",
@@ -1888,49 +1908,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Know what is rented and what is free",
-        "description": "Know what is rented and what is free. Rental shops, outfitters.",
+        "title": "See what’s available and what’s rented out.",
+        "description": "See what’s available and what’s rented out. See what’s available and when it’s due back.",
         "crumb": "Equipment Rental",
         "eyebrow": "Equipment Rental",
-        "display": "Rental shops, outfitters.",
-        "bandTitle": "Benefits for Your Business in the Equipment Rental",
+        "display": "See what’s available and when it’s due back.",
+        "bandTitle": "Manage your rental equipment in one place.",
         "carouselLabel": "Equipment Rental screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Items",
+            "title": "Add your rental equipment",
+            "caption": "Set the quantity, rental periods and prices for each type of equipment.",
+            "alt": "App screen: edit experience",
+            "tab": "Items"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Availability",
+            "title": "See what is free",
+            "caption": "Availability by day.",
+            "alt": "App screen: day slots",
+            "tab": "Availability"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Returns",
+            "title": "Pickup and return",
+            "caption": "Booking details with status.",
+            "alt": "App screen: booking details",
+            "tab": "Returns"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Channels",
+            "title": "Reach renters",
+            "caption": "Link, QR and Marketplace.",
+            "alt": "App screen: booking links and QR",
+            "tab": "Channels"
           }
         ],
         "explore": [
@@ -1951,12 +1963,13 @@
         "steps": [
           "Guest reserves\ngear",
           "Stock updates\nautomatically",
-          "Pickup/return\nschedule",
-          "Return and\npayment\nrecorded"
+          "Pickups stay\non schedule",
+          "Return and payment\nrecorded"
         ],
-        "bannerTitle": "Every item tracked across every rental",
+        "bannerTitle": "See equipment availability across your sales channels.",
         "topBannerAlt": "A hand on a scooter handlebar beside a row of parked scooters",
-        "bottomBannerAlt": "Kayaks lined up at the water beside a rocky shore"
+        "bottomBannerAlt": "Kayaks lined up at the water beside a rocky shore",
+        "bandDescription": "Accept rental bookings online or at your rental shop. See how many items are available for each date and time. Check pickup times, return times and payment status for each booking."
       },
       "transfers": {
         "lead": "Bookings. Customers. Payments.",
@@ -1983,49 +1996,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Book routes, assign drivers",
-        "description": "Book routes, assign drivers. Transfer companies, shuttle and taxi services.",
+        "title": "Manage your transfers from your phone.",
+        "description": "Manage your transfers from your phone. See who is driving, where and when.",
         "crumb": "Transfers & Transport",
         "eyebrow": "Transfers & Transport",
-        "display": "Transfer companies, shuttle and taxi services.",
-        "bandTitle": "Benefits for Your Business in the Transfers & Transport",
+        "display": "See who is driving, where and when.",
+        "bandTitle": "All your transfers in one schedule.",
         "carouselLabel": "Transfers & Transport screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Routes",
+            "title": "Set up your transfer routes",
+            "caption": "Add pickup and drop-off locations, travel times and prices.",
+            "alt": "App screen: transfer information",
+            "tab": "Routes"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Drivers",
+            "title": "Assign the driver",
+            "caption": "Daily plan with staff.",
+            "alt": "App screen: daily plan",
+            "tab": "Drivers"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Jobs",
+            "title": "Clear jobs for drivers",
+            "caption": "Guest list and booking details.",
+            "alt": "App screen: guest list",
+            "tab": "Jobs"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Channels",
+            "title": "Take bookings anywhere",
+            "caption": "Widget, links, partners.",
+            "alt": "App screen: agent permissions",
+            "tab": "Channels"
           }
         ],
         "explore": [
@@ -2045,13 +2050,14 @@
         "stepsTitle": "A day with HolidayGet",
         "steps": [
           "Guest books a\ntransfer",
-          "Vehicle and\noperator",
+          "Vehicle slot\nupdates",
           "Driver gets the\njob",
-          "Transfer\npayment tracked"
+          "Trip and payment\ntracked"
         ],
-        "bannerTitle": "Every route and driver in sync",
+        "bannerTitle": "See all your trips, drivers and vehicles in one place.",
         "topBannerAlt": "A passenger holding a ticket while looking out a bus window",
-        "bottomBannerAlt": "A coach bus parked beside historic stone walls"
+        "bottomBannerAlt": "A coach bus parked beside historic stone walls",
+        "bandDescription": "Accept transfer bookings through your website, booking links and hotel partners. Check pickup times, locations and passenger details. Assign a driver and a vehicle to each trip. See which bookings have been paid."
       },
       "restaurants": {
         "lead": "Bookings. Customers. Payments.",
@@ -2078,49 +2084,41 @@
             "q": "How much does it cost?"
           }
         ],
-        "title": "Take reservations that fill tables",
-        "description": "Take reservations that fill tables. Restaurants, cafes, tasting rooms.",
+        "title": "Accept restaurant reservations online.",
+        "description": "Accept restaurant reservations online. See how many guests to expect and when.",
         "crumb": "Restaurants",
         "eyebrow": "Restaurants",
-        "display": "Restaurants, cafes, tasting rooms.",
-        "bandTitle": "Benefits for Your Business in the Restaurants",
+        "display": "See how many guests to expect and when.",
+        "bandTitle": "All your reservations in one place.",
         "carouselLabel": "Restaurants screens",
         "slides": [
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Tables",
+            "title": "Set available reservation times",
+            "caption": "Choose when guests can book and how many people you can accept at each time.",
+            "alt": "App screen: weekly availability",
+            "tab": "Tables"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Day plan",
+            "title": "See today’s reservations",
+            "caption": "Planner with reservations.",
+            "alt": "App screen: daily plan",
+            "tab": "Day plan"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Guests",
+            "title": "Confirm and message guests",
+            "caption": "Requests and chats in one inbox.",
+            "alt": "App screen: booking conversation",
+            "tab": "Guests"
           },
           {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
-          },
-          {
-            "eyebrow": "Caption will be added",
-            "title": "Caption will be added",
-            "alt": "Caption will be added",
-            "tab": "Caption will be added"
+            "eyebrow": "Discovery",
+            "title": "Let guests find you",
+            "caption": "Storefront and Marketplace.",
+            "alt": "App screen: company profile",
+            "tab": "Discovery"
           }
         ],
         "explore": [
@@ -2141,12 +2139,13 @@
         "steps": [
           "Guest books a\ntable",
           "Table slots\nupdate live",
-          "Host sees today's\nplan",
+          "Host sees today’s\nplan",
           "Seat guests and\nsettle"
         ],
-        "bannerTitle": "Fill tables without endless phone calls",
+        "bannerTitle": "Take reservations without answering the phone.",
         "topBannerAlt": "Wine and coffee on a terrace overlooking a coastal town",
-        "bottomBannerAlt": "Wine glasses and disco balls on a bar counter"
+        "bottomBannerAlt": "Wine glasses and disco balls on a bar counter",
+        "bandDescription": "Guests choose a date, time and number of people on your booking page. Your team can see upcoming reservations, expected guest numbers and payment status in one place."
       }
     }
   }
